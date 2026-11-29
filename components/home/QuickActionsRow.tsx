@@ -12,6 +12,64 @@ function tap() {
   void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
 }
 
+type QuickAction = {
+  key: string;
+  title: string;
+  subtitle: string;
+  Icon: LucideIcon;
+  onPress: () => void;
+};
+
+function ActionTile({ title, subtitle, Icon, onPress }: Omit<QuickAction, 'key'>) {
+  const { colors } = useTheme();
+
+  return (
+    <View style={{ flex: 1 }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={title}
+        onPress={() => {
+          tap();
+          onPress();
+        }}
+        style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}
+      >
+        <View
+          style={{
+            minHeight: 96,
+            borderRadius: radius.lg,
+            backgroundColor: siam.blue.tint,
+            paddingHorizontal: 14,
+            paddingVertical: 14,
+            gap: 10,
+          }}
+        >
+          <View
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 11,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: colors.card,
+            }}
+          >
+            <Icon size={18} color={siam.blue.DEFAULT} strokeWidth={1.9} />
+          </View>
+          <View style={{ gap: 2 }}>
+            <Text style={{ fontSize: 14, fontWeight: '700', color: colors.foreground }} numberOfLines={1}>
+              {title}
+            </Text>
+            <Text style={{ fontSize: 12, lineHeight: 16, color: colors.muted }} numberOfLines={1}>
+              {subtitle}
+            </Text>
+          </View>
+        </View>
+      </Pressable>
+    </View>
+  );
+}
+
 export function QuickActionsRow() {
   const router = useRouter();
   const { colors } = useTheme();
@@ -19,87 +77,49 @@ export function QuickActionsRow() {
   const accessToken = useAuthStore((state) => state.accessToken);
   const isMember = Boolean(accessToken) && !isGuest;
 
-  const actions: Array<{ key: string; label: string; Icon: LucideIcon; onPress: () => void }> = [
+  const actions: QuickAction[] = [
     {
       key: 'book',
-      label: t('tabs.book'),
+      title: t('home.quick.bookTitle'),
+      subtitle: t('home.quick.bookHint'),
       Icon: Calendar,
       onPress: () => router.push('/(tabs)/book'),
     },
     {
       key: 'track',
-      label: t('home.quick.track'),
+      title: t('home.quick.trackTitle'),
+      subtitle: t('home.quick.trackHint'),
       Icon: ListChecks,
       onPress: () => router.push(isMember ? '/(tabs)/cases' : '/(auth)/login'),
     },
     {
       key: 'documents',
-      label: t('tabs.documents'),
+      title: t('home.quick.documentsTitle'),
+      subtitle: t('home.quick.documentsHint'),
       Icon: FileText,
       onPress: () => router.push(isMember ? '/(tabs)/documents' : '/(auth)/login'),
     },
     {
       key: 'support',
-      label: t('home.quick.support'),
+      title: t('home.quick.supportTitle'),
+      subtitle: t('home.quick.supportHint'),
       Icon: Headset,
       onPress: () => router.push('/(tabs)/contact'),
     },
   ];
 
+  const rows = [actions.slice(0, 2), actions.slice(2, 4)];
+
   return (
-    <View
-      style={{
-        flexDirection: 'row',
-        alignItems: 'stretch',
-        borderRadius: radius.lg,
-        backgroundColor: colors.card,
-        borderWidth: 1,
-        borderColor: colors.border,
-        overflow: 'hidden',
-      }}
-    >
-      {actions.map(({ key, label, Icon, onPress }, index) => (
-        <View
-          key={key}
-          style={{
-            flex: 1,
-            minWidth: 0,
-            borderLeftWidth: index === 0 ? 0 : 1,
-            borderLeftColor: colors.border,
-          }}
-        >
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={label}
-            onPress={() => {
-              tap();
-              onPress();
-            }}
-            style={({ pressed }) => ({
-              minHeight: 68,
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 6,
-              paddingHorizontal: 4,
-              paddingVertical: 10,
-              backgroundColor: pressed ? siam.blue.tint : 'transparent',
-            })}
-          >
-            <Icon size={18} color={siam.blue.DEFAULT} strokeWidth={1.75} />
-            <Text
-              numberOfLines={1}
-              style={{
-                width: '100%',
-                fontSize: 11,
-                lineHeight: 14,
-                fontWeight: '600',
-                color: colors.foreground,
-                textAlign: 'center',
-              }}
-            >
-              {label}
-            </Text>
-          </Pressable>
+    <View style={{ gap: 10 }}>
+      <Text style={{ fontSize: 17, fontWeight: '700', letterSpacing: -0.2, color: colors.foreground }}>
+        {t('home.quick.title')}
+      </Text>
+      {rows.map((row) => (
+        <View key={row.map((item) => item.key).join('-')} style={{ flexDirection: 'row', gap: 10 }}>
+          {row.map(({ key, ...item }) => (
+            <ActionTile key={key} {...item} />
+          ))}
         </View>
       ))}
     </View>

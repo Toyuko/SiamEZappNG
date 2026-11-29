@@ -9,7 +9,6 @@ type HomeBookActionProps = {
   onPress: () => void;
 };
 
-/** Compact gold booking action — visible, not a full-screen button. */
 export function HomeBookAction({ onPress }: HomeBookActionProps) {
   return (
     <Pressable
@@ -23,22 +22,19 @@ export function HomeBookAction({ onPress }: HomeBookActionProps) {
     >
       <View
         style={{
-          minHeight: 58,
+          minHeight: 52,
           borderRadius: radius.lg,
           backgroundColor: siam.yellow.DEFAULT,
           paddingHorizontal: 16,
           paddingVertical: 12,
           flexDirection: 'row',
           alignItems: 'center',
-          gap: 12,
+          gap: 10,
         }}
       >
-        <View style={{ flex: 1, gap: 2 }}>
+        <View style={{ flex: 1 }}>
           <Text style={{ fontSize: 16, fontWeight: '700', letterSpacing: -0.2, color: accentForeground }}>
             {t('home.bookService')}
-          </Text>
-          <Text style={{ fontSize: 13, lineHeight: 18, color: 'rgba(16, 42, 94, 0.72)' }} numberOfLines={1}>
-            {t('home.chooseServiceHint')}
           </Text>
         </View>
         <ChevronRight size={20} color={accentForeground} strokeWidth={2.2} />

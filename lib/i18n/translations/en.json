@@ -340,11 +340,19 @@
     "quick": {
       "title": "Quick actions",
       "track": "Track",
-      "support": "Support"
+      "support": "Support",
+      "bookTitle": "Book a Service",
+      "bookHint": "Start a new request",
+      "trackTitle": "Track Booking",
+      "trackHint": "Check case status",
+      "documentsTitle": "My Documents",
+      "documentsHint": "Upload and review",
+      "supportTitle": "Contact Support",
+      "supportHint": "Talk to SiamEZ"
     },
     "explore": {
       "title": "Explore",
-      "seeAll": "All categories"
+      "seeAll": "View all categories"
     },
     "active": {
       "title": "Your bookings",

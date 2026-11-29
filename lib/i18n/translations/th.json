@@ -340,11 +340,19 @@
     "quick": {
       "title": "ทางลัด",
       "track": "ติดตาม",
-      "support": "ติดต่อ"
+      "support": "ติดต่อ",
+      "bookTitle": "จองบริการ",
+      "bookHint": "เริ่มคำขอใหม่",
+      "trackTitle": "ติดตามการจอง",
+      "trackHint": "ดูสถานะเคส",
+      "documentsTitle": "เอกสารของฉัน",
+      "documentsHint": "อัปโหลดและตรวจสอบ",
+      "supportTitle": "ติดต่อฝ่ายสนับสนุน",
+      "supportHint": "คุยกับ SiamEZ"
     },
     "explore": {
       "title": "สำรวจ",
-      "seeAll": "ทุกหมวดหมู่"
+      "seeAll": "ดูทุกหมวดหมู่"
     },
     "active": {
       "title": "การจองของคุณ",
