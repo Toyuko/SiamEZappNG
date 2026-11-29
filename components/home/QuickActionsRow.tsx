@@ -47,36 +47,60 @@ export function QuickActionsRow() {
   ];
 
   return (
-    <View style={{ flexDirection: 'row', gap: 8 }}>
-      {actions.map(({ key, label, Icon, onPress }) => (
-        <Pressable
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'stretch',
+        borderRadius: radius.lg,
+        backgroundColor: colors.card,
+        borderWidth: 1,
+        borderColor: colors.border,
+        overflow: 'hidden',
+      }}
+    >
+      {actions.map(({ key, label, Icon, onPress }, index) => (
+        <View
           key={key}
-          accessibilityRole="button"
-          accessibilityLabel={label}
-          onPress={() => {
-            tap();
-            onPress();
-          }}
-          style={({ pressed }) => ({
+          style={{
             flex: 1,
-            minHeight: 76,
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 6,
-            paddingHorizontal: 4,
-            paddingVertical: 10,
-            borderRadius: radius.md,
-            backgroundColor: pressed ? siam.blue.tint : colors.card,
-          })}
+            minWidth: 0,
+            borderLeftWidth: index === 0 ? 0 : 1,
+            borderLeftColor: colors.border,
+          }}
         >
-          <Icon size={20} color={siam.blue.DEFAULT} strokeWidth={2} />
-          <Text
-            numberOfLines={2}
-            style={{ fontSize: 11, fontWeight: '600', textAlign: 'center', color: colors.foreground }}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            onPress={() => {
+              tap();
+              onPress();
+            }}
+            style={({ pressed }) => ({
+              minHeight: 68,
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
+              paddingHorizontal: 4,
+              paddingVertical: 10,
+              backgroundColor: pressed ? siam.blue.tint : 'transparent',
+            })}
           >
-            {label}
-          </Text>
-        </Pressable>
+            <Icon size={18} color={siam.blue.DEFAULT} strokeWidth={1.75} />
+            <Text
+              numberOfLines={1}
+              style={{
+                width: '100%',
+                fontSize: 11,
+                lineHeight: 14,
+                fontWeight: '600',
+                color: colors.foreground,
+                textAlign: 'center',
+              }}
+            >
+              {label}
+            </Text>
+          </Pressable>
+        </View>
       ))}
     </View>
   );

@@ -3,15 +3,14 @@ import { Bell, UserRound } from 'lucide-react-native';
 import { Image, Pressable, Text, View } from 'react-native';
 
 import { t } from '../../lib/i18n/i18n';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { siam } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
 const LOGO = require('../../assets/brand/siamez-logo-circle.png');
 
-/**
- * Compact white header — logo + wordmark left; outline notification + profile right.
- */
+const ICON_BUTTON = 36;
+
 export function HomeHeader() {
   const router = useRouter();
   const { colors } = useTheme();
@@ -36,53 +35,46 @@ export function HomeHeader() {
   };
 
   return (
-    <View
-      className="flex-row items-center justify-between"
-      style={{ minHeight: 52, paddingVertical: spacing.compact }}
-    >
-      <View className="flex-row items-center gap-2.5">
+    <View style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <Image
           source={LOGO}
-          style={{ width: 34, height: 34, borderRadius: 17 }}
+          style={{ width: 28, height: 28, borderRadius: 14 }}
           accessibilityIgnoresInvertColors
         />
-        <Text className="text-[20px] font-bold tracking-tight" style={{ color: colors.foreground }}>
-          SiamEZ
-        </Text>
+        <Text style={{ fontSize: 17, fontWeight: '700', letterSpacing: -0.3, color: colors.foreground }}>SiamEZ</Text>
       </View>
 
-      <View className="flex-row items-center gap-1.5">
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('home.header.notifications')}
           onPress={openNotifications}
-          hitSlop={8}
+          hitSlop={6}
           style={({ pressed }) => ({
-            width: 40,
-            height: 40,
-            borderRadius: radius.full,
+            width: ICON_BUTTON,
+            height: ICON_BUTTON,
             alignItems: 'center',
             justifyContent: 'center',
-            opacity: pressed ? 0.7 : 1,
+            opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Bell size={22} color={colors.foreground} strokeWidth={1.8} />
+          <Bell size={21} color={colors.foreground} strokeWidth={1.75} />
         </Pressable>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('home.header.profile')}
           onPress={openProfile}
-          hitSlop={8}
+          hitSlop={6}
           style={({ pressed }) => ({
-            width: 40,
-            height: 40,
-            borderRadius: radius.full,
+            width: ICON_BUTTON,
+            height: ICON_BUTTON,
             alignItems: 'center',
             justifyContent: 'center',
-            opacity: pressed ? 0.7 : 1,
+            opacity: pressed ? 0.6 : 1,
           })}
         >
-          <UserRound size={22} color={siam.blue.DEFAULT} strokeWidth={1.8} />
+          <UserRound size={21} color={siam.blue.DEFAULT} strokeWidth={1.75} />
         </Pressable>
       </View>
     </View>

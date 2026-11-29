@@ -5,9 +5,9 @@ import { Text, View } from 'react-native';
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { t } from '../../lib/i18n/i18n';
 import { useTheme } from '../../lib/theme/theme';
-import { Button } from '../ui/Button';
 import { ExploreCategoriesRow } from './ExploreCategoriesRow';
 import { FeaturedServiceSpotlight } from './FeaturedServiceSpotlight';
+import { HomeBookAction } from './HomeBookAction';
 import { HomeHeader } from './HomeHeader';
 import { QuickActionsRow } from './QuickActionsRow';
 import { TrustStrip } from './TrustStrip';
@@ -27,17 +27,14 @@ export function GuestHomeContent() {
     <>
       <HomeHeader />
 
-      <View style={{ gap: 6 }}>
-        <Text style={{ fontSize: 26, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
+      <View style={{ gap: 3 }}>
+        <Text style={{ fontSize: 22, lineHeight: 28, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
           {t('home.title')}
         </Text>
-        <Text style={{ fontSize: 15, lineHeight: 21, color: colors.muted }}>{t('home.subtitle')}</Text>
+        <Text style={{ fontSize: 14, lineHeight: 19, color: colors.muted }}>{t('home.subtitle')}</Text>
       </View>
 
-      <Button
-        label={t('home.bookService')}
-        variant="accent"
-        minHeight={52}
+      <HomeBookAction
         onPress={() => {
           trackFunnel('booking_started', { source: 'home_primary' });
           router.push('/(tabs)/book');

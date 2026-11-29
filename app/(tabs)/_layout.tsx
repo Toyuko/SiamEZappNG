@@ -72,15 +72,15 @@ function TabBarIcon({
       style={{
         alignItems: 'center',
         justifyContent: 'center',
-        minWidth: TAB_ICON_SIZE + 4,
-        minHeight: TAB_ICON_SIZE + 4,
-        paddingHorizontal: compact ? 4 : 14,
-        paddingVertical: 5,
-        borderRadius: 14,
+        minWidth: compact ? TAB_ICON_SIZE : TAB_ICON_SIZE + 8,
+        minHeight: 28,
+        paddingHorizontal: compact ? 6 : 10,
+        paddingVertical: 4,
+        borderRadius: 10,
         backgroundColor: well,
       }}
     >
-      <Icon size={TAB_ICON_SIZE} color={color} strokeWidth={2} />
+      <Icon size={22} color={color} strokeWidth={focused || accent ? 2.1 : 1.75} />
     </View>
   );
 }

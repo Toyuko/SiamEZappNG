@@ -18,6 +18,7 @@ import { RequestCard } from '../cases/RequestCard';
 import { Button } from '../ui/Button';
 import { ExploreCategoriesRow } from './ExploreCategoriesRow';
 import { FeaturedServiceSpotlight } from './FeaturedServiceSpotlight';
+import { HomeBookAction } from './HomeBookAction';
 import { HomeHeader } from './HomeHeader';
 import { QuickActionsRow } from './QuickActionsRow';
 import { TrustStrip } from './TrustStrip';
@@ -75,17 +76,16 @@ export function MemberHomeContent() {
     <>
       <HomeHeader />
 
-      <View style={{ gap: 4 }}>
-        <Text style={{ fontSize: 26, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
+      <View style={{ gap: 3 }}>
+        <Text style={{ fontSize: 22, lineHeight: 28, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
           {greetingName ? t('home.hub.greeting', { name: greetingName }) : t('home.title')}
         </Text>
-        <Text style={{ fontSize: 15, lineHeight: 21, color: colors.muted }}>{t('home.hub.subtitle')}</Text>
+        <Text style={{ fontSize: 14, lineHeight: 19, color: colors.muted }} numberOfLines={2}>
+          {t('home.hub.subtitle')}
+        </Text>
       </View>
 
-      <Button
-        label={t('home.bookService')}
-        variant="accent"
-        minHeight={52}
+      <HomeBookAction
         onPress={() => {
           trackFunnel('booking_started', { source: 'member_home_primary' });
           router.push('/(tabs)/book');
@@ -97,7 +97,9 @@ export function MemberHomeContent() {
 
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text style={{ fontSize: 18, fontWeight: '700', color: colors.foreground }}>{t('home.active.title')}</Text>
+          <Text style={{ fontSize: 17, fontWeight: '700', letterSpacing: -0.2, color: colors.foreground }}>
+            {t('home.active.title')}
+          </Text>
           {recentCases.length > 0 ? (
             <Pressable hitSlop={8} onPress={() => router.push('/(tabs)/cases')}>
               <Text style={{ fontSize: 13, fontWeight: '600', color: colors.primary }}>{t('home.hub.viewAllCases')}</Text>
