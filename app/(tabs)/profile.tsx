@@ -141,12 +141,14 @@ export default function ProfileScreen() {
         ) : (
           <>
             <Card>
-              <Text className="text-sm font-medium" style={{ color: colors.muted }}>
-                Signed in as
+              <Text className="text-lg font-bold" style={{ color: colors.foreground }}>
+                {user?.name?.trim() || user?.email || t('common.unknownUser')}
               </Text>
-              <Text className="mt-1 text-base font-bold" style={{ color: colors.foreground }}>
-                {user?.email ?? t('common.unknownUser')}
-              </Text>
+              {user?.name?.trim() && user?.email ? (
+                <Text className="mt-1 text-sm" style={{ color: colors.muted }}>
+                  {user.email}
+                </Text>
+              ) : null}
             </Card>
 
             <Card>

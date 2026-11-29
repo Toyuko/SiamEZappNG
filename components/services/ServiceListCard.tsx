@@ -22,13 +22,13 @@ import { SERVICE_ICON_SURFACE } from './service-icon-surface';
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const CATEGORY_ACCENT: Record<ServiceItem['category'], string> = {
-  'driving-vehicle': '#0645B5',
-  'immigration-legal': '#1559D6',
-  'translation-documents': '#7C3AED',
-  'home-property': '#C026D3',
-  'transport-private-driver': '#0D9488',
-  'events-lifestyle': '#DB2777',
-  'business-services': '#EA580C',
+  'driving-vehicle': '#0647C7',
+  'immigration-legal': '#0647C7',
+  'translation-documents': '#0647C7',
+  'home-property': '#0647C7',
+  'transport-private-driver': '#0647C7',
+  'events-lifestyle': '#0647C7',
+  'business-services': '#0647C7',
 };
 
 type ServiceListCardProps = {

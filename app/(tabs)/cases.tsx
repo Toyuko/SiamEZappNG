@@ -3,19 +3,15 @@ import { FlatList, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
+import { RequestCard } from '../../components/cases/RequestCard';
 import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/empty-state';
 import { ErrorState } from '../../components/ui/error-state';
 import { LoadingState } from '../../components/ui/loading-state';
-import { PageHeader } from '../../components/ui/PageHeader';
-import { StatusBadge } from '../../components/ui/status-badge';
 import { useCases } from '../../hooks/use-cases';
 import { trackFunnel } from '../../lib/analytics/funnel';
-import { formatDisplayDate } from '../../lib/datetime/format';
 import { t } from '../../lib/i18n/i18n';
-import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { radius, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type TabId = 'active' | 'completed';
@@ -25,7 +21,6 @@ const COMPLETED_STATUSES = new Set(['COMPLETED', 'CANCELLED', 'CLOSED', 'DONE'])
 export default function CasesScreen() {
   const router = useRouter();
   const { colors } = useTheme();
-  const language = useLanguageStore((state) => state.language);
   const { data, isLoading, isError, refetch, error } = useCases();
   const [tab, setTab] = useState<TabId>('active');
 
@@ -48,9 +43,14 @@ export default function CasesScreen() {
   }
 
   const listHeader = (
-    <View style={{ gap: spacing.sectionGap, marginBottom: spacing.stackMd }}>
-      <PageHeader title={t('cases.title')} subtitle={t('cases.subtitle')} />
-      <View className="flex-row gap-2">
+    <View style={{ gap: 14, marginBottom: spacing.stackMd }}>
+      <View style={{ gap: 4 }}>
+        <Text style={{ fontSize: 28, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
+          {t('cases.title')}
+        </Text>
+        <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('cases.subtitle')}</Text>
+      </View>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
         {(
           [
             { id: 'active' as const, label: t('cases.tabActive', { count: activeCount }) },
@@ -67,12 +67,10 @@ export default function CasesScreen() {
                 paddingVertical: 10,
                 borderRadius: radius.full,
                 alignItems: 'center',
-                backgroundColor: selected ? siam.yellow.DEFAULT : colors.card,
-                borderWidth: 1,
-                borderColor: selected ? siam.yellow.dark : colors.border,
+                backgroundColor: selected ? colors.primary : 'transparent',
               }}
             >
-              <Text className="text-sm font-semibold" style={{ color: selected ? siam.blue.navy : colors.foreground }}>
+              <Text style={{ fontSize: 14, fontWeight: '600', color: selected ? '#FFFFFF' : colors.muted }}>
                 {item.label}
               </Text>
             </Pressable>
@@ -103,24 +101,7 @@ export default function CasesScreen() {
           </View>
         }
         contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32, gap: spacing.stackMd }}
-        renderItem={({ item }) => (
-          <Card>
-            <Pressable onPress={() => router.push(`/cases/${item.id}`)}>
-              <Text className="text-base font-bold" style={{ color: colors.foreground }}>
-                {item.title}
-              </Text>
-              <Text className="mt-1 text-sm" style={{ color: colors.muted }}>
-                {item.serviceType}
-              </Text>
-              <View className="mt-3 flex-row items-center justify-between">
-                <StatusBadge status={item.status} />
-                <Text className="text-xs" style={{ color: colors.muted }}>
-                  {formatDisplayDate(item.updatedAt, language)}
-                </Text>
-              </View>
-            </Pressable>
-          </Card>
-        )}
+        renderItem={({ item }) => <RequestCard item={item} />}
       />
     </SafeAreaView>
   );

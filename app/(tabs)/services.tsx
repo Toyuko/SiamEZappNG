@@ -7,10 +7,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { CategoryFilterId } from '../../components/services/CategoryChips';
 import { CategoryTiles } from '../../components/services/CategoryTiles';
 import { FeaturedPromoCarousel } from '../../components/services/FeaturedPromoCarousel';
+import { PopularServicesGrid } from '../../components/services/PopularServicesGrid';
 import { ServiceSearchBar, ServiceSearchResults } from '../../components/services/ServiceSearchBar';
 import { ServicesDirectory } from '../../components/services/ServicesDirectory';
 import { ServicesPageHeader } from '../../components/services/ServicesPageHeader';
-import { MockAdPanel } from '../../components/ui/MockAdPanel';
 import { VOICE_FAB_SCROLL_EXTRA } from '../../components/voice/voice-fab-layout';
 import { nextFeaturedVisit } from '../../features/services/featured-visit';
 import { getActiveServices, getFeaturedServices } from '../../features/services/services.data';
@@ -145,6 +145,13 @@ export default function ServicesScreen() {
             <FeaturedPromoCarousel services={featuredOrder} />
           ) : null}
 
+          {!searching && activeCategory === 'all' ? (
+            <PopularServicesGrid
+              services={featuredOrder.slice(0, 4)}
+              onViewAll={() => router.push('/all-services')}
+            />
+          ) : null}
+
           {!searching ? (
             <View style={{ gap: spacing.stackLg }}>
               <CategoryTiles activeCategory={activeCategory} onSelect={onSelectCategory} />
@@ -156,8 +163,6 @@ export default function ServicesScreen() {
                   source="services_category_filter"
                 />
               ) : null}
-
-              <MockAdPanel height={112} />
             </View>
           ) : null}
         </ScrollView>

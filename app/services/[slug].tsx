@@ -1,16 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect } from 'react';
-import { Alert, Linking, ScrollView, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ServicePosterHero } from '../../components/services/ServicePosterHero';
 import { VOICE_FAB_SCROLL_EXTRA } from '../../components/voice/voice-fab-layout';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
-import { PageHeader } from '../../components/ui/PageHeader';
 import { Section } from '../../components/ui/Section';
 import { TrustStats } from '../../components/ui/TrustStats';
+import { getServiceStartingPriceLine } from '../../features/bookings/booking-fields';
 import { toBackendServiceSlug } from '../../features/bookings/in-app-booking';
 import { serviceCatalog } from '../../features/services/services.data';
 import { getServiceDescription, getServiceTitle } from '../../features/services/service-display';
@@ -80,16 +81,36 @@ export default function ServiceDetailScreen() {
 
   return (
     <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
-      <ScrollView contentContainerStyle={{ padding: 16, gap: spacing.sectionGap, paddingBottom: 110 + VOICE_FAB_SCROLL_EXTRA }}>
-        <Card>
-          <Button label={t('serviceDetail.backToServicesLower')} variant="secondary" size="md" fullWidth={false} onPress={() => router.back()} />
-        </Card>
+      <ScrollView contentContainerStyle={{ padding: 16, gap: 18, paddingBottom: 110 + VOICE_FAB_SCROLL_EXTRA }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('serviceDetail.backToServicesLower')}
+          onPress={() => router.back()}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 40 }}
+        >
+          <Ionicons name="chevron-back" size={20} color={colors.foreground} />
+          <Text style={{ fontSize: 15, fontWeight: '600', color: colors.foreground }}>
+            {t('serviceDetail.backToServicesLower')}
+          </Text>
+        </Pressable>
 
-        <PageHeader
-          title={getServiceTitle(service, language)}
-          subtitle={getServiceDescription(service, language)}
-          rightSlot={<Ionicons name={service.icon} size={32} color="#ffffff" accessibilityIgnoresInvertColors />}
-        />
+        <View style={{ borderRadius: 16, overflow: 'hidden' }}>
+          <ServicePosterHero service={service} height={210} accessibilityLabel={getServiceTitle(service, language)} />
+        </View>
+
+        <View style={{ gap: 8 }}>
+          <Text style={{ fontSize: 28, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
+            {getServiceTitle(service, language)}
+          </Text>
+          <Text style={{ fontSize: 15, lineHeight: 22, color: colors.muted }}>
+            {getServiceDescription(service, language)}
+          </Text>
+          {service.priceFrom || service.cardPriceBaht ? (
+            <Text style={{ fontSize: 16, fontWeight: '700', color: colors.foreground }}>
+              {getServiceStartingPriceLine(service, t)}
+            </Text>
+          ) : null}
+        </View>
 
         <TrustStats />
 
@@ -189,16 +210,25 @@ export default function ServiceDetailScreen() {
 
         {service.faqs?.length ? (
           <Section title={t('serviceDetail.faq')}>
-            {service.faqs.map((faq) => (
-              <Card key={faq.question}>
-                <Text className="text-base font-bold" style={{ color: colors.foreground }}>
-                  {faq.question}
-                </Text>
-                <Text className="mt-2 text-sm leading-5" style={{ color: colors.muted }}>
-                  {faq.answer}
-                </Text>
-              </Card>
-            ))}
+            <Card>
+              {service.faqs.map((faq, index) => (
+                <View
+                  key={faq.question}
+                  style={
+                    index > 0
+                      ? { marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: colors.border }
+                      : undefined
+                  }
+                >
+                  <Text className="text-base font-bold" style={{ color: colors.foreground }}>
+                    {faq.question}
+                  </Text>
+                  <Text className="mt-2 text-sm leading-5" style={{ color: colors.muted }}>
+                    {faq.answer}
+                  </Text>
+                </View>
+              ))}
+            </Card>
           </Section>
         ) : null}
 

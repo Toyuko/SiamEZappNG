@@ -19,8 +19,8 @@ export default function HomeScreen() {
       <ScrollView
         contentContainerStyle={{
           paddingHorizontal: spacing.screenPaddingX,
-          paddingTop: spacing.stackMd,
-          gap: spacing.sectionGapLg,
+          paddingTop: spacing.compact,
+          gap: 20,
           paddingBottom: 40 + VOICE_FAB_SCROLL_EXTRA,
         }}
       >

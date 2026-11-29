@@ -331,6 +331,25 @@
       "title": "มีเคสอยู่แล้ว?",
       "subtitle": "ติดตามสถานะและขั้นตอนถัดไปได้ที่นี่",
       "cta": "ติดตามเลย →"
+    },
+    "spotlight": {
+      "label": "แนะนำ",
+      "explore": "ดูรายละเอียด",
+      "book": "จอง"
+    },
+    "quick": {
+      "title": "ทางลัด",
+      "track": "ติดตาม",
+      "support": "ติดต่อ"
+    },
+    "explore": {
+      "title": "สำรวจ",
+      "seeAll": "ทุกหมวดหมู่"
+    },
+    "active": {
+      "title": "การจองของคุณ",
+      "empty": "ยังไม่มีการจองที่กำลังดำเนินการ",
+      "view": "ดูรายละเอียด"
     }
   },
   "services": {
@@ -471,7 +490,20 @@
     "status": "สถานะ",
     "lastUpdated": "อัปเดตล่าสุด",
     "tabActive": "กำลังดำเนินการ (%{count})",
-    "tabCompleted": "เสร็จสิ้น"
+    "tabCompleted": "เสร็จสิ้น",
+    "viewDetails": "ดูรายละเอียด",
+    "statusLabel": {
+      "NEW": "ใหม่",
+      "IN_PROGRESS": "กำลังดำเนินการ",
+      "WAITING_CLIENT": "ต้องการการดำเนินการ",
+      "COMPLETED": "เสร็จสิ้น"
+    },
+    "nextStep": {
+      "NEW": "เราได้รับคำขอแล้ว และจะยืนยันขั้นตอนถัดไป",
+      "IN_PROGRESS": "ทีม SiamEZ กำลังดำเนินการ",
+      "WAITING_CLIENT": "เราต้องการเอกสารหรือการตอบกลับจากคุณ",
+      "COMPLETED": "บริการนี้เสร็จสมบูรณ์แล้ว"
+    }
   },
   "documents": {
     "title": "เอกสาร",
@@ -494,7 +526,12 @@
     "unsupportedFile": "กรุณาอัปโหลดไฟล์ PDF หรือรูปภาพ (JPG, PNG, WebP, HEIC)",
     "open": "เปิด",
     "previewUnavailable": "ยังเปิดไฟล์ไม่ได้",
-    "previewUnavailableHint": "ยังไม่สามารถเปิดไฟล์นี้ในแอปได้ หากต้องการสำเนา กรุณาติดต่อทีม SiamEZ"
+    "previewUnavailableHint": "ยังไม่สามารถเปิดไฟล์นี้ในแอปได้ หากต้องการสำเนา กรุณาติดต่อทีม SiamEZ",
+    "statusLabel": {
+      "PENDING": "กำลังตรวจสอบ",
+      "VERIFIED": "อนุมัติแล้ว",
+      "REJECTED": "ต้องอัปโหลดใหม่"
+    }
   },
   "contact": {
     "title": "ติดต่อเรา",

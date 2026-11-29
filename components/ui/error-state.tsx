@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '../../lib/i18n/i18n';
 import { spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { Button } from './Button';
@@ -21,7 +22,7 @@ export function ErrorState({ label = 'Something went wrong.', onRetry }: ErrorSt
         </Text>
         {onRetry ? (
           <View className="mt-4">
-            <Button label="Try again" onPress={onRetry} />
+            <Button label={t('common.tryAgain')} onPress={onRetry} />
           </View>
         ) : null}
       </Card>

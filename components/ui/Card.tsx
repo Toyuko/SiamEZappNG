@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { type CardShadowLevel, radius, shadows, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
@@ -42,8 +42,8 @@ export function Card({ children, className = '', shadow: shadowLevel = 'default'
       style={{
         backgroundColor: colors.card,
         borderColor: colors.border,
-        borderWidth: 1,
-        borderRadius: compact ? radius.lg : radius.xl,
+        borderWidth: StyleSheet.hairlineWidth,
+        borderRadius: compact ? radius.md : radius.lg,
         padding: compact ? spacing.cardPaddingCompact : spacing.cardPadding,
         ...shadowStyle,
       }}

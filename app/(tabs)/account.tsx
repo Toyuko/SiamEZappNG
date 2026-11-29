@@ -3,7 +3,6 @@ import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { VOICE_FAB_SCROLL_EXTRA } from '../../components/voice/voice-fab-layout';
-import { BrandHeader } from '../../components/ui/BrandHeader';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { LanguageToggle } from '../../components/ui/LanguageToggle';
@@ -28,7 +27,12 @@ export default function GuestAccountScreen() {
           paddingBottom: 32 + VOICE_FAB_SCROLL_EXTRA,
         }}
       >
-        <BrandHeader title={t('tabs.account')} subtitle={t('auth.welcomeSubtitle')} />
+        <View style={{ gap: 4 }}>
+          <Text style={{ fontSize: 28, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
+            {t('tabs.account')}
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('auth.welcomeSubtitle')}</Text>
+        </View>
 
         <Card>
           <Text className="text-base font-bold" style={{ color: colors.foreground }}>

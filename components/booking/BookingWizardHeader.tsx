@@ -101,7 +101,7 @@ export function BookingWizardHeader({
         </View>
       </View>
 
-      <Text className="mt-4 text-[28px] font-bold tracking-tight" style={{ color: '#FFFFFF' }}>
+      <Text className="mt-3 text-[22px] font-bold tracking-tight" style={{ color: '#FFFFFF' }}>
         {title ?? t('book.title')}
       </Text>
       <Text className="mt-1.5 text-[15px] leading-5" style={{ color: 'rgba(255,255,255,0.9)' }}>

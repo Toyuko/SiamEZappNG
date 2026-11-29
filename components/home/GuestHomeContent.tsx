@@ -1,19 +1,23 @@
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
+import { Text, View } from 'react-native';
 
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { t } from '../../lib/i18n/i18n';
-import { BookingPromoBanner } from './BookingPromoBanner';
+import { useTheme } from '../../lib/theme/theme';
+import { Button } from '../ui/Button';
+import { ExploreCategoriesRow } from './ExploreCategoriesRow';
+import { FeaturedServiceSpotlight } from './FeaturedServiceSpotlight';
 import { HomeHeader } from './HomeHeader';
-import { HomeHero } from './HomeHero';
-import { PopularServicesGrid } from './PopularServicesGrid';
+import { QuickActionsRow } from './QuickActionsRow';
 import { TrustStrip } from './TrustStrip';
 
 /**
- * Guest home — conversion-first, matches screenshot hierarchy.
+ * Guest home — one clear booking path, one featured service, short exploration.
  */
 export function GuestHomeContent() {
   const router = useRouter();
+  const { colors } = useTheme();
 
   useEffect(() => {
     trackFunnel('home_viewed', { audience: 'guest' });
@@ -23,24 +27,27 @@ export function GuestHomeContent() {
     <>
       <HomeHeader />
 
-      <HomeHero
-        badge={t('home.badge')}
-        title={t('home.title')}
-        subtitle={t('home.subtitle')}
-        primaryLabel={t('home.bookService')}
-        onPrimaryPress={() => {
-          trackFunnel('booking_started', { source: 'home_hero' });
+      <View style={{ gap: 6 }}>
+        <Text style={{ fontSize: 26, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
+          {t('home.title')}
+        </Text>
+        <Text style={{ fontSize: 15, lineHeight: 21, color: colors.muted }}>{t('home.subtitle')}</Text>
+      </View>
+
+      <Button
+        label={t('home.bookService')}
+        variant="accent"
+        minHeight={52}
+        onPress={() => {
+          trackFunnel('booking_started', { source: 'home_primary' });
           router.push('/(tabs)/book');
         }}
-        secondaryLabel={t('home.browseServices')}
-        onSecondaryPress={() => router.push('/(tabs)/services')}
       />
 
+      <FeaturedServiceSpotlight />
+      <QuickActionsRow />
+      <ExploreCategoriesRow />
       <TrustStrip />
-
-      <PopularServicesGrid title={t('home.whatDoYouNeed')} subtitle={t('home.chooseServiceHint')} />
-
-      <BookingPromoBanner variant="promo" />
     </>
   );
 }

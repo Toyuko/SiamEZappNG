@@ -4,11 +4,9 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 
 import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/empty-state';
 import { ErrorState } from '../../components/ui/error-state';
 import { LoadingState } from '../../components/ui/loading-state';
-import { PageHeader } from '../../components/ui/PageHeader';
 import {
   documentPreviewUrl,
   fetchDocumentPreviewUrl,
@@ -20,7 +18,7 @@ import { useUploadDocument } from '../../hooks/use-upload-document';
 import { formatDisplayDate } from '../../lib/datetime/format';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { spacing } from '../../lib/theme/tokens';
+import { radius, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
@@ -138,41 +136,76 @@ export default function DocumentsScreen() {
     return <ErrorState label={error instanceof Error ? error.message : t('documents.loadError')} onRetry={() => void refetch()} />;
   }
 
+  const statusColor = (status: string) => {
+    if (status === 'VERIFIED') return colors.success;
+    if (status === 'REJECTED') return colors.danger;
+    if (status === 'PENDING') return colors.warning;
+    return colors.muted;
+  };
+
+  const statusLabel = (status: string) => {
+    if (status === 'PENDING' || status === 'VERIFIED' || status === 'REJECTED') {
+      return t(`documents.statusLabel.${status}`);
+    }
+    return status;
+  };
+
   return (
     <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
-      <ScrollView contentContainerStyle={{ padding: 16, gap: spacing.sectionGap, paddingBottom: 32 }}>
-        <PageHeader title={t('documents.title')} subtitle={t('documents.subtitle')} />
+      <ScrollView contentContainerStyle={{ padding: 16, gap: 18, paddingBottom: 32 }}>
+        <View style={{ gap: 4 }}>
+          <Text style={{ fontSize: 28, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
+            {t('documents.title')}
+          </Text>
+          <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('documents.subtitle')}</Text>
+        </View>
 
-        <Card>
-          <View className="gap-3">
-            <Button label={t('documents.uploadFiles')} onPress={pickFile} disabled={uploadMutation.isPending} />
-            <Button label={t('documents.captureCamera')} variant="secondary" onPress={capturePhoto} disabled={uploadMutation.isPending} />
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <View style={{ flex: 1 }}>
+            <Button label={t('documents.uploadFiles')} size="md" onPress={pickFile} disabled={uploadMutation.isPending} />
           </View>
-        </Card>
+          <View style={{ flex: 1 }}>
+            <Button
+              label={t('documents.captureCamera')}
+              variant="secondary"
+              size="md"
+              onPress={capturePhoto}
+              disabled={uploadMutation.isPending}
+            />
+          </View>
+        </View>
 
         {(data ?? []).length === 0 ? (
           <EmptyState label={t('documents.empty')} />
         ) : (
-          <View style={{ gap: spacing.stackMd }}>
+          <View style={{ gap: 8 }}>
             {data?.map((document) => (
-              <Card key={document.id}>
-                <Text className="font-bold" style={{ color: colors.foreground }}>
-                  {document.name}
-                </Text>
-                <Text className="mt-1 text-sm" style={{ color: colors.muted }}>
-                  {document.type}
-                </Text>
-                <Text className="mt-2 text-xs" style={{ color: colors.muted }}>
-                  {formatDisplayDate(document.uploadedAt, language)} - {document.status}
-                </Text>
-                <View className="mt-3">
-                  <Button
-                    label={t('documents.open')}
-                    variant="secondary"
-                    onPress={() => void openDocument(document)}
-                  />
+              <View
+                key={document.id}
+                style={{
+                  backgroundColor: colors.card,
+                  borderRadius: radius.lg,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  paddingHorizontal: 14,
+                  paddingVertical: 12,
+                  gap: 6,
+                }}
+              >
+                <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={{ fontSize: 16, fontWeight: '600', color: colors.foreground }}>{document.name}</Text>
+                    <Text style={{ fontSize: 13, color: colors.muted }}>{document.type}</Text>
+                  </View>
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: statusColor(document.status) }}>
+                    {statusLabel(document.status)}
+                  </Text>
                 </View>
-              </Card>
+                <Text style={{ fontSize: 12, color: colors.muted }}>
+                  {formatDisplayDate(document.uploadedAt, language)}
+                </Text>
+                <Button label={t('documents.open')} variant="secondary" size="md" onPress={() => void openDocument(document)} />
+              </View>
             ))}
           </View>
         )}

@@ -331,6 +331,25 @@
       "title": "Already have a booking?",
       "subtitle": "Track your service status and next steps here.",
       "cta": "Track Now →"
+    },
+    "spotlight": {
+      "label": "Featured",
+      "explore": "Explore",
+      "book": "Book"
+    },
+    "quick": {
+      "title": "Quick actions",
+      "track": "Track",
+      "support": "Support"
+    },
+    "explore": {
+      "title": "Explore",
+      "seeAll": "All categories"
+    },
+    "active": {
+      "title": "Your bookings",
+      "empty": "No active bookings",
+      "view": "View details"
     }
   },
   "services": {
@@ -471,7 +490,20 @@
     "status": "Status",
     "lastUpdated": "Last updated",
     "tabActive": "Active (%{count})",
-    "tabCompleted": "Completed"
+    "tabCompleted": "Completed",
+    "viewDetails": "View details",
+    "statusLabel": {
+      "NEW": "New",
+      "IN_PROGRESS": "In progress",
+      "WAITING_CLIENT": "Action needed",
+      "COMPLETED": "Completed"
+    },
+    "nextStep": {
+      "NEW": "We've received this request and will confirm the next step.",
+      "IN_PROGRESS": "The SiamEZ team is working on this.",
+      "WAITING_CLIENT": "We need a document or a reply from you.",
+      "COMPLETED": "This service is complete."
+    }
   },
   "documents": {
     "title": "Documents",
@@ -494,7 +526,12 @@
     "unsupportedFile": "Please upload a PDF or image (JPG, PNG, WebP, HEIC).",
     "open": "Open",
     "previewUnavailable": "Preview unavailable",
-    "previewUnavailableHint": "This file cannot be opened in the app yet. Ask SiamEZ support if you need a copy."
+    "previewUnavailableHint": "This file cannot be opened in the app yet. Ask SiamEZ support if you need a copy.",
+    "statusLabel": {
+      "PENDING": "Under review",
+      "VERIFIED": "Approved",
+      "REJECTED": "Needs replacement"
+    }
   },
   "contact": {
     "title": "Get In Touch",
