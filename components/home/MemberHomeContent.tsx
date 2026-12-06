@@ -36,7 +36,7 @@ function firstName(displayName: string): string {
 
 export function MemberHomeContent() {
   const router = useRouter();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const language = useLanguageStore((state) => state.language);
   const user = useAuthStore((state) => state.user);
   const casesQuery = useCases();
@@ -115,7 +115,7 @@ export function MemberHomeContent() {
                   style={({ pressed }) => ({
                     opacity: pressed ? 0.9 : 1,
                     borderRadius: radius.md,
-                    backgroundColor: siam.blue.tint,
+                    backgroundColor: isDark ? 'rgba(21,89,214,0.18)' : siam.blue.tint,
                     paddingHorizontal: 14,
                     paddingVertical: 12,
                   })}

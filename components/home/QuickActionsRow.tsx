@@ -21,7 +21,10 @@ type QuickAction = {
 };
 
 function ActionTile({ title, subtitle, Icon, onPress }: Omit<QuickAction, 'key'>) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
+  const tileBg = isDark ? 'rgba(21,89,214,0.18)' : siam.blue.tint;
+  const iconWellBg = isDark ? 'rgba(21,89,214,0.32)' : colors.card;
+  const iconColor = colors.primary;
 
   return (
     <View style={{ flex: 1 }}>
@@ -38,7 +41,7 @@ function ActionTile({ title, subtitle, Icon, onPress }: Omit<QuickAction, 'key'>
           style={{
             minHeight: 96,
             borderRadius: radius.lg,
-            backgroundColor: siam.blue.tint,
+            backgroundColor: tileBg,
             paddingHorizontal: 14,
             paddingVertical: 14,
             gap: 10,
@@ -51,10 +54,10 @@ function ActionTile({ title, subtitle, Icon, onPress }: Omit<QuickAction, 'key'>
               borderRadius: 11,
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: colors.card,
+              backgroundColor: iconWellBg,
             }}
           >
-            <Icon size={18} color={siam.blue.DEFAULT} strokeWidth={1.9} />
+            <Icon size={18} color={iconColor} strokeWidth={1.9} />
           </View>
           <View style={{ gap: 2 }}>
             <Text style={{ fontSize: 14, fontWeight: '700', color: colors.foreground }} numberOfLines={1}>
