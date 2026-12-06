@@ -374,6 +374,7 @@ export default function LoginScreen() {
                 {softLaunch.showSmartMatch ? (
                   <AuthSecondaryAction
                     label={t('auth.tryAiMatching')}
+                    icon="sparkles-outline"
                     onPress={() => {
                       void continueAsGuest().then(() => {
                         router.replace('/(tabs)/home');

@@ -8,10 +8,11 @@ import { JobBoardScreen } from '../../screens/Freelancer/JobBoardScreen';
 import { RevenueTracker } from '../../components/freelancer/revenue-tracker';
 import { SubscriptionCard } from '../../components/freelancer/subscription-card';
 import { Badge } from '../../components/ui/Badge';
-import { Button } from '../../components/ui/Button';
 import { ErrorState } from '../../components/ui/error-state';
 import { LoadingState } from '../../components/ui/loading-state';
+import { MenuRow } from '../../components/ui/MenuRow';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { SettingsDivider, SettingsGroup } from '../../components/ui/SettingsGroup';
 import { useFreelancerDashboard } from '../../hooks/use-freelancer-dashboard';
 import { useMarkJobComplete } from '../../hooks/use-mark-job-complete';
 import { useSoftLaunch } from '../../hooks/use-soft-launch';
@@ -97,40 +98,37 @@ export default function FreelancerScreen() {
             }
             variant={profile?.verificationStatus === 'verified' ? 'success' : 'info'}
           />
-          <View className="flex-row flex-wrap gap-2">
-            <Button
-              label={t('freelancer.publicProfile.settings.title')}
-              variant="secondary"
-              size="md"
-              fullWidth={false}
-              onPress={() => router.push('/freelancers/settings')}
-            />
-            <Button
-              label={t('freelancer.publicProfile.directory.title')}
-              variant="secondary"
-              size="md"
-              fullWidth={false}
-              onPress={() => router.push('/freelancers')}
-            />
-            {softLaunch.showSmartMatch ? (
-              <>
-                <Button
-                  label="Smart Job Matches"
-                  size="md"
-                  fullWidth={false}
-                  onPress={() => router.push('/smart-match/freelancer-deck')}
-                />
-                <Button
-                  label="Work preferences"
-                  variant="secondary"
-                  size="md"
-                  fullWidth={false}
-                  onPress={() => router.push('/smart-match/work-preferences')}
-                />
-              </>
-            ) : null}
-          </View>
         </View>
+
+        <SettingsGroup title={t('freelancer.quickActions')}>
+          {softLaunch.showSmartMatch ? (
+            <>
+              <MenuRow
+                icon="sparkles-outline"
+                title={t('freelancer.smartJobMatches')}
+                onPress={() => router.push('/smart-match/freelancer-deck')}
+              />
+              <SettingsDivider />
+              <MenuRow
+                icon="options-outline"
+                title={t('freelancer.workPreferences')}
+                onPress={() => router.push('/smart-match/work-preferences')}
+              />
+              <SettingsDivider />
+            </>
+          ) : null}
+          <MenuRow
+            icon="settings-outline"
+            title={t('freelancer.publicProfile.settings.title')}
+            onPress={() => router.push('/freelancers/settings')}
+          />
+          <SettingsDivider />
+          <MenuRow
+            icon="people-outline"
+            title={t('freelancer.publicProfile.directory.title')}
+            onPress={() => router.push('/freelancers')}
+          />
+        </SettingsGroup>
 
         {data?.revenue ? <RevenueTracker revenue={data.revenue} /> : null}
 

@@ -9,6 +9,7 @@ import { Card } from '../../components/ui/Card';
 import { ErrorState } from '../../components/ui/error-state';
 import { LoadingState } from '../../components/ui/loading-state';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { ProgressBar } from '../../components/ui/ProgressBar';
 import { useFreelancerJob } from '../../hooks/use-freelancer-job';
 import { useMarkJobComplete } from '../../hooks/use-mark-job-complete';
 import { t } from '../../lib/i18n/i18n';
@@ -84,12 +85,17 @@ export default function FreelancerJobDetailScreen() {
         <AutoApprovalTimer status={data?.status ?? 'open'} completionSubmittedAt={data?.completionSubmittedAt} />
 
         <Card>
-          <Text className="text-sm" style={{ color: colors.muted }}>
-            {t(`freelancer.status.${data?.status ?? 'open'}`)}
-          </Text>
-          <Text className="mt-1 text-base font-semibold" style={{ color: colors.foreground }}>
-            {progress}%
-          </Text>
+          <View className="flex-row items-center justify-between">
+            <Text className="text-sm" style={{ color: colors.muted }}>
+              {t(`freelancer.status.${data?.status ?? 'open'}`)}
+            </Text>
+            <Text className="text-base font-semibold" style={{ color: colors.primary }}>
+              {progress}%
+            </Text>
+          </View>
+          <View className="mt-3">
+            <ProgressBar value={progress} />
+          </View>
           <Text className="mt-3 text-sm leading-5" style={{ color: colors.muted }}>
             {data?.description}
           </Text>
@@ -118,7 +124,7 @@ export default function FreelancerJobDetailScreen() {
         />
 
         {data?.status === 'completed' ? (
-          <Text className="text-center text-sm" style={{ color: '#d97706' }}>
+          <Text className="text-center text-sm" style={{ color: colors.warning }}>
             {t('freelancer.awaitingClientApproval')}
           </Text>
         ) : null}

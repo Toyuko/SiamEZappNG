@@ -15,6 +15,7 @@ import { useRouter } from 'expo-router';
 import { Briefcase, Building2, ChevronRight, Sparkles, X } from 'lucide-react-native';
 
 import { JobPreviewModal } from '../../components/JobPreviewModal';
+import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/empty-state';
 import { getOpenJobs } from '../../features/jobs/jobs.api';
@@ -23,7 +24,7 @@ import { feedPayoutAmount } from '../../lib/jobs/job-board-mapper';
 import { playNotificationSound } from '../../lib/audio/play-notification-sound';
 import { t } from '../../lib/i18n/i18n';
 import { formatJobAmount } from '../../lib/jobs/format-amount';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { radius, siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { subscribeToJobBoard } from '../../services/pusherService';
 import type { JobBoardFeedItem } from '../../types/job-board';
@@ -106,7 +107,7 @@ function JobBoardCard({
     >
       <View
         style={{
-          borderRadius: 12,
+          borderRadius: radius.sm,
           borderWidth: highlighted ? 2 : 1,
           borderColor: highlighted
             ? isDark
@@ -116,7 +117,7 @@ function JobBoardCard({
           backgroundColor: highlighted
             ? isDark
               ? 'rgba(91, 118, 224, 0.2)'
-              : 'rgba(44, 84, 198, 0.12)'
+              : siam.blue.tint
             : colors.background,
           padding: spacing.cardPaddingCompact,
           gap: spacing.stackSm,
@@ -128,22 +129,7 @@ function JobBoardCard({
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             {job.isSpecialMemberOnly ? (
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 4,
-                  borderRadius: 999,
-                  backgroundColor: isDark ? 'rgba(245, 158, 11, 0.25)' : '#FEF3C7',
-                  paddingHorizontal: 8,
-                  paddingVertical: 4,
-                }}
-              >
-                <Sparkles size={12} color={isDark ? '#FCD34D' : '#B45309'} strokeWidth={2} />
-                <Text style={{ fontSize: 11, fontWeight: '600', color: isDark ? '#FCD34D' : '#92400E' }}>
-                  {t('freelancer.specialMemberOnly')}
-                </Text>
-              </View>
+              <Badge label={t('freelancer.specialMemberOnly')} variant="pending" />
             ) : null}
             <ChevronRight size={18} color={colors.muted} strokeWidth={2} />
           </View>
@@ -366,7 +352,7 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
         </View>
 
         {loadError ? (
-          <Text className="text-sm" style={{ color: '#D97706', marginTop: spacing.stackMd }}>
+          <Text className="text-sm" style={{ color: colors.warning, marginTop: spacing.stackMd }}>
             {loadError}
           </Text>
         ) : null}

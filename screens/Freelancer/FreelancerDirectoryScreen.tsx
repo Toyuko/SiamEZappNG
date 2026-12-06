@@ -17,6 +17,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/empty-state';
 import { ErrorState } from '../../components/ui/error-state';
+import { FilterChip } from '../../components/ui/FilterChip';
 import { Input } from '../../components/ui/Input';
 import { LoadingState } from '../../components/ui/loading-state';
 import { PageHeader } from '../../components/ui/PageHeader';
@@ -192,44 +193,21 @@ export function FreelancerDirectoryScreen({ showBack = true }: { showBack?: bool
             />
             {skillSuggestions.length > 0 ? (
               <View className="flex-row flex-wrap gap-2">
-                <Pressable
+                <FilterChip
+                  label={t('freelancer.publicProfile.directory.allSkills')}
+                  selected={!skillFilter}
                   onPress={() => setSkillFilter('')}
-                  className="rounded-full px-3 py-1"
-                  style={{
-                    backgroundColor: skillFilter ? colors.card : colors.primary,
-                    borderWidth: 1,
-                    borderColor: skillFilter ? colors.border : colors.primary,
-                  }}
-                >
-                  <Text
-                    className="text-xs font-semibold"
-                    style={{ color: skillFilter ? colors.foreground : '#ffffff' }}
-                  >
-                    {t('freelancer.publicProfile.directory.allSkills')}
-                  </Text>
-                </Pressable>
-                {skillSuggestions.map((skill) => {
-                  const selected = skillFilter === skill;
-                  return (
-                    <Pressable
-                      key={skill}
-                      onPress={() => setSkillFilter(skill)}
-                      className="rounded-full px-3 py-1"
-                      style={{
-                        backgroundColor: selected ? colors.primary : colors.card,
-                        borderWidth: 1,
-                        borderColor: selected ? colors.primary : colors.border,
-                      }}
-                    >
-                      <Text
-                        className="text-xs font-semibold"
-                        style={{ color: selected ? '#ffffff' : colors.foreground }}
-                      >
-                        {skill}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
+                  compact
+                />
+                {skillSuggestions.map((skill) => (
+                  <FilterChip
+                    key={skill}
+                    label={skill}
+                    selected={skillFilter === skill}
+                    onPress={() => setSkillFilter(skill)}
+                    compact
+                  />
+                ))}
               </View>
             ) : null}
             <Text className="text-sm" style={{ color: colors.muted }}>

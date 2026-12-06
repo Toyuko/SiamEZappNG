@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 import type { JobStatus } from '../../features/freelancer/freelancer.types';
 import { t } from '../../lib/i18n/i18n';
 import { getAutoApprovalRemainingMs, isAwaitingReviewStatus } from '../../lib/jobs/auto-approve';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { radius, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type AutoApprovalTimerProps = {
@@ -21,7 +21,7 @@ function formatCountdown(msRemaining: number) {
 }
 
 export function AutoApprovalTimer({ status, completionSubmittedAt }: AutoApprovalTimerProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const [remainingMs, setRemainingMs] = useState(0);
 
   useEffect(() => {
@@ -39,11 +39,11 @@ export function AutoApprovalTimer({ status, completionSubmittedAt }: AutoApprova
     return (
       <View
         style={{
-          backgroundColor: `${siam.blue.DEFAULT}14`,
-          borderRadius: 12,
+          backgroundColor: isDark ? 'rgba(34,197,94,0.12)' : 'rgba(22,163,74,0.08)',
+          borderRadius: radius.sm,
           padding: spacing.cardPaddingCompact,
           borderWidth: 1,
-          borderColor: colors.border,
+          borderColor: isDark ? 'rgba(34,197,94,0.35)' : 'rgba(22,163,74,0.25)',
         }}
       >
         <Text className="text-sm font-semibold" style={{ color: colors.success }}>
@@ -62,18 +62,18 @@ export function AutoApprovalTimer({ status, completionSubmittedAt }: AutoApprova
   return (
     <View
       style={{
-        backgroundColor: expired ? '#fef3c7' : `${siam.yellow.DEFAULT}33`,
-        borderRadius: 12,
+        backgroundColor: isDark ? 'rgba(251,191,36,0.12)' : 'rgba(245,158,11,0.10)',
+        borderRadius: radius.sm,
         padding: spacing.cardPaddingCompact,
         borderWidth: 1,
-        borderColor: siam.yellow.dark,
+        borderColor: isDark ? 'rgba(251,191,36,0.4)' : 'rgba(245,158,11,0.35)',
         gap: spacing.stackSm,
       }}
     >
-      <Text className="text-sm font-semibold" style={{ color: siam.blue.dark }}>
+      <Text className="text-sm font-semibold" style={{ color: colors.foreground }}>
         {t('freelancer.autoApprovalCountdown')}
       </Text>
-      <Text className="font-mono text-2xl font-bold" style={{ color: siam.blue.DEFAULT }}>
+      <Text className="font-mono text-2xl font-bold" style={{ color: colors.warning }}>
         {expired ? t('freelancer.autoApprovalImminent') : formatCountdown(remainingMs)}
       </Text>
       <Text className="text-xs leading-5" style={{ color: colors.muted }}>

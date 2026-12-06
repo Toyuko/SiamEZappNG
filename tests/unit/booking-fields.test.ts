@@ -12,4 +12,18 @@ describe('getBookingFieldsForSlug', () => {
     const fields = getBookingFieldsForSlug('unknown-service-slug');
     expect(fields.map((field) => field.id)).toEqual(['documentType']);
   });
+
+  it('uses dedicated fields for vehicle and construction services', () => {
+    expect(getBookingFieldsForSlug('vehicle-registration').map((f) => f.id)).toEqual([
+      'documentType',
+      'requestType',
+    ]);
+    expect(getBookingFieldsForSlug('construction-handyman').map((f) => f.id)).toEqual([
+      'requestType',
+      'propertyType',
+    ]);
+    expect(getBookingFieldsForSlug('event-planning-venue-services').map((f) => f.id)).toEqual([
+      'requestType',
+    ]);
+  });
 });

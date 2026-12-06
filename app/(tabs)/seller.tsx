@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
+import { EmptyState } from '../../components/ui/empty-state';
 import { ErrorState } from '../../components/ui/error-state';
 import { LoadingState } from '../../components/ui/loading-state';
 import { MetricCard } from '../../components/ui/metric-card';
@@ -14,6 +15,7 @@ import {
   fetchSellerAnalytics,
   fetchSellerEnquiries,
 } from '../../features/seller/seller.api';
+import { t } from '../../lib/i18n/i18n';
 import { spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
@@ -30,7 +32,7 @@ export default function SellerScreen() {
   });
 
   if (analyticsQuery.isLoading || enquiriesQuery.isLoading) {
-    return <LoadingState label="Loading seller hub…" />;
+    return <LoadingState label={t('common.loading')} />;
   }
 
   if (analyticsQuery.isError) {
@@ -39,7 +41,7 @@ export default function SellerScreen() {
         label={
           analyticsQuery.error instanceof Error
             ? analyticsQuery.error.message
-            : 'Unable to load seller analytics'
+            : t('common.tryAgain')
         }
         onRetry={() => void analyticsQuery.refetch()}
       />
@@ -53,47 +55,46 @@ export default function SellerScreen() {
     <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
       <ScrollView
         contentContainerStyle={{
-          padding: 16,
+          padding: spacing.screenPaddingX,
           gap: spacing.sectionGap,
           paddingBottom: 40,
         }}
       >
-        <PageHeader
-          title="Seller hub"
-          subtitle="Views and enquiries synced with Platform 2.1."
-        />
+        <PageHeader title={t('seller.title')} subtitle={t('seller.subtitle')} />
 
         <View className="flex-row flex-wrap gap-3">
           <View className="min-w-[46%] flex-1">
-            <MetricCard title="Listings" value={stats?.listingCount ?? 0} />
+            <MetricCard title={t('seller.listings')} value={stats?.listingCount ?? 0} />
           </View>
           <View className="min-w-[46%] flex-1">
             <MetricCard title="Views" value={stats?.totalViews ?? 0} />
           </View>
           <View className="min-w-[46%] flex-1">
-            <MetricCard title="Enquiries" value={stats?.totalEnquiries ?? 0} />
+            <MetricCard title={t('seller.enquiries')} value={stats?.totalEnquiries ?? 0} />
           </View>
         </View>
 
         <View className="flex-row gap-2">
           <View className="flex-1">
-            <Button label="Manage vehicles" variant="secondary" onPress={() => router.push('/(tabs)/sales')} />
+            <Button
+              label={t('seller.manageVehicles')}
+              variant="secondary"
+              onPress={() => router.push('/(tabs)/sales')}
+            />
           </View>
           <View className="flex-1">
             <Button
-              label="Manage properties"
+              label={t('seller.manageProperties')}
               variant="secondary"
               onPress={() => router.push('/(tabs)/real-estate')}
             />
           </View>
         </View>
 
-        <Section title="Listing performance">
+        <Section title={t('seller.listings')}>
           {(stats?.rows ?? []).length === 0 ? (
             <Card>
-              <Text className="text-sm" style={{ color: colors.muted }}>
-                No owned listings yet. Create inventory from Vehicles or Real Estate tabs.
-              </Text>
+              <EmptyState label={t('seller.emptyListings')} />
             </Card>
           ) : (
             (stats?.rows ?? []).map((row) => (
@@ -103,7 +104,7 @@ export default function SellerScreen() {
                   router.push(
                     row.listingType === 'vehicle'
                       ? `/sales/${row.listingId}`
-                      : `/real-estate/${row.listingId}`
+                      : `/real-estate/${row.listingId}`,
                   )
                 }
               >
@@ -120,12 +121,10 @@ export default function SellerScreen() {
           )}
         </Section>
 
-        <Section title="Enquiry inbox">
+        <Section title={t('seller.enquiries')}>
           {enquiries.length === 0 ? (
             <Card>
-              <Text className="text-sm" style={{ color: colors.muted }}>
-                No enquiries yet.
-              </Text>
+              <EmptyState label={t('seller.emptyEnquiries')} />
             </Card>
           ) : (
             enquiries.map((item) => (
@@ -135,7 +134,7 @@ export default function SellerScreen() {
                   router.push(
                     item.listingType === 'vehicle'
                       ? `/sales/${item.listingId}`
-                      : `/real-estate/${item.listingId}`
+                      : `/real-estate/${item.listingId}`,
                   )
                 }
               >

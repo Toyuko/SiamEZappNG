@@ -3,10 +3,12 @@ import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { VOICE_FAB_SCROLL_EXTRA } from '../../components/voice/voice-fab-layout';
+import { BrandHeader } from '../../components/ui/BrandHeader';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { LanguageToggle } from '../../components/ui/LanguageToggle';
 import { MenuRow } from '../../components/ui/MenuRow';
+import { SettingsDivider, SettingsGroup } from '../../components/ui/SettingsGroup';
 import { ThemePicker } from '../../components/ui/ThemePicker';
 import { useSoftLaunch } from '../../hooks/use-soft-launch';
 import { t } from '../../lib/i18n/i18n';
@@ -27,14 +29,9 @@ export default function GuestAccountScreen() {
           paddingBottom: 32 + VOICE_FAB_SCROLL_EXTRA,
         }}
       >
-        <View style={{ gap: 4 }}>
-          <Text style={{ fontSize: 28, fontWeight: '700', letterSpacing: -0.4, color: colors.foreground }}>
-            {t('tabs.account')}
-          </Text>
-          <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{t('auth.welcomeSubtitle')}</Text>
-        </View>
+        <BrandHeader title={t('tabs.account')} subtitle={t('auth.welcomeSubtitle')} />
 
-        <Card>
+        <Card shadow="medium">
           <Text className="text-base font-bold" style={{ color: colors.foreground }}>
             {t('auth.guestAccountTitle')}
           </Text>
@@ -47,38 +44,30 @@ export default function GuestAccountScreen() {
           </View>
         </Card>
 
-        <Card>
-          <Text className="mb-1 text-xs font-bold uppercase tracking-wide" style={{ color: colors.muted }}>
-            {t('settings.title')}
-          </Text>
-          <View className="mt-2 gap-4">
-            <View className="flex-row items-center justify-between gap-3">
-              <Text className="text-sm font-medium" style={{ color: colors.foreground }}>
-                {t('settings.theme')}
-              </Text>
-              <ThemePicker />
-            </View>
-            <View style={{ height: 1, backgroundColor: colors.border }} />
-            <View className="flex-row items-center justify-between gap-3">
-              <Text className="text-sm font-medium" style={{ color: colors.foreground }}>
-                {t('settings.language')}
-              </Text>
-              <LanguageToggle />
-            </View>
+        <SettingsGroup title={t('settings.title')}>
+          <View className="flex-row items-center justify-between gap-3 py-3">
+            <Text className="text-sm font-medium" style={{ color: colors.foreground }}>
+              {t('settings.theme')}
+            </Text>
+            <ThemePicker />
           </View>
-        </Card>
+          <SettingsDivider />
+          <View className="flex-row items-center justify-between gap-3 py-3">
+            <Text className="text-sm font-medium" style={{ color: colors.foreground }}>
+              {t('settings.language')}
+            </Text>
+            <LanguageToggle />
+          </View>
+        </SettingsGroup>
 
-        <Card>
-          <Text className="mb-1 text-xs font-bold uppercase tracking-wide" style={{ color: colors.muted }}>
-            {t('auth.quickAccess')}
-          </Text>
+        <SettingsGroup title={t('auth.quickAccess')}>
           <MenuRow
             icon="grid-outline"
             title={t('tabs.services')}
             subtitle={t('services.subtitle')}
             onPress={() => router.push('/(tabs)/services')}
           />
-          <View style={{ height: 1, backgroundColor: colors.border }} />
+          <SettingsDivider />
           <MenuRow
             icon="calendar-outline"
             title={t('home.bookService')}
@@ -87,7 +76,7 @@ export default function GuestAccountScreen() {
           />
           {softLaunch.showFreelancers ? (
             <>
-              <View style={{ height: 1, backgroundColor: colors.border }} />
+              <SettingsDivider />
               <MenuRow
                 icon="people-outline"
                 title={t('freelancer.publicProfile.directory.title')}
@@ -95,13 +84,13 @@ export default function GuestAccountScreen() {
               />
             </>
           ) : null}
-          <View style={{ height: 1, backgroundColor: colors.border }} />
+          <SettingsDivider />
           <MenuRow
             icon="mail-outline"
             title={t('tabs.contact')}
             onPress={() => router.push('/(tabs)/contact')}
           />
-        </Card>
+        </SettingsGroup>
       </ScrollView>
     </SafeAreaView>
   );

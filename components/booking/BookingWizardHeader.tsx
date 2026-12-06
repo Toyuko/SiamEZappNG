@@ -12,7 +12,7 @@ import { BookingStepper } from './BookingStepper';
 const LOGO = require('../../assets/brand/siamez-logo-circle.png');
 
 type BookingWizardHeaderProps = {
-  step: 1 | 2 | 3;
+  step: 1 | 2 | 3 | 4;
   title?: string;
   subtitle?: string;
   showStepper?: boolean;

@@ -1,14 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
-import { ListingBadges } from '../../components/marketplace/ListingBadges';
+import { MarketplaceListingCard } from '../../components/marketplace/MarketplaceListingCard';
 import { VOICE_FAB_SCROLL_EXTRA } from '../../components/voice/voice-fab-layout';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
+import { EmptyState } from '../../components/ui/empty-state';
 import { FadeInView } from '../../components/ui/FadeInView';
 import { Input } from '../../components/ui/Input';
 import { PageHeader } from '../../components/ui/PageHeader';
@@ -27,8 +28,9 @@ import {
   useRealEstateListings,
   useUpdatePropertyListing,
 } from '../../hooks/use-real-estate-listings';
+import { formatMoney } from '../../lib/format/money';
 import { t } from '../../lib/i18n/i18n';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
@@ -108,10 +110,6 @@ const defaultForm: FormState = {
 };
 
 const PROPERTY_TYPES: PropertyType[] = ['condo', 'house', 'townhouse', 'land', 'commercial', 'villa'];
-
-function formatMoney(amount: number, currency = 'THB') {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
-}
 
 function parseInteger(value: string) {
   const parsed = Number.parseInt(value, 10);
@@ -207,10 +205,13 @@ export default function RealEstateScreen() {
     mutationFn: createSavedSearch,
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['saved-searches'] });
-      Alert.alert('Saved', 'Search saved to your Saved hub.');
+      Alert.alert(t('marketplace.searchSavedTitle'), t('marketplace.searchSavedBody'));
     },
     onError: (e) =>
-      Alert.alert('Could not save search', e instanceof Error ? e.message : 'Try again'),
+      Alert.alert(
+        t('marketplace.enquiryFailedTitle'),
+        e instanceof Error ? e.message : t('common.tryAgain'),
+      ),
   });
 
   const filteredListings = listingsQuery.data?.items ?? [];
@@ -238,10 +239,10 @@ export default function RealEstateScreen() {
 
   const isEditing = editingId !== null;
 
-  const statusBadge = (status: PropertyListingStatus) => {
-    if (status === 'available' || status === 'pending_boost') return { bg: colors.success, fg: '#ffffff' };
-    if (status === 'reserved') return { bg: siam.yellow.DEFAULT, fg: '#1f2937' };
-    return { bg: colors.danger, fg: '#ffffff' };
+  const statusTone = (status: PropertyListingStatus): 'success' | 'warning' | 'danger' => {
+    if (status === 'available' || status === 'pending_boost') return 'success';
+    if (status === 'reserved') return 'warning';
+    return 'danger';
   };
 
   const resetForm = () => {
@@ -474,7 +475,7 @@ export default function RealEstateScreen() {
                 </View>
               </FilterSection>
               <Button
-                label={saveSearch.isPending ? 'Saving…' : 'Save this search'}
+                label={saveSearch.isPending ? t('marketplace.savingSearch') : t('marketplace.saveSearch')}
                 variant="secondary"
                 size="md"
                 onPress={handleSaveSearch}
@@ -485,134 +486,51 @@ export default function RealEstateScreen() {
 
         <View className="gap-3">
           {filteredListings.map((listing, index) => {
-            const badge = statusBadge(listing.status);
             const location = [listing.district, listing.province].filter(Boolean).join(', ');
-            const boosted = Boolean(listing.boostActive ?? listing.isBoosted);
+            const subtitleParts = [
+              t(`realEstate.propertyType.${listing.propertyType}`),
+              bedsLabel(listing.bedrooms),
+              bathsLabel(listing.bathrooms),
+              `${listing.areaSqm} m²`,
+              location || null,
+            ].filter(Boolean);
+            const priceLabel =
+              listing.priceAmount <= 0
+                ? t('realEstate.priceContactSeller')
+                : `${formatMoney(listing.priceAmount, listing.priceCurrency)}${
+                    listing.listingType === 'rent' ? ` ${t('realEstate.perMonth')}` : ''
+                  }`;
             return (
               <FadeInView key={listing.id} delay={Math.min(index * 60, 320)} distance={18} scaleFrom={0.98}>
-                <Pressable
+                <MarketplaceListingCard
+                  heroImageUrl={listing.heroImageUrl}
+                  title={listing.title}
+                  subtitle={subtitleParts.join(' · ')}
+                  priceLabel={priceLabel}
+                  priceAmount={listing.priceAmount}
+                  previousPriceAmount={listing.previousPriceAmount}
+                  priceCurrency={listing.priceCurrency}
+                  statusLabel={t(
+                    `realEstate.status.${listing.status === 'pending_boost' ? 'available' : listing.status}`,
+                  )}
+                  statusTone={statusTone(listing.status)}
+                  categoryLabel={t(`realEstate.listingType.${listing.listingType}`)}
+                  categoryIcon="home"
+                  createdAt={listing.createdAt}
+                  isBoosted={listing.isBoosted}
+                  boostExpiresAt={listing.boostExpiresAt}
+                  isVerified={listing.isVerified}
                   onPress={() => router.push(`/real-estate/${listing.id}`)}
-                  style={({ pressed }) => ({ opacity: pressed ? 0.94 : 1, transform: [{ scale: pressed ? 0.99 : 1 }] })}
-                >
-                  <Card shadow="medium">
-                    <View style={{ position: 'relative' }}>
-                      <Image
-                        source={{ uri: listing.heroImageUrl }}
-                        style={{ height: 176, width: '100%', borderRadius: radius.lg }}
-                        resizeMode="cover"
-                      />
-                      <View
-                        style={{
-                          position: 'absolute',
-                          top: 10,
-                          left: 10,
-                          borderRadius: 999,
-                          paddingHorizontal: 10,
-                          paddingVertical: 4,
-                          backgroundColor: 'rgba(15,23,42,0.65)',
-                        }}
-                      >
-                        <Text className="text-[10px] font-bold" style={{ color: '#ffffff' }}>
-                          {t(`realEstate.listingType.${listing.listingType}`)}
-                        </Text>
-                      </View>
-                      {boosted ? (
-                        <View
-                          style={{
-                            position: 'absolute',
-                            top: 10,
-                            right: 10,
-                            borderRadius: 999,
-                            paddingHorizontal: 10,
-                            paddingVertical: 4,
-                            backgroundColor: siam.yellow.DEFAULT,
-                          }}
-                        >
-                          <Text className="text-[10px] font-bold" style={{ color: '#1f2937' }}>
-                            {t('realEstate.featuredBadge')}
-                          </Text>
-                        </View>
-                      ) : (
-                        <View
-                          style={{
-                            position: 'absolute',
-                            top: 10,
-                            right: 10,
-                            borderRadius: 999,
-                            paddingHorizontal: 10,
-                            paddingVertical: 4,
-                            backgroundColor: badge.bg,
-                          }}
-                        >
-                          <Text className="text-[11px] font-bold" style={{ color: badge.fg }}>
-                            {t(`realEstate.status.${listing.status === 'pending_boost' ? 'available' : listing.status}`)}
-                          </Text>
-                        </View>
-                      )}
-                      {listing.sellerKind === 'dealer' ? (
-                        <View
-                          style={{
-                            position: 'absolute',
-                            bottom: 10,
-                            left: 10,
-                            borderRadius: 999,
-                            paddingHorizontal: 8,
-                            paddingVertical: 4,
-                            backgroundColor: colors.primary,
-                          }}
-                        >
-                          <Text className="text-[10px] font-semibold" style={{ color: '#ffffff' }}>
-                            {t('realEstate.sellerKind.dealerChip')}
-                          </Text>
-                        </View>
-                      ) : null}
-                    </View>
-                    <View className="mt-3 flex-row items-end justify-between gap-3">
-                      <View className="min-w-0 flex-1">
-                        <Text className="text-base font-bold" numberOfLines={2} style={{ color: colors.foreground }}>
-                          {listing.title}
-                        </Text>
-                        <Text className="mt-0.5 text-xs" style={{ color: colors.muted }}>
-                          {t(`realEstate.propertyType.${listing.propertyType}`)} · {bedsLabel(listing.bedrooms)} ·{' '}
-                          {bathsLabel(listing.bathrooms)} · {listing.areaSqm} m²
-                        </Text>
-                        {location ? (
-                          <Text className="mt-0.5 text-xs" style={{ color: colors.muted }}>
-                            {location}
-                          </Text>
-                        ) : null}
-                      </View>
-                      <View className="items-end">
-                        <Text className="text-lg font-extrabold" style={{ color: colors.primary }}>
-                          {listing.priceAmount <= 0
-                            ? t('realEstate.priceContactSeller')
-                            : formatMoney(listing.priceAmount, listing.priceCurrency)}
-                        </Text>
-                        {listing.listingType === 'rent' && listing.priceAmount > 0 ? (
-                          <Text className="text-[10px]" style={{ color: colors.muted }}>
-                            {t('realEstate.perMonth')}
-                          </Text>
-                        ) : null}
-                      </View>
-                    </View>
-                    <ListingBadges
-                      createdAt={listing.createdAt}
-                      priceAmount={listing.priceAmount}
-                      previousPriceAmount={listing.previousPriceAmount}
-                      isBoosted={listing.isBoosted}
-                      boostExpiresAt={listing.boostExpiresAt}
-                      isVerified={listing.isVerified}
-                    />
-                  </Card>
-                </Pressable>
+                />
               </FadeInView>
             );
           })}
           {filteredListings.length === 0 ? (
             <Card>
-              <Text className="text-center text-sm" style={{ color: colors.muted }}>
-                {t('realEstate.empty')}
-              </Text>
+              <EmptyState
+                icon={<Ionicons name="home-outline" size={26} color={colors.primary} />}
+                label={t('realEstate.empty')}
+              />
             </Card>
           ) : null}
         </View>

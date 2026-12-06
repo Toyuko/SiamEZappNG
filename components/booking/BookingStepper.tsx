@@ -6,13 +6,14 @@ import { useTheme } from '../../lib/theme/theme';
 
 type BookingStepperProps = {
   /** 1-based active step */
-  step: 1 | 2 | 3;
+  step: 1 | 2 | 3 | 4;
 };
 
 const STEPS = [
   { id: 1, labelKey: 'book.steps.service' },
-  { id: 2, labelKey: 'book.steps.details' },
-  { id: 3, labelKey: 'book.steps.confirm' },
+  { id: 2, labelKey: 'book.steps.quote' },
+  { id: 3, labelKey: 'book.steps.details' },
+  { id: 4, labelKey: 'book.steps.confirm' },
 ] as const;
 
 /**
@@ -30,7 +31,7 @@ export function BookingStepper({ step }: BookingStepperProps) {
         gap: spacing.compact,
         backgroundColor: isDark ? colors.card : '#FFFFFF',
         borderRadius: radius.full,
-        paddingHorizontal: 12,
+        paddingHorizontal: 10,
         paddingVertical: 10,
         borderWidth: 1,
         borderColor: isDark ? colors.border : 'rgba(255,255,255,0.65)',
@@ -43,12 +44,12 @@ export function BookingStepper({ step }: BookingStepperProps) {
 
         return (
           <View key={item.id} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 }}>
               <View
                 style={{
-                  width: 26,
-                  height: 26,
-                  borderRadius: 13,
+                  width: 22,
+                  height: 22,
+                  borderRadius: 11,
                   alignItems: 'center',
                   justifyContent: 'center',
                   backgroundColor: active || done ? siam.yellow.DEFAULT : isDark ? colors.border : '#E8EEF9',
@@ -56,7 +57,7 @@ export function BookingStepper({ step }: BookingStepperProps) {
               >
                 <Text
                   style={{
-                    fontSize: 12,
+                    fontSize: 11,
                     fontWeight: '700',
                     color: active || done ? accentForeground : colors.muted,
                   }}
@@ -67,7 +68,7 @@ export function BookingStepper({ step }: BookingStepperProps) {
               <Text
                 numberOfLines={1}
                 style={{
-                  fontSize: 12,
+                  fontSize: 10,
                   fontWeight: active ? '700' : '600',
                   color: active ? accentForeground : done ? siam.blue.navy : colors.muted,
                   flexShrink: 1,
@@ -81,7 +82,7 @@ export function BookingStepper({ step }: BookingStepperProps) {
                 style={{
                   flex: 1,
                   height: 3,
-                  marginHorizontal: 6,
+                  marginHorizontal: 4,
                   borderRadius: 2,
                   backgroundColor: done || active ? siam.yellow.DEFAULT : isDark ? colors.border : '#E8EEF9',
                 }}

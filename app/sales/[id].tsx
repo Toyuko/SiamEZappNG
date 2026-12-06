@@ -1,16 +1,18 @@
-import { useMutation } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Alert, Image, Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Linking, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ListingEnquiryForm } from '../../components/marketplace/ListingEnquiryForm';
 import { ListingBadges } from '../../components/marketplace/ListingBadges';
+import { ListingMediaHero } from '../../components/marketplace/ListingMediaHero';
 import { RelatedListingsSection } from '../../components/marketplace/RelatedListingsSection';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
-import { Input } from '../../components/ui/Input';
+import { EmptyState } from '../../components/ui/empty-state';
 import { LoadingState } from '../../components/ui/loading-state';
-import { createListingEnquiry } from '../../features/seller/seller.api';
+import { PageHeader } from '../../components/ui/PageHeader';
+import { Section } from '../../components/ui/Section';
 import {
   useCompareListing,
   useMarketplaceEngagement,
@@ -18,14 +20,11 @@ import {
   useSaveListing,
 } from '../../hooks/use-marketplace-engagement';
 import { useVehicleListing } from '../../hooks/use-sales-listings';
+import { formatMoney } from '../../lib/format/money';
 import { t } from '../../lib/i18n/i18n';
-import { spacing } from '../../lib/theme/tokens';
+import { radius, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
-
-function formatMoney(amount: number) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'THB', maximumFractionDigits: 0 }).format(amount);
-}
 
 const CONTACT_LINE_URL = 'https://line.me/R/ti/p/@siamez';
 const CONTACT_WHATSAPP_URL = 'https://wa.me/66643438768';
@@ -39,6 +38,30 @@ async function openExternalLink(url: string) {
     return;
   }
   await Linking.openURL(url);
+}
+
+function SpecTile({ label, value }: { label: string; value: string }) {
+  const { colors } = useTheme();
+  return (
+    <View
+      style={{
+        flex: 1,
+        minWidth: '46%',
+        borderRadius: radius.md,
+        borderWidth: 1,
+        borderColor: colors.border,
+        padding: spacing.cardPaddingCompact,
+        backgroundColor: colors.card,
+      }}
+    >
+      <Text className="text-xs uppercase tracking-wide" style={{ color: colors.muted }}>
+        {label}
+      </Text>
+      <Text className="mt-1 text-base font-semibold" style={{ color: colors.foreground }}>
+        {value}
+      </Text>
+    </View>
+  );
 }
 
 export default function SalesDetailScreen() {
@@ -58,34 +81,19 @@ export default function SalesDetailScreen() {
   const compareListing = useCompareListing();
   const recordView = useRecordListingView();
 
-  const [enquiryName, setEnquiryName] = useState(user?.name ?? '');
-  const [enquiryEmail, setEnquiryEmail] = useState(user?.email ?? '');
-  const [enquiryPhone, setEnquiryPhone] = useState('');
-  const [enquiryMessage, setEnquiryMessage] = useState('');
-
-  const enquiry = useMutation({
-    mutationFn: createListingEnquiry,
-    onSuccess: () => {
-      setEnquiryMessage('');
-      Alert.alert('Sent', 'Your enquiry was sent to the seller.');
-    },
-    onError: (e) =>
-      Alert.alert('Could not send', e instanceof Error ? e.message : 'Try again'),
-  });
-
   const saved = useMemo(
     () =>
       (engagement.data?.saved ?? []).some(
-        (item) => item.listingType === 'vehicle' && item.listingId === listingId
+        (item) => item.listingType === 'vehicle' && item.listingId === listingId,
       ),
-    [engagement.data?.saved, listingId]
+    [engagement.data?.saved, listingId],
   );
   const inCompare = useMemo(
     () =>
       (engagement.data?.compare ?? []).some(
-        (item) => item.listingType === 'vehicle' && item.listingId === listingId
+        (item) => item.listingType === 'vehicle' && item.listingId === listingId,
       ),
-    [engagement.data?.compare, listingId]
+    [engagement.data?.compare, listingId],
   );
 
   useEffect(() => {
@@ -95,81 +103,71 @@ export default function SalesDetailScreen() {
   }, [isAuthenticated, listingId]);
 
   if (listingQuery.isLoading) {
-    return <LoadingState label="Loading listing…" />;
+    return <LoadingState label={t('sales.loadingListing')} />;
   }
 
   return (
     <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.screenPaddingX, paddingTop: spacing.stackMd, paddingBottom: 40, gap: spacing.stackMd }}>
-        <Pressable onPress={() => router.back()} className="self-start px-1 py-1">
-          <Text className="text-sm font-medium" style={{ color: colors.muted }}>
-            {t('sales.backToInventory')}
-          </Text>
-        </Pressable>
-        <Button label={t('common.back')} variant="secondary" size="md" onPress={() => router.back()} />
+      <ScrollView
+        contentContainerStyle={{
+          paddingHorizontal: spacing.screenPaddingX,
+          paddingTop: spacing.stackMd,
+          paddingBottom: 40,
+          gap: spacing.sectionGap,
+        }}
+      >
+        <PageHeader
+          title={listing ? `${listing.year} ${listing.make} ${listing.model}` : t('sales.title')}
+          subtitle={listing?.title}
+          onBack={() => router.back()}
+          backLabel={t('sales.backToInventory')}
+        />
 
         {!listing ? (
           <Card>
-            <Text className="text-center text-sm" style={{ color: colors.muted }}>
-              {t('sales.notFound')}
-            </Text>
+            <EmptyState label={t('sales.notFound')} />
           </Card>
         ) : (
-          <Card shadow="medium">
-            <Text className="text-sm" style={{ color: colors.muted }}>
-              {t('sales.gallery')}
-            </Text>
-            <Image source={{ uri: listing.heroImageUrl }} className="h-56 w-full rounded-xl" resizeMode="cover" />
-            <Text className="mt-4 text-2xl font-bold" style={{ color: colors.primary }}>
-              {formatMoney(listing.priceAmount)}
-            </Text>
-            <Text className="mt-1 text-xl font-semibold" style={{ color: colors.foreground }}>
-              {listing.year} {listing.make} {listing.model}
-            </Text>
-            <ListingBadges
-              createdAt={listing.createdAt}
-              priceAmount={listing.priceAmount}
-              previousPriceAmount={listing.previousPriceAmount}
-              isBoosted={listing.isBoosted}
-              boostExpiresAt={listing.boostExpiresAt}
-              isVerified={listing.isVerified}
+          <>
+            <ListingMediaHero
+              imageUrl={listing.heroImageUrl}
+              priceLabel={formatMoney(listing.priceAmount)}
+              previousPriceLabel={
+                listing.previousPriceAmount != null && listing.previousPriceAmount > listing.priceAmount
+                  ? formatMoney(listing.previousPriceAmount)
+                  : null
+              }
+              statusLabel={t(`sales.status.${listing.status}`)}
             />
 
-            <View className="mt-4 rounded-xl border p-3" style={{ borderColor: colors.border }}>
-              <Text className="text-xs uppercase tracking-wide" style={{ color: colors.muted }}>
-                {t('sales.mileage')}
-              </Text>
-              <Text className="mt-1 text-base font-semibold" style={{ color: colors.foreground }}>
-                {listing.mileageKm.toLocaleString()} km
-              </Text>
-            </View>
-
-            <View className="mt-3 rounded-xl border p-3" style={{ borderColor: colors.border }}>
-              <Text className="text-xs uppercase tracking-wide" style={{ color: colors.muted }}>
-                {t('sales.category')}
-              </Text>
-              <Text className="mt-1 text-base font-semibold capitalize" style={{ color: colors.foreground }}>
-                {categoryLabel}
-              </Text>
-            </View>
-
-            <View className="mt-4 rounded-xl border p-3" style={{ borderColor: colors.border }}>
-              <Text className="text-sm font-semibold" style={{ color: colors.foreground }}>
-                {listing.title}
-              </Text>
-              <Text className="mt-1 text-sm leading-6" style={{ color: colors.muted }}>
+            <Card>
+              <ListingBadges
+                createdAt={listing.createdAt}
+                priceAmount={listing.priceAmount}
+                previousPriceAmount={listing.previousPriceAmount}
+                isBoosted={listing.isBoosted}
+                boostExpiresAt={listing.boostExpiresAt}
+                isVerified={listing.isVerified}
+              />
+              <Text className="mt-3 text-sm leading-6" style={{ color: colors.muted }}>
                 {listing.description}
               </Text>
-              <Text className="mt-3 text-xs uppercase tracking-wide" style={{ color: colors.muted }}>
-                {t(`sales.status.${listing.status}`)}
-              </Text>
-            </View>
+            </Card>
+
+            <Section title={t('sales.specs')}>
+              <View className="flex-row flex-wrap gap-2">
+                <SpecTile label={t('sales.year')} value={String(listing.year)} />
+                <SpecTile label={t('sales.mileage')} value={`${listing.mileageKm.toLocaleString()} km`} />
+                <SpecTile label={t('sales.category')} value={categoryLabel} />
+                <SpecTile label={t(`sales.status.${listing.status}`)} value={t(`sales.status.${listing.status}`)} />
+              </View>
+            </Section>
 
             {isAuthenticated ? (
-              <View className="mt-4 flex-row gap-2">
+              <View className="flex-row gap-2">
                 <View className="flex-1">
                   <Button
-                    label={saved ? 'Saved' : 'Save'}
+                    label={saved ? t('marketplace.saved') : t('marketplace.save')}
                     variant={saved ? 'secondary' : 'primary'}
                     size="md"
                     onPress={() =>
@@ -183,7 +181,7 @@ export default function SalesDetailScreen() {
                 </View>
                 <View className="flex-1">
                   <Button
-                    label={inCompare ? 'In compare' : 'Compare'}
+                    label={inCompare ? t('marketplace.inCompare') : t('marketplace.compare')}
                     variant="secondary"
                     size="md"
                     onPress={() =>
@@ -198,62 +196,55 @@ export default function SalesDetailScreen() {
               </View>
             ) : null}
 
-            <View className="mt-4 gap-2">
-              <Text className="text-base font-semibold" style={{ color: colors.foreground }}>
-                Send enquiry
-              </Text>
-              <Input label="Name" value={enquiryName} onChangeText={setEnquiryName} />
-              <Input label="Email" value={enquiryEmail} onChangeText={setEnquiryEmail} autoCapitalize="none" />
-              <Input label="Phone (optional)" value={enquiryPhone} onChangeText={setEnquiryPhone} keyboardType="phone-pad" />
-              <Input
-                label="Message"
-                value={enquiryMessage}
-                onChangeText={setEnquiryMessage}
-                multiline
-                numberOfLines={3}
+            <Card>
+              <ListingEnquiryForm
+                listingType="vehicle"
+                listingId={listingId}
+                defaultName={user?.name ?? ''}
+                defaultEmail={user?.email ?? ''}
               />
-              <Button
-                label={enquiry.isPending ? 'Sending…' : 'Send enquiry'}
-                onPress={() => {
-                  if (!enquiryName.trim() || !enquiryEmail.trim() || !enquiryMessage.trim()) {
-                    Alert.alert('Missing fields', 'Name, email, and message are required.');
-                    return;
-                  }
-                  enquiry.mutate({
-                    listingType: 'vehicle',
-                    listingId,
-                    name: enquiryName.trim(),
-                    email: enquiryEmail.trim(),
-                    phone: enquiryPhone.trim() || null,
-                    message: enquiryMessage.trim(),
-                  });
-                }}
-              />
-              <Button
-                label="Start inspection workflow"
-                variant="secondary"
-                size="md"
-                onPress={() => router.push('/(tabs)/workflows')}
-              />
-            </View>
-
-            <View className="mt-4">
-              <Text className="text-base font-semibold" style={{ color: colors.foreground }}>
-                {t('sales.contactSeller')}
-              </Text>
-              <View className="mt-3 gap-2">
-                <Button label={t('sales.contactWhatsApp')} variant="secondary" size="md" onPress={() => void openExternalLink(CONTACT_WHATSAPP_URL)} />
-                <Button label={t('sales.contactLine')} variant="secondary" size="md" onPress={() => void openExternalLink(CONTACT_LINE_URL)} />
-                <Button label={t('sales.contactCall')} variant="secondary" size="md" onPress={() => void openExternalLink(CONTACT_PHONE_URL)} />
-                <Button label={t('sales.contactEmail')} variant="secondary" size="md" onPress={() => void openExternalLink(CONTACT_EMAIL_URL)} />
+              <View className="mt-3">
+                <Button
+                  label={t('sales.startInspection')}
+                  variant="secondary"
+                  size="md"
+                  onPress={() => router.push('/(tabs)/workflows')}
+                />
               </View>
-            </View>
-          </Card>
+            </Card>
+
+            <Section title={t('sales.contactSeller')}>
+              <View className="gap-2">
+                <Button
+                  label={t('sales.contactWhatsApp')}
+                  variant="secondary"
+                  size="md"
+                  onPress={() => void openExternalLink(CONTACT_WHATSAPP_URL)}
+                />
+                <Button
+                  label={t('sales.contactLine')}
+                  variant="secondary"
+                  size="md"
+                  onPress={() => void openExternalLink(CONTACT_LINE_URL)}
+                />
+                <Button
+                  label={t('sales.contactCall')}
+                  variant="secondary"
+                  size="md"
+                  onPress={() => void openExternalLink(CONTACT_PHONE_URL)}
+                />
+                <Button
+                  label={t('sales.contactEmail')}
+                  variant="secondary"
+                  size="md"
+                  onPress={() => void openExternalLink(CONTACT_EMAIL_URL)}
+                />
+              </View>
+            </Section>
+          </>
         )}
 
-        {listingId ? (
-          <RelatedListingsSection listingType="vehicle" listingId={listingId} />
-        ) : null}
+        {listingId ? <RelatedListingsSection listingType="vehicle" listingId={listingId} /> : null}
       </ScrollView>
     </SafeAreaView>
   );

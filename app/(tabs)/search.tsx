@@ -4,12 +4,15 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
+import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
+import { EmptyState } from '../../components/ui/empty-state';
 import { Input } from '../../components/ui/Input';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Section } from '../../components/ui/Section';
 import { fetchUnifiedSearch } from '../../features/search/unified-search.api';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
+import { t } from '../../lib/i18n/i18n';
 import { spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
@@ -51,7 +54,7 @@ export default function UnifiedSearchScreen() {
     <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
       <ScrollView
         contentContainerStyle={{
-          padding: 16,
+          padding: spacing.screenPaddingX,
           gap: spacing.sectionGap,
           paddingBottom: 40,
         }}
@@ -59,64 +62,60 @@ export default function UnifiedSearchScreen() {
         keyboardDismissMode="interactive"
         automaticallyAdjustKeyboardInsets
       >
-        <PageHeader
-          title="Search"
-          subtitle="Unified Platform search — services, vehicles, properties, help."
-        />
+        <PageHeader title={t('search.title')} subtitle={t('search.hint')} />
 
         <Card>
           <Input
             value={query}
             onChangeText={setQuery}
-            placeholder="Search the platform…"
+            placeholder={t('search.placeholder')}
             onSubmitEditing={() => setSubmitted(query.trim())}
             returnKeyType="search"
           />
-          <Pressable
-            className="mt-3 rounded-xl px-4 py-3"
-            style={{ backgroundColor: colors.primary }}
-            onPress={() => setSubmitted(query.trim())}
-          >
-            <Text className="text-center text-sm font-semibold text-white">Search</Text>
-          </Pressable>
+          <View className="mt-3">
+            <Button label={t('search.openSearch')} gradient onPress={() => setSubmitted(query.trim())} />
+          </View>
         </Card>
 
         {searchQuery.isFetching ? (
           <Text className="text-sm" style={{ color: colors.muted }}>
-            Searching…
+            {t('common.loading')}
           </Text>
         ) : null}
 
-        {groups ? (
+        {submitted && !searchQuery.isFetching && groups ? (
           <>
             {(
               [
-                ['services', 'Services'],
-                ['vehicles', 'Vehicles'],
-                ['properties', 'Properties'],
+                ['services', t('tabs.services')],
+                ['vehicles', t('tabs.sales')],
+                ['properties', t('tabs.realEstate')],
                 ['lifeEvents', 'Life events'],
                 ['goals', 'Goals'],
-                ['bookings', 'Bookings'],
-                ['help', 'Help'],
+                ['bookings', t('tabs.book')],
+                ['help', t('tabs.contact')],
               ] as const
             ).map(([key, label]) => {
-              const items = (groups as Record<string, Array<{ id: string; title: string; href?: string }>>)[
-                key
-              ];
+              const items = (groups as Record<string, Array<{ id: string; title: string; href?: string }>>)[key];
               if (!items?.length) return null;
               return (
                 <Section key={key} title={label}>
                   <Card>
-                    <View className="gap-2">
-                      {items.map((item) => (
-                        <Pressable
-                          key={`${key}-${item.id}`}
-                          onPress={() => openHref(router, item.href, item.id)}
-                        >
-                          <Text className="text-sm font-semibold" style={{ color: colors.foreground }}>
-                            {item.title}
-                          </Text>
-                        </Pressable>
+                    <View>
+                      {items.map((item, index) => (
+                        <View key={`${key}-${item.id}`}>
+                          <Pressable
+                            onPress={() => openHref(router, item.href, item.id)}
+                            style={({ pressed }) => ({ opacity: pressed ? 0.75 : 1, paddingVertical: 12 })}
+                          >
+                            <Text className="text-sm font-semibold" style={{ color: colors.foreground }}>
+                              {item.title}
+                            </Text>
+                          </Pressable>
+                          {index < items.length - 1 ? (
+                            <View style={{ height: 1, backgroundColor: colors.border }} />
+                          ) : null}
+                        </View>
                       ))}
                     </View>
                   </Card>
@@ -124,6 +123,12 @@ export default function UnifiedSearchScreen() {
               );
             })}
           </>
+        ) : null}
+
+        {submitted && !searchQuery.isFetching && groups && Object.values(groups).every((g) => !g?.length) ? (
+          <Card>
+            <EmptyState label={t('sales.empty')} />
+          </Card>
         ) : null}
       </ScrollView>
     </SafeAreaView>

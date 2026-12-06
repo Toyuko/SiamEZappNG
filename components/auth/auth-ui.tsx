@@ -299,24 +299,49 @@ export function AuthSubmitButton({
   );
 }
 
-/** Secondary text-style guest / skip action — visually quieter than Sign In. */
-export function AuthSecondaryAction({ label, onPress }: { label: string; onPress: () => void }) {
-  const { colors } = useAuthColors();
+/** Outlined secondary action — clearer than plain text, still below Sign In. */
+export function AuthSecondaryAction({
+  label,
+  onPress,
+  icon = 'person-outline',
+}: {
+  label: string;
+  onPress: () => void;
+  icon?: keyof typeof Ionicons.glyphMap;
+}) {
+  const { colors, isLight } = useAuthColors();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      hitSlop={8}
       style={({ pressed }) => ({
-        alignSelf: 'center',
+        width: '100%',
         marginTop: spacing.stackMd,
-        paddingVertical: 10,
-        paddingHorizontal: 12,
-        opacity: pressed ? 0.7 : 1,
+        opacity: pressed ? 0.88 : 1,
+        transform: [{ scale: pressed ? 0.985 : 1 }],
       })}
     >
-      <Text style={{ fontSize: 14, fontWeight: '600', color: colors.muted }}>{label}</Text>
+      <View
+        style={{
+          width: '100%',
+          height: 50,
+          borderRadius: radius.md,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 8,
+          backgroundColor: isLight ? siam.blue.tint : colors.card,
+          borderWidth: 1.5,
+          borderColor: colors.primary,
+          paddingHorizontal: 16,
+        }}
+      >
+        <Ionicons name={icon} size={18} color={colors.primary} />
+        <Text style={{ fontSize: 15, fontWeight: '700', color: colors.primary, letterSpacing: -0.1 }}>
+          {label}
+        </Text>
+      </View>
     </Pressable>
   );
 }

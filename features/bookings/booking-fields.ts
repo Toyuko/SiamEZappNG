@@ -131,6 +131,42 @@ const PROPERTY_TYPE_KEYS = [
   'book.opt.property.villa',
 ] as const;
 
+const VEHICLE_REQUEST_KEYS = [
+  'book.opt.vehicleReq.find',
+  'book.opt.vehicleReq.sell',
+  'book.opt.vehicleReq.both',
+] as const;
+
+const VEHICLE_TYPE_KEYS = [
+  'book.opt.vehicleType.car',
+  'book.opt.vehicleType.motorbike',
+  'book.opt.vehicleType.both',
+] as const;
+
+const CONSTRUCTION_KEYS = [
+  'book.opt.construction.renovation',
+  'book.opt.construction.repair',
+  'book.opt.construction.new',
+  'book.opt.construction.handyman',
+  'book.opt.construction.other',
+] as const;
+
+const TRANSPORT_KEYS = [
+  'book.opt.transport.airport',
+  'book.opt.transport.city',
+  'book.opt.transport.intercity',
+  'book.opt.transport.hourly',
+  'book.opt.transport.other',
+] as const;
+
+const EVENT_KEYS = [
+  'book.opt.event.wedding',
+  'book.opt.event.corporate',
+  'book.opt.event.private',
+  'book.opt.event.venue',
+  'book.opt.event.other',
+] as const;
+
 const FIELDS_BY_SLUG: Record<string, BookingFieldDef[]> = {
   'translation-services': [
     { id: 'documentType', labelKey: 'book.documentType', optionKeys: GENERIC_DOC_KEYS },
@@ -155,6 +191,27 @@ const FIELDS_BY_SLUG: Record<string, BookingFieldDef[]> = {
   'real-estate-services': [
     { id: 'requestType', labelKey: 'book.requestType', optionKeys: REQUEST_TYPE_KEYS },
     { id: 'propertyType', labelKey: 'book.propertyType', optionKeys: PROPERTY_TYPE_KEYS },
+  ],
+  'vehicle-registration': [
+    { id: 'documentType', labelKey: 'book.vehicleType', optionKeys: VEHICLE_TYPE_KEYS },
+    { id: 'requestType', labelKey: 'book.requestType', optionKeys: VEHICLE_REQUEST_KEYS },
+  ],
+  'car-motorbike-finding-selling': [
+    { id: 'requestType', labelKey: 'book.requestType', optionKeys: VEHICLE_REQUEST_KEYS },
+    { id: 'documentType', labelKey: 'book.vehicleType', optionKeys: VEHICLE_TYPE_KEYS },
+  ],
+  'construction-handyman': [
+    { id: 'requestType', labelKey: 'book.constructionType', optionKeys: CONSTRUCTION_KEYS },
+    { id: 'propertyType', labelKey: 'book.propertyType', optionKeys: PROPERTY_TYPE_KEYS },
+  ],
+  'transportation-services': [
+    { id: 'requestType', labelKey: 'book.transportType', optionKeys: TRANSPORT_KEYS },
+  ],
+  'private-driver-service': [
+    { id: 'requestType', labelKey: 'book.transportType', optionKeys: TRANSPORT_KEYS },
+  ],
+  'event-planning-venue-services': [
+    { id: 'requestType', labelKey: 'book.eventType', optionKeys: EVENT_KEYS },
   ],
 };
 

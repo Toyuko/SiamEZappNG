@@ -44,6 +44,15 @@ export const surfaces = {
   white: '#FFFFFF',
 } as const;
 
+/** Image / modal overlays — keep marketplace cards consistent. */
+export const overlays = {
+  imageScrim: 'rgba(15,23,42,0.55)',
+  imageScrimStrong: 'rgba(15,23,42,0.72)',
+  modalScrim: 'rgba(15,23,42,0.45)',
+  onYellow: '#1f2937',
+  onPrimary: '#FFFFFF',
+} as const;
+
 /** 8-point spacing system */
 export const spacing = {
   micro: 4,

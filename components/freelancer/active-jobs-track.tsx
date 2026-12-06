@@ -2,15 +2,23 @@ import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { CheckCircle2, MapPin } from 'lucide-react-native';
 
-import type { FreelancerJob } from '../../features/freelancer/freelancer.types';
+import type { FreelancerJob, JobStatus } from '../../features/freelancer/freelancer.types';
+import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { EmptyState } from '../ui/empty-state';
+import { ProgressBar } from '../ui/ProgressBar';
 import { t } from '../../lib/i18n/i18n';
 import { jobProgressPercent } from '../../lib/jobs/auto-approve';
 import { formatJobAmount } from '../../lib/jobs/format-amount';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { radius, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+
+function statusBadgeVariant(status: JobStatus): 'success' | 'pending' | 'info' {
+  if (status === 'approved') return 'success';
+  if (status === 'completed' || status === 'completed_awaiting_review') return 'pending';
+  return 'info';
+}
 
 type ActiveJobsTrackProps = {
   jobs: FreelancerJob[];
@@ -44,17 +52,17 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
             const progress = jobProgressPercent(job.status);
             const canMarkDone = job.status === 'in_progress';
             const progressColor =
-              job.status === 'completed' || job.status === 'approved'
-                ? job.status === 'approved'
-                  ? '#10b981'
-                  : siam.yellow.DEFAULT
-                : colors.primary;
+              job.status === 'approved'
+                ? colors.success
+                : job.status === 'completed' || job.status === 'completed_awaiting_review'
+                  ? colors.warning
+                  : colors.primary;
 
             return (
               <View
                 key={job.id}
                 style={{
-                  borderRadius: 12,
+                  borderRadius: radius.sm,
                   borderWidth: 1,
                   borderColor: colors.border,
                   padding: spacing.cardPaddingCompact,
@@ -81,31 +89,16 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
                 </Pressable>
 
                 <View className="mt-3" style={{ gap: spacing.stackSm }}>
-                  <View className="flex-row justify-between">
-                    <Text className="text-xs" style={{ color: colors.muted }}>
-                      {t(`freelancer.status.${job.status}`)}
-                    </Text>
-                    <Text className="text-xs font-semibold" style={{ color: colors.primary }}>
+                  <View className="flex-row items-center justify-between">
+                    <Badge
+                      label={t(`freelancer.status.${job.status}`)}
+                      variant={statusBadgeVariant(job.status)}
+                    />
+                    <Text className="text-xs font-semibold" style={{ color: progressColor }}>
                       {progress}%
                     </Text>
                   </View>
-                  <View
-                    style={{
-                      height: 8,
-                      borderRadius: 9999,
-                      backgroundColor: colors.border,
-                      overflow: 'hidden',
-                    }}
-                  >
-                    <View
-                      style={{
-                        width: `${progress}%`,
-                        height: '100%',
-                        backgroundColor: progressColor,
-                        borderRadius: 9999,
-                      }}
-                    />
-                  </View>
+                  <ProgressBar value={progress} fillColor={progressColor} />
                 </View>
 
         {canMarkDone && onMarkDone ? (
@@ -125,7 +118,7 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
                 ) : null}
 
                 {job.status === 'completed' ? (
-                  <Text className="mt-2 text-xs" style={{ color: '#d97706' }}>
+                  <Text className="mt-2 text-xs" style={{ color: colors.warning }}>
                     {t('freelancer.awaitingClientApproval')}
                   </Text>
                 ) : null}

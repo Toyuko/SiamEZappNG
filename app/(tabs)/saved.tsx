@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
 import { Card } from '../../components/ui/Card';
+import { EmptyState } from '../../components/ui/empty-state';
 import { ErrorState } from '../../components/ui/error-state';
 import { LoadingState } from '../../components/ui/loading-state';
 import { PageHeader } from '../../components/ui/PageHeader';
@@ -14,16 +15,10 @@ import {
 } from '../../features/marketplace/saved-searches.api';
 import type { HubListingCard } from '../../features/marketplace/marketplace.types';
 import { useMarketplaceEngagement } from '../../hooks/use-marketplace-engagement';
-import { spacing } from '../../lib/theme/tokens';
+import { formatMoney } from '../../lib/format/money';
+import { t } from '../../lib/i18n/i18n';
+import { radius, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
-
-function formatMoney(amount: number, currency = 'THB') {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
 
 function ListingRow({
   card,
@@ -34,12 +29,12 @@ function ListingRow({
 }) {
   const { colors } = useTheme();
   return (
-    <Pressable onPress={onPress}>
+    <Pressable onPress={onPress} accessibilityRole="button">
       <Card>
         <View className="flex-row gap-3">
           <Image
             source={{ uri: card.heroImageUrl }}
-            className="h-16 w-16 rounded-lg"
+            style={{ height: 72, width: 72, borderRadius: radius.md }}
             resizeMode="cover"
           />
           <View className="min-w-0 flex-1">
@@ -76,16 +71,14 @@ export default function SavedHubScreen() {
   });
 
   if (engagement.isLoading) {
-    return <LoadingState label="Loading saved listings…" />;
+    return <LoadingState label={t('common.loading')} />;
   }
 
   if (engagement.isError) {
     return (
       <ErrorState
         label={
-          engagement.error instanceof Error
-            ? engagement.error.message
-            : 'Unable to load saved hub'
+          engagement.error instanceof Error ? engagement.error.message : t('common.tryAgain')
         }
         onRetry={() => void engagement.refetch()}
       />
@@ -105,22 +98,20 @@ export default function SavedHubScreen() {
     <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
       <ScrollView
         contentContainerStyle={{
-          padding: 16,
+          padding: spacing.screenPaddingX,
           gap: spacing.sectionGap,
           paddingBottom: 40,
         }}
       >
         <PageHeader
-          title="Saved & Compare"
-          subtitle={`${data?.savedCount ?? 0} saved · ${data?.compareCount ?? 0} in compare · Platform 2.1`}
+          title={t('saved.title')}
+          subtitle={t('saved.subtitle')}
         />
 
-        <Section title="Saved searches" subtitle="Filter presets synced with the website">
+        <Section title={t('saved.savedSearches')}>
           {(searchesQuery.data ?? []).length === 0 ? (
             <Card>
-              <Text className="text-sm" style={{ color: colors.muted }}>
-                Save marketplace filters from Vehicles or Real Estate — they appear here.
-              </Text>
+              <EmptyState label={t('saved.empty')} description={t('saved.emptyHint')} />
             </Card>
           ) : (
             (searchesQuery.data ?? []).map((search) => (
@@ -134,18 +125,18 @@ export default function SavedHubScreen() {
                 <Pressable
                   className="mt-2 self-start"
                   onPress={() => {
-                    Alert.alert('Delete saved search?', search.name, [
-                      { text: 'Cancel', style: 'cancel' },
+                    Alert.alert(t('sales.delete'), search.name, [
+                      { text: t('common.cancel'), style: 'cancel' },
                       {
-                        text: 'Delete',
+                        text: t('sales.delete'),
                         style: 'destructive',
                         onPress: () => removeSearch.mutate(search.id),
                       },
                     ]);
                   }}
                 >
-                  <Text className="text-xs font-semibold" style={{ color: colors.muted }}>
-                    Delete
+                  <Text className="text-xs font-semibold" style={{ color: colors.danger }}>
+                    {t('sales.delete')}
                   </Text>
                 </Pressable>
               </Card>
@@ -153,12 +144,10 @@ export default function SavedHubScreen() {
           )}
         </Section>
 
-        <Section title="Saved" subtitle="Synced with the website buyer hub">
+        <Section title={t('saved.savedListings')}>
           {(data?.saved ?? []).length === 0 ? (
             <Card>
-              <Text className="text-sm" style={{ color: colors.muted }}>
-                Save vehicles or properties from listing details to see them here.
-              </Text>
+              <EmptyState label={t('saved.empty')} />
             </Card>
           ) : (
             (data?.saved ?? []).map((card) => (
@@ -171,12 +160,10 @@ export default function SavedHubScreen() {
           )}
         </Section>
 
-        <Section title="Recently viewed" subtitle="Last listings you opened">
+        <Section title={t('saved.recentlyViewed')}>
           {(data?.recent ?? []).length === 0 ? (
             <Card>
-              <Text className="text-sm" style={{ color: colors.muted }}>
-                Browse the marketplace to build your history.
-              </Text>
+              <EmptyState label={t('saved.empty')} />
             </Card>
           ) : (
             (data?.recent ?? []).map((card) => (
@@ -189,12 +176,10 @@ export default function SavedHubScreen() {
           )}
         </Section>
 
-        <Section title="Compare" subtitle="Up to 3 listings">
+        <Section title={t('saved.compare')}>
           {(data?.compare ?? []).length === 0 ? (
             <Card>
-              <Text className="text-sm" style={{ color: colors.muted }}>
-                Add listings to compare from detail screens.
-              </Text>
+              <EmptyState label={t('saved.empty')} />
             </Card>
           ) : (
             (data?.compare ?? []).map((card) => (
