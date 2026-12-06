@@ -1,6 +1,9 @@
 /**
  * Google Play phone screenshots from a running Android emulator.
  *
+ * Soft-launch IA: Home / Services / Book / More / Account.
+ * Marketplace (Vehicles / Property) and Concierge live under More.
+ *
  * Requires: emulator booted, SiamEZ installed, adb on PATH.
  * Output: play-store/phone/*.png at 1080×1920 (9:16).
  *
@@ -120,10 +123,15 @@ function waitFor(pattern, timeout = 30_000) {
 function dismissLogBox() {
   try {
     const nodes = parseNodes(dumpUi());
-    const banner = nodes.find((n) => /Open debugger/i.test(`${n.text} ${n.desc}`));
+    const banner = nodes.find((n) => /Open debugger|Dismiss|Minimize/i.test(`${n.text} ${n.desc}`));
     if (!banner) return;
-    const x = Math.max(banner.x1 + 20, banner.x2 - 48);
-    const y = Math.round((banner.y1 + banner.y2) / 2);
+    // Prefer an explicit dismiss/minimize control when present
+    const dismiss = nodes.find((n) => /Dismiss|Minimize/i.test(`${n.text} ${n.desc}`));
+    const target = dismiss || banner;
+    const x = dismiss
+      ? Math.round((target.x1 + target.x2) / 2)
+      : Math.max(banner.x1 + 20, banner.x2 - 48);
+    const y = Math.round((target.y1 + target.y2) / 2);
     adb(['shell', 'input', 'tap', String(x), String(y)]);
     sleep(500);
   } catch {
@@ -158,6 +166,23 @@ function back() {
   adb(['shell', 'input', 'keyevent', 'KEYCODE_BACK']);
 }
 
+function openMoreItem(titlePattern) {
+  tapText(/^More$/i, { nearBottom: true });
+  sleep(900);
+  // Scroll More hub a bit if needed
+  for (let i = 0; i < 6; i++) {
+    try {
+      tapText(titlePattern, { timeout: 2_500 });
+      sleep(1_500);
+      return true;
+    } catch {
+      swipeUp();
+      sleep(400);
+    }
+  }
+  return false;
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
 
@@ -186,19 +211,18 @@ async function main() {
   }
 
   console.log('Launching SiamEZ…');
-  if (!waitFor(/Continue as Guest|Welcome back to SiamEZ/i, 4_000)) {
-    adb(['shell', 'am', 'force-stop', PKG]);
-    sleep(400);
-    adb(['shell', 'am', 'start', '-n', `${PKG}/${ACTIVITY}`]);
-    const ready = waitFor(/Continue as Guest|Welcome back|Sign In/i, 45_000);
-    if (!ready) {
-      console.log('Login copy not found yet; waiting for launch video…');
-      sleep(12_000);
-    }
-    sleep(1_500);
-  }
+  adb(['shell', 'am', 'force-stop', PKG]);
+  sleep(400);
+  adb(['shell', 'am', 'start', '-n', `${PKG}/${ACTIVITY}`]);
 
-  if (!waitFor(/Continue as Guest|Welcome back/i, 20_000)) {
+  const ready = waitFor(/Continue as Guest|Welcome back|Welcome to SiamEZ|Sign In/i, 45_000);
+  if (!ready) {
+    console.log('Login copy not found yet; waiting for launch video…');
+    sleep(12_000);
+  }
+  sleep(1_500);
+
+  if (!waitFor(/Continue as Guest|Welcome back|Welcome to SiamEZ/i, 25_000)) {
     throw new Error('Login screen did not appear');
   }
 
@@ -206,84 +230,113 @@ async function main() {
   sleep(600);
   await shot('01-welcome', 'Sign in / welcome');
 
-  tapText(/Continue as Guest/i);
-  waitFor(/Services|Featured services|Find the right service/i, 25_000);
+  // At 1080×1920 the guest CTA sits below the fold — scroll then tap.
+  let guestTapped = false;
+  for (let i = 0; i < 5; i++) {
+    try {
+      tapText(/Continue as Guest/i, { timeout: 2_500, nearBottom: true });
+      guestTapped = true;
+      break;
+    } catch {
+      swipeUp();
+      sleep(450);
+      dismissLogBox();
+    }
+  }
+  if (!guestTapped) throw new Error('Continue as Guest not found after scrolling');
+  waitFor(/Making Life in Thailand|Home|Services|Book a Service|Featured/i, 30_000);
   sleep(2_000);
-  await shot('02-services', 'Services catalog');
+  dismissLogBox();
+  await shot('02-home', 'Home hub');
 
   try {
-    tapText(/More Details/i);
-    waitFor(/Back to services|Service overview|HAPPY CLIENTS/i, 15_000);
-    sleep(1_200);
-    await shot('03-service-detail', 'Service detail');
-    back();
-    sleep(1_200);
+    tapText(/^Services$/i, { nearBottom: true });
+    waitFor(/Find the right service|FEATURED|Categories|Services/i, 20_000);
+    sleep(1_500);
+    await shot('03-services', 'Services catalog');
+  } catch (e) {
+    console.warn('services skipped:', e.message);
+  }
+
+  try {
+    const opened =
+      waitFor(/More Details|More Info|Driver|Visa|Police|Translation/i, 5_000) &&
+      (() => {
+        try {
+          tapText(/More Details|More Info/i, { timeout: 5_000 });
+          return true;
+        } catch {
+          try {
+            tapText(/Driver'?s License|Visa|Police Clearance|Translation/i, { timeout: 5_000 });
+            return true;
+          } catch {
+            return false;
+          }
+        }
+      })();
+    if (opened) {
+      waitFor(/Back to services|HAPPY CLIENTS|Book This Service|From ฿/i, 15_000);
+      sleep(1_200);
+      await shot('04-service-detail', 'Service detail');
+      back();
+      sleep(1_200);
+    }
   } catch (e) {
     console.warn('service detail skipped:', e.message);
   }
 
-  tapText(/^Sales$/i, { nearBottom: true });
-  waitFor(/Toyota|Honda|Yamaha|Fortuner|Isuzu|Mazda|Rebel|Available/i, 30_000);
-  sleep(800);
-  swipeUp();
-  sleep(700);
-  swipeUp();
-  sleep(1_000);
-  await shot('04-vehicles', 'Vehicle sales inventory');
-
-  tapText(/^(Property|Real Estate)$/i, { nearBottom: true });
-  waitFor(/Townhome|Townhouse|Condo|Bangkok|for Rent|Available/i, 30_000);
-  sleep(800);
-  swipeUp();
-  sleep(700);
-  swipeUp();
-  sleep(1_000);
-  await shot('05-real-estate', 'Real estate listings');
-
   try {
-    tapText(/^More$/i, { nearBottom: true });
-    sleep(800);
-    tapText(/Ask SiamEZ/i);
-    waitFor(/AI Concierge|Ask Concierge/i, 15_000);
-    sleep(800);
-    try {
-      tapText(/I want to move to Thailand/i, { timeout: 8_000 });
-      waitFor(/Relocating to Thailand|Visa assistance|Goal updated/i, 12_000);
-    } catch {
-      /* chips may differ */
-    }
-    sleep(1_000);
-    await shot('06-concierge', 'AI Concierge');
-  } catch (e) {
-    console.warn('concierge skipped:', e.message);
-  }
-
-  try {
-    back();
-    sleep(800);
-    if (!/Book a service/.test(visibleText())) {
-      tapText(/^More$/i, { nearBottom: true });
-      sleep(600);
-    }
-    tapText(/Book a service/i);
-    waitFor(/Client details|Book a service|Marriage/i, 15_000);
+    tapText(/^Book$/i, { nearBottom: true });
+    waitFor(/Book a service|Choose a service|Client details|Quote/i, 15_000);
     sleep(1_200);
-    await shot('07-booking', 'Booking wizard');
+    await shot('05-booking', 'Booking wizard');
   } catch (e) {
     console.warn('booking skipped:', e.message);
   }
 
   try {
-    tapText(/^Sales$/i, { nearBottom: true });
-    waitFor(/Toyota|Honda|Rebel|Available/i, 20_000);
-    swipeUp();
-    sleep(600);
-    tapText(/Honda Rebel|Toyota Fortuner|Mazda/i, { timeout: 10_000 });
-    waitFor(/Back to inventory|MILEAGE|Gallery/i, 12_000);
-    sleep(1_200);
-    await shot('08-vehicle-detail', 'Vehicle listing detail');
+    if (openMoreItem(/Ask SiamEZ/i)) {
+      waitFor(/AI Concierge|Ask Concierge/i, 15_000);
+      sleep(800);
+      try {
+        tapText(/I want to move to Thailand/i, { timeout: 8_000 });
+        waitFor(/Relocating to Thailand|Visa assistance|Goal updated/i, 12_000);
+      } catch {
+        /* chips may differ */
+      }
+      sleep(1_000);
+      await shot('06-concierge', 'AI Concierge');
+    }
   } catch (e) {
-    console.warn('vehicle detail skipped:', e.message);
+    console.warn('concierge skipped:', e.message);
+  }
+
+  try {
+    if (openMoreItem(/^Vehicles$/i)) {
+      waitFor(/Toyota|Honda|Yamaha|Fortuner|Isuzu|Mazda|Kawasaki|Rebel|Available|Sales Inventory/i, 30_000);
+      sleep(800);
+      swipeUp();
+      sleep(700);
+      swipeUp();
+      sleep(1_000);
+      await shot('07-vehicles', 'Vehicle sales inventory');
+    }
+  } catch (e) {
+    console.warn('vehicles skipped:', e.message);
+  }
+
+  try {
+    if (openMoreItem(/^(Property|Real Estate)$/i)) {
+      waitFor(/Townhome|Townhouse|Condo|Bangkok|for Rent|Available|Real Estate/i, 30_000);
+      sleep(800);
+      swipeUp();
+      sleep(700);
+      swipeUp();
+      sleep(1_000);
+      await shot('08-real-estate', 'Real estate listings');
+    }
+  } catch (e) {
+    console.warn('real estate skipped:', e.message);
   }
 
   console.log(`\nDone → ${OUT}`);

@@ -1,10 +1,17 @@
 /**
- * Google Play phone screenshots (2–8, PNG, 9:16, each side 320–3840px).
+ * Google Play phone screenshots (PNG, 9:16, 1080×1920).
  *
- * Serve:  npx serve dist -l 4173 --single
- * Run:    PORTFOLIO_BASE_URL=http://127.0.0.1:4173 node portfolio/capture-play-store.mjs
+ * Soft-launch IA: Home / Services / Book / More / Account.
+ * Marketplace (Vehicles / Property) and Concierge live under More.
  *
- * Output: play-store/phone/*.png at 1080×1920.
+ * Prerequisites:
+ *   - Metro:  CI=0 npx expo start --web   (http://localhost:8081)
+ *   - CORS proxy on :8010 (optional but recommended for live inventory)
+ *
+ * Run:
+ *   PORTFOLIO_BASE_URL=http://localhost:8081 node portfolio/capture-play-store.mjs
+ *
+ * Output: play-store/phone/*.png
  */
 import { chromium, devices } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
@@ -13,11 +20,36 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(__dirname, '..', 'play-store', 'phone');
-const BASE = process.env.PORTFOLIO_BASE_URL || 'http://127.0.0.1:4173';
+const BASE = process.env.PORTFOLIO_BASE_URL || 'http://localhost:8081';
 
 /** Classic Play Store phone size: 1080×1920 = 9:16. */
 const VIEWPORT = { width: 360, height: 640 };
 const DEVICE_SCALE = 3;
+
+const PROXY_PATCH = `(() => {
+  if (window.__siamezProxyPatched) return;
+  window.__siamezProxyPatched = true;
+  const orig = window.fetch.bind(window);
+  const TARGET = 'https://siam-e-zweb-ng.vercel.app';
+  const PROXY = 'http://127.0.0.1:8010';
+  window.fetch = (input, init) => {
+    let url = typeof input === 'string'
+      ? input
+      : (input && typeof input.url === 'string' ? input.url : String(input));
+    if (url.startsWith(TARGET)) {
+      const proxied = PROXY + url.slice(TARGET.length);
+      if (typeof input === 'string') return orig(proxied, init);
+      return orig(proxied, {
+        method: init?.method || input.method || 'GET',
+        headers: init?.headers || input.headers,
+        body: init?.body,
+        credentials: init?.credentials || input.credentials,
+        mode: 'cors',
+      });
+    }
+    return orig(input, init);
+  };
+})()`;
 
 const CONCIERGE_REPLY = {
   content:
@@ -51,7 +83,7 @@ async function scrub(page) {
   await page
     .evaluate(() => {
       document
-        .querySelectorAll('#error-overlay, [data-expo-error-overlay], [id*="LogBox"]')
+        .querySelectorAll('#error-overlay, #error-toast, [data-expo-error-overlay], [id*="LogBox"]')
         .forEach((e) => e.remove());
 
       document.querySelectorAll('video').forEach((video) => {
@@ -77,7 +109,12 @@ async function scrub(page) {
         const style = window.getComputedStyle(el);
         if (style.position !== 'fixed') return;
         const rect = el.getBoundingClientRect();
-        if (rect.width >= 48 && rect.width <= 76 && rect.right > window.innerWidth - 90 && rect.bottom > window.innerHeight - 160) {
+        if (
+          rect.width >= 48 &&
+          rect.width <= 76 &&
+          rect.right > window.innerWidth - 90 &&
+          rect.bottom > window.innerHeight - 160
+        ) {
           el.style.visibility = 'hidden';
         }
       });
@@ -102,19 +139,17 @@ async function shot(page, name, note) {
   console.log(`  ${page.url()} | ${snippet}`);
 }
 
-async function dismissVoiceOverlay(page) {
-  const close = page.getByText(/^Close$/i).last();
-  if (await close.isVisible().catch(() => false)) {
-    await close.click({ force: true }).catch(() => {});
+async function dismissOverlays(page) {
+  for (const label of ['Dismiss error', 'Minimize errors', 'Close', 'Dismiss']) {
+    const btn = page.getByRole('button', { name: label });
+    if (await btn.count()) {
+      try {
+        await btn.first().click({ timeout: 400, force: true });
+      } catch {
+        /* ignore */
+      }
+    }
   }
-  await page
-    .evaluate(() => {
-      const closeEl = [...document.querySelectorAll('div,button,span')].find((el) =>
-        /^(Close|×|X)$/i.test((el.textContent || '').trim()),
-      );
-      closeEl?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    })
-    .catch(() => {});
   await scrub(page);
 }
 
@@ -129,18 +164,101 @@ async function clickText(page, name, { exact = true, last = true } = {}) {
   });
 }
 
-async function clickTab(page, label) {
-  await clickText(page, label, { exact: true, last: true });
-  await pause(page, 1600);
-  await dismissVoiceOverlay(page);
+async function ensureTabs(page) {
+  for (let i = 0; i < 6; i++) {
+    const homeTab = page.getByRole('tab', { name: /^Home$/i });
+    if (await homeTab.count()) return true;
+    const back = page.getByRole('button', { name: /back|go back/i });
+    if (await back.count()) {
+      try {
+        await back.first().click({ timeout: 1000 });
+      } catch {
+        await page.goBack().catch(() => {});
+      }
+    } else {
+      await page.goBack().catch(() => {});
+    }
+    await pause(page, 900);
+    await dismissOverlays(page);
+  }
+  return (await page.getByRole('tab', { name: /^Home$/i }).count()) > 0;
 }
 
-async function waitUntilGone(page, text, timeoutMs = 25_000) {
-  await page
-    .getByText(text, { exact: true })
-    .first()
-    .waitFor({ state: 'detached', timeout: timeoutMs })
-    .catch(() => {});
+async function clickTab(page, label) {
+  await ensureTabs(page);
+  const tab = page.getByRole('tab', { name: new RegExp(`^${label}$`, 'i') });
+  if (!(await tab.count())) {
+    console.warn(`tab miss: ${label}`);
+    return false;
+  }
+  try {
+    await tab.first().click({ timeout: 5000 });
+  } catch {
+    await dismissOverlays(page);
+    await tab.first().click({ timeout: 5000, force: true });
+  }
+  await pause(page, 1600);
+  await dismissOverlays(page);
+  return true;
+}
+
+async function openMoreItem(page, title) {
+  const onMore = await clickTab(page, 'More');
+  if (!onMore) return false;
+  await pause(page, 500);
+  for (let i = 0; i < 8; i++) {
+    const row = page.getByText(title, { exact: true });
+    const n = await row.count();
+    for (let j = 0; j < n; j++) {
+      const cand = row.nth(j);
+      if (!(await cand.isVisible().catch(() => false))) continue;
+      try {
+        await cand.click({ timeout: 2500 });
+        await pause(page, 2000);
+        await dismissOverlays(page);
+        return true;
+      } catch {
+        /* try next */
+      }
+    }
+    await page.mouse.wheel(0, 360);
+    await pause(page, 250);
+  }
+  console.warn(`more item miss: ${title}`);
+  return false;
+}
+
+async function clickVisibleText(page, texts) {
+  for (const text of texts) {
+    const nodes = page.getByText(text, { exact: false });
+    const n = await nodes.count();
+    for (let i = 0; i < Math.min(n, 6); i++) {
+      const el = nodes.nth(i);
+      if (!(await el.isVisible().catch(() => false))) continue;
+      try {
+        await el.click({ timeout: 2000 });
+        await pause(page, 2000);
+        await dismissOverlays(page);
+        return true;
+      } catch {
+        /* next */
+      }
+    }
+  }
+  for (const label of ['More Details', 'Explore', 'View details', 'View', 'See details']) {
+    const btn = page.getByRole('button', { name: label });
+    if ((await btn.count()) && (await btn.first().isVisible().catch(() => false))) {
+      try {
+        await btn.first().click({ timeout: 1500 });
+        await pause(page, 2000);
+        await dismissOverlays(page);
+        return true;
+      } catch {
+        /* next */
+      }
+    }
+  }
+  return false;
 }
 
 async function waitForText(page, pattern, timeoutMs = 20_000) {
@@ -216,7 +334,10 @@ async function gotoLogin(page) {
   await page.goto(`${BASE}/login`, { waitUntil: 'domcontentloaded', timeout: 90_000 }).catch(() =>
     page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded', timeout: 90_000 }),
   );
+  await page.evaluate(PROXY_PATCH).catch(() => {});
   await pause(page, 2200);
+  await dismissOverlays(page);
+  await page.getByRole('button', { name: 'EN' }).click().catch(() => {});
   await page
     .getByText(/Welcome back|Continue as Guest|Sign In/i)
     .first()
@@ -236,93 +357,112 @@ async function newPhoneContext(browser) {
 
 async function main() {
   await mkdir(OUT, { recursive: true });
-  const browser = await chromium.launch({ headless: true });
+  const proxyOk = await fetch('http://127.0.0.1:8010/api/auth/login', { method: 'OPTIONS' }).catch(
+    () => null,
+  );
   console.log(`Base: ${BASE}`);
+  console.log(`CORS proxy: ${proxyOk ? proxyOk.status : 'DOWN (API may fail CORS in browser)'}`);
   console.log(`Viewport: ${VIEWPORT.width}×${VIEWPORT.height} @${DEVICE_SCALE}x → 1080×1920`);
 
+  const browser = await chromium.launch({ headless: true });
   const guestContext = await newPhoneContext(browser);
+  await guestContext.addInitScript(PROXY_PATCH);
   const page = await guestContext.newPage();
+  page.on('dialog', async (d) => {
+    try {
+      await d.dismiss();
+    } catch {
+      /* ignore */
+    }
+  });
   await installGuestProxy(page);
 
+  // 01 — Welcome / sign in
   await gotoLogin(page);
   await shot(page, '01-welcome', 'Sign in / welcome');
 
+  // Guest → Home
   await clickText(page, 'Continue as Guest', { exact: false, last: false });
-  await page.waitForURL(/services|home|more/i, { timeout: 20_000 }).catch(() => {});
+  await page.waitForURL(/home|services|more/i, { timeout: 20_000 }).catch(() => {});
   await pause(page, 2800);
-  await dismissVoiceOverlay(page);
-  await shot(page, '02-services', 'Services catalog');
+  await dismissOverlays(page);
+  await shot(page, '02-home', 'Home hub');
 
+  // 03 — Services catalog
+  await clickTab(page, 'Services');
+  await pause(page, 1200);
+  await shot(page, '03-services', 'Services catalog');
+
+  // 04 — Service detail
   try {
-    const details = page.getByText(/More Details/i).first();
-    await details.click({ force: true });
-    await pause(page, 2200);
-    await shot(page, '03-service-detail', 'Service detail');
-    await page.goBack().catch(() => clickTab(page, 'Services'));
-    await pause(page, 1600);
+    const opened = await clickVisibleText(page, [
+      'Police Clearance',
+      'Vehicle Registration',
+      "Driver's License",
+      'Visa',
+      'More Details',
+    ]);
+    if (opened) {
+      await pause(page, 1200);
+      await shot(page, '04-service-detail', 'Service detail');
+    } else {
+      console.warn('service detail skipped: no card click');
+    }
   } catch (e) {
     console.warn('service detail skipped:', e.message);
   }
 
-  await clickTab(page, 'Sales');
-  await waitUntilGone(page, 'Syncing listings with website inventory...', 30_000);
-  await waitForText(page, /Toyota|Honda|Yamaha|Fortuner|Isuzu|Mazda/i, 25_000);
-  const salesCard = page.getByText(/Toyota|Honda|Yamaha|Fortuner|Isuzu|Mazda/i).first();
-  await salesCard.scrollIntoViewIfNeeded().catch(() => {});
+  // 05 — Book
+  await ensureTabs(page);
+  await clickTab(page, 'Book');
   await pause(page, 1200);
-  await shot(page, '04-vehicles', 'Vehicle sales inventory');
+  await shot(page, '05-booking', 'Booking wizard');
 
-  await clickTab(page, 'Real Estate');
-  await waitUntilGone(page, 'Syncing listings with website inventory...', 30_000);
-  await waitForText(page, /Townhome|Townhouse|Condo|Bangkok|Samut Prakan|for Rent/i, 25_000);
-  const reCard = page.getByText(/Townhome|Townhouse|Condo|for Rent|Mega Bangna/i).first();
-  await reCard.scrollIntoViewIfNeeded().catch(() => {});
-  await pause(page, 1200);
-  await shot(page, '05-real-estate', 'Real estate listings');
-
+  // 06 — AI Concierge
   try {
-    await clickTab(page, 'More');
-    await clickText(page, 'Ask SiamEZ', { exact: true, last: true });
-    await pause(page, 2000);
-    await dismissVoiceOverlay(page);
-
-    const chip = page.getByText('I want to move to Thailand', { exact: true }).last();
-    await chip.waitFor({ state: 'attached', timeout: 10_000 });
-    await chip.click({ force: true });
-    await dismissVoiceOverlay(page);
-    await waitForText(page, /Relocating to Thailand|Visa assistance|Goal updated/i, 12_000);
-    await dismissVoiceOverlay(page);
-    await pause(page, 800);
-    await shot(page, '06-concierge', 'AI Concierge with recommendations');
+    if (await openMoreItem(page, 'Ask SiamEZ')) {
+      await pause(page, 1000);
+      const chip = page.getByText('I want to move to Thailand', { exact: true }).last();
+      if (await chip.isVisible().catch(() => false)) {
+        await chip.click({ force: true }).catch(() => {});
+        await waitForText(page, /Relocating to Thailand|Visa assistance|Goal updated/i, 12_000);
+      }
+      await pause(page, 800);
+      await shot(page, '06-concierge', 'AI Concierge');
+    } else {
+      await shot(page, '06-concierge', 'More hub (concierge fallback)');
+    }
   } catch (e) {
     console.warn('concierge skipped:', e.message);
     await clickTab(page, 'More').catch(() => {});
     await shot(page, '06-concierge', 'More hub (concierge fallback)');
   }
 
+  // 07 — Vehicles (scroll past chrome into listing cards)
   try {
-    await page.goBack().catch(() => clickTab(page, 'More'));
-    await pause(page, 1200);
-    await dismissVoiceOverlay(page);
-    await clickText(page, 'Book a service', { last: true });
-    await pause(page, 2200);
-    await shot(page, '07-booking', 'Booking wizard');
+    if (await openMoreItem(page, 'Vehicles')) {
+      await waitForText(page, /Toyota|Honda|Yamaha|Fortuner|Isuzu|Mazda|Kawasaki|฿|THB/i, 25_000);
+      await page.mouse.wheel(0, 520);
+      await pause(page, 1200);
+      await shot(page, '07-vehicles', 'Vehicle sales inventory');
+    }
   } catch (e) {
-    console.warn('booking skipped:', e.message);
+    console.warn('vehicles skipped:', e.message);
   }
 
+  // 08 — Property (scroll past filter stack into listing photos)
   try {
-    await clickTab(page, 'Sales');
-    await waitForText(page, /Toyota|Honda|Yamaha|Fortuner|Isuzu|Mazda/i, 20_000);
-    await salesCard.click({ force: true });
-    await page.waitForURL(/sales\/.+/, { timeout: 8_000 }).catch(() => {});
-    await pause(page, 2500);
-    await shot(page, '08-vehicle-detail', 'Vehicle listing detail');
+    if (await openMoreItem(page, 'Property')) {
+      await waitForText(page, /Townhome|Townhouse|Condo|Bangkok|for Rent|฿|THB/i, 25_000);
+      await page.mouse.wheel(0, 780);
+      await pause(page, 1400);
+      await shot(page, '08-real-estate', 'Real estate listings');
+    } else if (await openMoreItem(page, 'Vehicles')) {
+      const opened = await clickVisibleText(page, ['Toyota', 'Honda', 'Mazda', 'Rebel', 'Fortuner', 'Kawasaki']);
+      if (opened) await shot(page, '08-real-estate', 'Vehicle detail fallback');
+    }
   } catch (e) {
-    console.warn('vehicle detail skipped, using More:', e.message);
-    await clickTab(page, 'More').catch(() => {});
-    await pause(page, 800);
-    await shot(page, '08-vehicle-detail', 'More hub fallback');
+    console.warn('real estate skipped:', e.message);
   }
 
   await guestContext.close();
