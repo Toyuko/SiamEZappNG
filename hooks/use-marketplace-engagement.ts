@@ -65,7 +65,6 @@ export function useCompareListing() {
 }
 
 export function useRecordListingView() {
-  const qc = useQueryClient();
   return useMutation({
     mutationFn: ({
       listingType,
@@ -74,8 +73,6 @@ export function useRecordListingView() {
       listingType: MarketplaceListingType;
       listingId: string;
     }) => recordMarketplaceView(listingType, listingId),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: marketplaceEngagementKey });
-    },
+    // Views are analytics-only — do not refetch the full engagement hub on every open.
   });
 }

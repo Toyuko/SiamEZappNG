@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
+import { CachedImage } from '../../components/ui/CachedImage';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/empty-state';
 import { ErrorState } from '../../components/ui/error-state';
@@ -32,10 +33,10 @@ function ListingRow({
     <Pressable onPress={onPress} accessibilityRole="button">
       <Card>
         <View className="flex-row gap-3">
-          <Image
+          <CachedImage
             source={{ uri: card.heroImageUrl }}
             style={{ height: 72, width: 72, borderRadius: radius.md }}
-            resizeMode="cover"
+            recyclingKey={card.listingId}
           />
           <View className="min-w-0 flex-1">
             <Text className="text-sm font-semibold" style={{ color: colors.foreground }} numberOfLines={2}>

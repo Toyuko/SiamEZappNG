@@ -26,6 +26,8 @@ type AuthState = {
   guestProfile: GuestProfile | null;
   isBootstrapping: boolean;
   setSession: (params: { accessToken: string; user: AuthUser; userRole?: UserRole | null }) => void;
+  /** Restore JWT (+ optional cached role) without waiting on /me — unblocks cold start. */
+  restoreToken: (params: { accessToken: string; userRole?: UserRole | null }) => void;
   setUserRole: (role: UserRole) => void;
   enterGuestMode: (profile?: GuestProfile) => void;
   updateGuestProfile: (profile: GuestProfile) => void;
@@ -47,6 +49,13 @@ export const useAuthStore = create<AuthState>((set) => ({
       userRole: userRole ?? null,
       isGuest: false,
       guestProfile: null,
+    }),
+  restoreToken: ({ accessToken, userRole }) =>
+    set({
+      accessToken,
+      userRole: userRole ?? null,
+      isGuest: false,
+      isBootstrapping: false,
     }),
   setUserRole: (role) => set({ userRole: role }),
   enterGuestMode: (profile) => set({ accessToken: null, user: null, userRole: null, isGuest: true, guestProfile: profile ?? null }),

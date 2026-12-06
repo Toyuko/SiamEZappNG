@@ -1,5 +1,4 @@
-import ChatWootWidget from '@chatwoot/react-native-widget';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { Platform } from 'react-native';
 
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
@@ -9,9 +8,21 @@ import { resolveChatwootConfig } from './config';
 import { clearChatwootLocalIdentity } from './storage';
 import { useSupportChatStore } from './support-chat-store';
 
+type ChatWootWidgetProps = {
+  websiteToken: string;
+  baseUrl: string;
+  locale: string;
+  colorScheme: 'light' | 'dark';
+  isModalVisible: boolean;
+  closeModal: () => void;
+  user: { identifier?: string; name?: string; email?: string; avatar_url?: string };
+  customAttributes: Record<string, unknown>;
+};
+
 /**
  * Single app-wide Chatwoot host. Mount once from app/_layout.tsx.
  * Entry points must call openSupportChat() — never import the widget elsewhere.
+ * The Chatwoot package is loaded only when the sheet opens so it stays off the cold-start path.
  */
 export function SupportChatHost() {
   const config = useMemo(() => resolveChatwootConfig(), []);
@@ -27,6 +38,7 @@ export function SupportChatHost() {
   const userId = useAuthStore((s) => s.user?.id ?? null);
   const isGuest = useAuthStore((s) => s.isGuest);
   const previousIdentityRef = useRef<string | null>(null);
+  const [Widget, setWidget] = useState<ComponentType<ChatWootWidgetProps> | null>(null);
 
   // When the signed-in customer changes (or auth ↔ guest), drop widget cookie + close.
   useEffect(() => {
@@ -40,16 +52,31 @@ export function SupportChatHost() {
     }
   }, [accessToken, isGuest, reset, userId]);
 
+  useEffect(() => {
+    if (!isVisible || Widget || Platform.OS === 'web' || !config.enabled) {
+      return;
+    }
+    let cancelled = false;
+    void import('@chatwoot/react-native-widget').then((mod) => {
+      if (!cancelled) {
+        setWidget(() => mod.default as ComponentType<ChatWootWidgetProps>);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [Widget, config.enabled, isVisible]);
+
   if (!config.enabled || Platform.OS === 'web') {
     return null;
   }
 
-  if (!isVisible || !user) {
+  if (!isVisible || !user || !Widget) {
     return null;
   }
 
   return (
-    <ChatWootWidget
+    <Widget
       websiteToken={config.websiteToken}
       baseUrl={config.baseUrl}
       locale={language === 'th' ? 'th' : 'en'}

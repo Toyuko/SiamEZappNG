@@ -64,6 +64,10 @@ export default function CasesScreen() {
         data={filtered}
         keyExtractor={(item) => item.id}
         ListHeaderComponent={listHeader}
+        initialNumToRender={8}
+        maxToRenderPerBatch={8}
+        windowSize={7}
+        removeClippedSubviews
         ListEmptyComponent={
           <EmptyState
             label={t('cases.empty')}

@@ -54,6 +54,7 @@ export function useJobTrackingRealtime({
   const [isLive, setIsLive] = useState(false);
   const [toasts, setToasts] = useState<TrackingMessageToast[]>([]);
   const toastIdRef = useRef(0);
+  const toastTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const subscriptionRef = useRef<ReturnType<typeof subscribeToJobChannel>>(null);
 
   const dismissToast = useCallback((id: string) => {
@@ -65,13 +66,15 @@ export function useJobTrackingRealtime({
     setToasts((previous) => [...previous, { id, message }]);
     void playNotificationSound();
     const timer = setTimeout(() => dismissToast(id), TOAST_MS);
-    return () => clearTimeout(timer);
+    toastTimers.current.push(timer);
   }, [dismissToast]);
 
   const silentRefetch = useCallback(async () => {
     try {
-      const data = await fetchJobTracking(jobId, role);
-      queryClient.setQueryData<JobTrackingPayload>(queryKey, data);
+      await queryClient.fetchQuery({
+        queryKey,
+        queryFn: () => fetchJobTracking(jobId, role),
+      });
     } catch {
       // Background sync — ignore transient failures.
     }
@@ -143,6 +146,8 @@ export function useJobTrackingRealtime({
       subscriptionRef.current?.unsubscribe();
       subscriptionRef.current = null;
       setIsLive(false);
+      toastTimers.current.forEach((timer) => clearTimeout(timer));
+      toastTimers.current = [];
     };
   }, [enabled, jobId, onAppForeground, setupSubscription, silentRefetch]);
 

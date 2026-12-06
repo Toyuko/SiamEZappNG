@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
-import { Alert, ScrollView, Text, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { Alert, FlatList, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -17,6 +17,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { Section } from '../../components/ui/Section';
 import { createSavedSearch } from '../../features/marketplace/saved-searches.api';
 import type { ListingStatus, SalesListing, VehicleCategory } from '../../features/sales/sales.types';
+import { useDebouncedValue } from '../../hooks/use-debounced-value';
 import {
   useCreateVehicleListing,
   useDeleteVehicleListing,
@@ -86,6 +87,7 @@ export default function SalesScreen() {
   const qc = useQueryClient();
 
   const [search, setSearch] = useState('');
+  const debouncedSearch = useDebouncedValue(search, 300);
   const [category, setCategory] = useState<'all' | VehicleCategory>('all');
   const [sort, setSort] = useState<'latest' | 'priceAsc' | 'priceDesc' | 'yearDesc' | 'yearAsc'>('latest');
   const [minPrice, setMinPrice] = useState('');
@@ -98,7 +100,7 @@ export default function SalesScreen() {
 
   const filters = useMemo(
     () => ({
-      search,
+      search: debouncedSearch,
       category,
       sort,
       minPrice: parseInteger(minPrice) || undefined,
@@ -107,7 +109,7 @@ export default function SalesScreen() {
       maxYear: parseInteger(maxYear) || undefined,
       pageSize: 48,
     }),
-    [category, maxPrice, maxYear, minPrice, minYear, search, sort]
+    [category, debouncedSearch, maxPrice, maxYear, minPrice, minYear, sort]
   );
 
   const listingsQuery = useSalesListings(filters);
@@ -205,28 +207,53 @@ export default function SalesScreen() {
     });
   };
 
-  return (
-    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.screenPaddingX, paddingTop: spacing.stackMd, paddingBottom: 40 + VOICE_FAB_SCROLL_EXTRA, gap: spacing.sectionGap }}>
-        <FadeInView delay={0} distance={22}>
-          <PageHeader title={t('sales.title')} subtitle={t('sales.subtitle')} />
-        </FadeInView>
-        {loadingRemote ? (
-          <Card compact>
-            <Text className="text-sm" style={{ color: colors.muted }}>
-              {t('sales.syncing')}
-            </Text>
-          </Card>
-        ) : null}
-        {loadError ? (
-          <Card compact>
-            <Text className="text-sm" style={{ color: colors.muted }}>
-              {t('sales.syncFailed')}
-            </Text>
-          </Card>
-        ) : null}
+  const renderListing = useCallback(
+    ({ item: listing }: { item: SalesListing }) => (
+      <MarketplaceListingCard
+        heroImageUrl={listing.heroImageUrl}
+        title={`${listing.make} ${listing.model}`}
+        subtitle={`${listing.year} · ${listing.mileageKm.toLocaleString()} km`}
+        priceLabel={formatMoney(listing.priceAmount)}
+        priceAmount={listing.priceAmount}
+        previousPriceAmount={listing.previousPriceAmount}
+        statusLabel={t(`sales.status.${listing.status}`)}
+        statusTone={statusTone(listing.status)}
+        categoryLabel={t(
+          listing.category === 'motorcycle' ? 'sales.categoryMotorcycles' : 'sales.categoryCars'
+        )}
+        categoryIcon={listing.category === 'motorcycle' ? 'bicycle' : 'car-sport'}
+        createdAt={listing.createdAt}
+        isBoosted={listing.isBoosted}
+        boostExpiresAt={listing.boostExpiresAt}
+        isVerified={listing.isVerified}
+        recyclingKey={listing.id}
+        onPress={() => router.push(`/sales/${listing.id}`)}
+      />
+    ),
+    [router],
+  );
 
-        <FadeInView delay={80}>
+  const listHeader = (
+    <View style={{ gap: spacing.sectionGap, marginBottom: spacing.sectionGap }}>
+      <FadeInView delay={0} distance={22}>
+        <PageHeader title={t('sales.title')} subtitle={t('sales.subtitle')} />
+      </FadeInView>
+      {loadingRemote ? (
+        <Card compact>
+          <Text className="text-sm" style={{ color: colors.muted }}>
+            {t('sales.syncing')}
+          </Text>
+        </Card>
+      ) : null}
+      {loadError ? (
+        <Card compact>
+          <Text className="text-sm" style={{ color: colors.muted }}>
+            {t('sales.syncFailed')}
+          </Text>
+        </Card>
+      ) : null}
+
+      <FadeInView delay={80}>
         <Card>
           <View className="gap-3">
             <Input placeholder={t('sales.searchPlaceholder')} value={search} onChangeText={setSearch} />
@@ -266,45 +293,15 @@ export default function SalesScreen() {
             />
           </View>
         </Card>
-        </FadeInView>
+      </FadeInView>
+    </View>
+  );
 
-        <View className="gap-3">
-          {listings.map((listing, index) => (
-            <FadeInView key={listing.id} delay={Math.min(index * 60, 320)} distance={18} scaleFrom={0.98}>
-              <MarketplaceListingCard
-                heroImageUrl={listing.heroImageUrl}
-                title={`${listing.make} ${listing.model}`}
-                subtitle={`${listing.year} · ${listing.mileageKm.toLocaleString()} km`}
-                priceLabel={formatMoney(listing.priceAmount)}
-                priceAmount={listing.priceAmount}
-                previousPriceAmount={listing.previousPriceAmount}
-                statusLabel={t(`sales.status.${listing.status}`)}
-                statusTone={statusTone(listing.status)}
-                categoryLabel={t(
-                  listing.category === 'motorcycle' ? 'sales.categoryMotorcycles' : 'sales.categoryCars'
-                )}
-                categoryIcon={listing.category === 'motorcycle' ? 'bicycle' : 'car-sport'}
-                createdAt={listing.createdAt}
-                isBoosted={listing.isBoosted}
-                boostExpiresAt={listing.boostExpiresAt}
-                isVerified={listing.isVerified}
-                onPress={() => router.push(`/sales/${listing.id}`)}
-              />
-            </FadeInView>
-          ))}
-          {listings.length === 0 && !loadingRemote ? (
-            <Card>
-              <EmptyState
-                icon={<Ionicons name="car-sport-outline" size={26} color={colors.primary} />}
-                label={t('sales.empty')}
-              />
-            </Card>
-          ) : null}
-        </View>
-
-        <Section title={t('sales.manageTitle')} subtitle={t('sales.manageSubtitle')}>
-          {isAuthenticated ? (
-            <Card>
+  const listFooter = (
+    <View style={{ gap: spacing.sectionGap, marginTop: spacing.sectionGap }}>
+      <Section title={t('sales.manageTitle')} subtitle={t('sales.manageSubtitle')}>
+        {isAuthenticated ? (
+          <Card>
             <View className="gap-2">
               <Input label={t('sales.form.title')} value={formState.title} onChangeText={(value) => setFormState((prev) => ({ ...prev, title: value }))} />
               <View className="flex-row gap-2">
@@ -342,68 +339,99 @@ export default function SalesScreen() {
                 {isEditing ? <Button label={t('sales.form.cancelEdit')} variant="secondary" onPress={resetForm} /> : null}
               </View>
             </View>
-            </Card>
-          ) : (
-            <Card>
-              <Text className="text-sm" style={{ color: colors.muted }}>
-                {t('sales.loginRequired')}
-              </Text>
-            </Card>
-          )}
-        </Section>
+          </Card>
+        ) : (
+          <Card>
+            <Text className="text-sm" style={{ color: colors.muted }}>
+              {t('sales.loginRequired')}
+            </Text>
+          </Card>
+        )}
+      </Section>
 
-        {isAuthenticated ? (
-          <Section title={t('sales.myListings')}>
-            {myListings.map((listing) => (
-              <Card key={`my-${listing.id}`} compact>
-                <View className="flex-row items-center justify-between">
-                  <View className="min-w-0 flex-1 pr-3">
-                    <Text className="text-base font-semibold" numberOfLines={1} style={{ color: colors.foreground }}>
-                      {listing.make} {listing.model}
-                    </Text>
-                    <Text className="text-xs" style={{ color: colors.muted }}>
-                      {formatMoney(listing.priceAmount)}
-                    </Text>
-                  </View>
-                  <View className="flex-row gap-2">
-                    <Button
-                      size="md"
-                      label={t('sales.edit')}
-                      variant="secondary"
-                      onPress={() => {
-                        setEditingId(listing.id);
-                        setFormState(listingToForm(listing));
-                      }}
-                    />
-                    <Button
-                      size="md"
-                      label={t('sales.delete')}
-                      variant="secondary"
-                      onPress={() =>
-                        deleteListing.mutate(listing.id, {
-                          onError: (e) =>
-                            Alert.alert(
-                              'Could not delete',
-                              e instanceof Error ? e.message : 'Try again'
-                            ),
-                        })
-                      }
-                    />
-                  </View>
+      {isAuthenticated ? (
+        <Section title={t('sales.myListings')}>
+          {myListings.map((listing) => (
+            <Card key={`my-${listing.id}`} compact>
+              <View className="flex-row items-center justify-between">
+                <View className="min-w-0 flex-1 pr-3">
+                  <Text className="text-base font-semibold" numberOfLines={1} style={{ color: colors.foreground }}>
+                    {listing.make} {listing.model}
+                  </Text>
+                  <Text className="text-xs" style={{ color: colors.muted }}>
+                    {formatMoney(listing.priceAmount)}
+                  </Text>
                 </View>
-              </Card>
-            ))}
-            {myListings.length === 0 ? (
-              <Card compact>
-                <EmptyState
-                  icon={<Ionicons name="pricetags-outline" size={26} color={colors.primary} />}
-                  label={t('sales.noOwnedListings')}
-                />
-              </Card>
-            ) : null}
-          </Section>
-        ) : null}
-      </ScrollView>
+                <View className="flex-row gap-2">
+                  <Button
+                    size="md"
+                    label={t('sales.edit')}
+                    variant="secondary"
+                    onPress={() => {
+                      setEditingId(listing.id);
+                      setFormState(listingToForm(listing));
+                    }}
+                  />
+                  <Button
+                    size="md"
+                    label={t('sales.delete')}
+                    variant="secondary"
+                    onPress={() =>
+                      deleteListing.mutate(listing.id, {
+                        onError: (e) =>
+                          Alert.alert(
+                            'Could not delete',
+                            e instanceof Error ? e.message : 'Try again'
+                          ),
+                      })
+                    }
+                  />
+                </View>
+              </View>
+            </Card>
+          ))}
+          {myListings.length === 0 ? (
+            <Card compact>
+              <EmptyState
+                icon={<Ionicons name="pricetags-outline" size={26} color={colors.primary} />}
+                label={t('sales.noOwnedListings')}
+              />
+            </Card>
+          ) : null}
+        </Section>
+      ) : null}
+    </View>
+  );
+
+  return (
+    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
+      <FlatList
+        data={listings}
+        keyExtractor={(item) => item.id}
+        renderItem={renderListing}
+        ListHeaderComponent={listHeader}
+        ListFooterComponent={listFooter}
+        initialNumToRender={6}
+        maxToRenderPerBatch={8}
+        windowSize={7}
+        removeClippedSubviews
+        ListEmptyComponent={
+          !loadingRemote ? (
+            <Card>
+              <EmptyState
+                icon={<Ionicons name="car-sport-outline" size={26} color={colors.primary} />}
+                label={t('sales.empty')}
+              />
+            </Card>
+          ) : null
+        }
+        ItemSeparatorComponent={() => <View style={{ height: spacing.stackMd }} />}
+        contentContainerStyle={{
+          paddingHorizontal: spacing.screenPaddingX,
+          paddingTop: spacing.stackMd,
+          paddingBottom: 40 + VOICE_FAB_SCROLL_EXTRA,
+        }}
+      />
     </SafeAreaView>
   );
 }

@@ -24,12 +24,13 @@ export function useLifeEventsCatalog() {
   });
 }
 
-export function useLifeEventRuns() {
-  const enabled = useSessionQueryEnabled();
+export function useLifeEventRuns(options?: { enabled?: boolean }) {
+  const sessionEnabled = useSessionQueryEnabled();
+  const enabled = options?.enabled ?? true;
   return useQuery({
     queryKey: lifeEventRunsKey,
     queryFn: fetchMyLifeEventRuns,
-    enabled,
+    enabled: sessionEnabled && enabled,
   });
 }
 

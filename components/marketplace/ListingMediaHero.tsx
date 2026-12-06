@@ -1,5 +1,6 @@
-import { Image, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
+import { CachedImage } from '../ui/CachedImage';
 import { overlays, radius, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
@@ -21,10 +22,10 @@ export function ListingMediaHero({
 
   return (
     <View style={{ position: 'relative', borderRadius: radius.xl, overflow: 'hidden' }}>
-      <Image
+      <CachedImage
         source={{ uri: imageUrl }}
         style={{ width: '100%', height: 240, backgroundColor: colors.border }}
-        resizeMode="cover"
+        recyclingKey={imageUrl}
       />
       <View
         pointerEvents="none"

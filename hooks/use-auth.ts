@@ -18,6 +18,7 @@ import { endSession } from '../lib/session/end-session';
 import { getAppQueryClient } from '../lib/query/query-client';
 import { getAccessToken, saveAccessToken } from '../lib/storage/session-storage';
 import { getUserRole, saveUserRole } from '../lib/storage/user-role-storage';
+import { perfMark } from '../lib/perf/marks';
 import type { AuthUser } from '../store/auth-store';
 import { useAuthStore, type UserRole } from '../store/auth-store';
 
@@ -28,12 +29,18 @@ async function resolveUserRole(user: AuthUser, storedRole: UserRole | null) {
 }
 
 export function useAuth() {
-  const { setSession, enterGuestMode, setBootstrapping } = useAuthStore();
+  const setSession = useAuthStore((s) => s.setSession);
+  const restoreToken = useAuthStore((s) => s.restoreToken);
+  const enterGuestMode = useAuthStore((s) => s.enterGuestMode);
+  const setBootstrapping = useAuthStore((s) => s.setBootstrapping);
 
   const applySession = useCallback(
-    async (token: string, user: AuthUser) => {
-      // Drop any prior user's React Query cache before installing the new session.
-      getAppQueryClient().clear();
+    async (token: string, user: AuthUser, options?: { clearCache?: boolean }) => {
+      // Drop any prior user's React Query cache before installing a new login session.
+      // Bootstrap restores the same user — skip the clear to keep warm cache.
+      if (options?.clearCache !== false) {
+        getAppQueryClient().clear();
+      }
       await saveAccessToken(token);
       const storedRole = await getUserRole();
       const userRole = await resolveUserRole(user, storedRole);
@@ -103,14 +110,20 @@ export function useAuth() {
       if (!token) {
         return;
       }
+      // Unblock first paint / launch overlay with the stored JWT + role.
+      // Profile (/me) refreshes in the background and must not gate interactivity.
+      const storedRole = await getUserRole();
+      restoreToken({ accessToken: token, userRole: storedRole });
+      perfMark('bootstrap_token_ready');
       const user = await getMe(token);
-      await applySession(token, user);
+      await applySession(token, user, { clearCache: false });
+      perfMark('bootstrap_complete');
     } catch {
       await endSession();
     } finally {
       setBootstrapping(false);
     }
-  }, [applySession, setBootstrapping]);
+  }, [applySession, restoreToken, setBootstrapping]);
 
   const logout = useCallback(async () => {
     await endSession();

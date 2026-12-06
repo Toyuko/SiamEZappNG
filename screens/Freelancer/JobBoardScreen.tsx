@@ -210,13 +210,16 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
     highlightTimers.current.set(jobId, timer);
   }, []);
 
+  const toastTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
   const pushToast = useCallback((message: string) => {
     const id = `toast-${++toastIdRef.current}`;
     setToasts((prev) => [...prev, { id, message }]);
     void playNotificationSound();
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       setToasts((prev) => prev.filter((toast) => toast.id !== id));
     }, TOAST_MS);
+    toastTimers.current.push(timer);
   }, []);
 
   const prependJob = useCallback(
@@ -310,6 +313,8 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
     return () => {
       highlightTimers.current.forEach((timer) => clearTimeout(timer));
       highlightTimers.current.clear();
+      toastTimers.current.forEach((timer) => clearTimeout(timer));
+      toastTimers.current = [];
     };
   }, []);
 
@@ -365,10 +370,19 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
           <FlatList
             data={jobs}
             keyExtractor={(item) => item.id}
-            scrollEnabled={!nestedInScrollView}
+            // Nested mode keeps a bounded height so virtualization still works
+            // (scrollEnabled={false} would mount every row inside the parent ScrollView).
+            scrollEnabled
             nestedScrollEnabled={nestedInScrollView}
-            style={{ marginTop: spacing.stackMd }}
+            style={{
+              marginTop: spacing.stackMd,
+              ...(nestedInScrollView ? { maxHeight: 420 } : null),
+            }}
             contentContainerStyle={{ gap: spacing.stackMd, paddingBottom: 4 }}
+            initialNumToRender={6}
+            maxToRenderPerBatch={8}
+            windowSize={7}
+            removeClippedSubviews
             ListEmptyComponent={<EmptyState label={t('freelancer.noOpenJobs')} />}
             renderItem={({ item }) => (
               <JobBoardCard

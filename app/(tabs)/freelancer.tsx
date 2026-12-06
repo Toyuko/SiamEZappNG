@@ -37,7 +37,9 @@ export default function FreelancerScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const softLaunch = useSoftLaunch();
-  const { userRole, accessToken, isGuest } = useAuthStore();
+  const userRole = useAuthStore((s) => s.userRole);
+  const accessToken = useAuthStore((s) => s.accessToken);
+  const isGuest = useAuthStore((s) => s.isGuest);
   const dashboardQuery = useFreelancerDashboard();
   const completeMutation = useMarkJobComplete();
   const [completingJobId, setCompletingJobId] = useState<string | null>(null);

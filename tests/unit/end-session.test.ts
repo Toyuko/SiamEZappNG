@@ -40,8 +40,11 @@ vi.mock('../../services/notificationService', () => ({
 const resetSupportLocalSession = vi.fn();
 const supportReset = vi.fn();
 
-vi.mock('../../features/support', () => ({
+vi.mock('../../features/support/storage', () => ({
   resetSupportLocalSession: () => resetSupportLocalSession(),
+}));
+
+vi.mock('../../features/support/support-chat-store', () => ({
   useSupportChatStore: {
     getState: () => ({ reset: supportReset }),
   },

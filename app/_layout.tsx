@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { useFonts } from 'expo-font';
 import { Stack, useRouter, useSegments } from 'expo-router';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { enableScreens } from 'react-native-screens';
 
 import {
@@ -17,13 +17,14 @@ import {
 import { AppProviders } from '../components/providers/app-providers';
 import { VoiceFirstProvider } from '../components/voice/VoiceFirstProvider';
 import { LaunchAnimation } from '../components/ui/LaunchAnimation';
-import { SupportChatHost } from '../features/support';
+import { SupportChatHost } from '../features/support/SupportChatHost';
 import { useAuth } from '../hooks/use-auth';
 import { LaunchAnimationProvider } from '../hooks/use-launch-animation';
 import { useSoftLaunch } from '../hooks/use-soft-launch';
 import { useAutoUpdate } from '../hooks/useAutoUpdate';
 import { trackFunnel } from '../lib/analytics/funnel';
 import { isCorporateRole } from '../lib/auth/role';
+import { perfMark, perfMeasure } from '../lib/perf/marks';
 import { SOFT_LAUNCH_DEFERRED_ROUTES } from '../lib/soft-launch';
 import { installDefaultFont } from '../lib/theme/install-default-font';
 import { useAuthStore } from '../store/auth-store';
@@ -40,14 +41,20 @@ function RootNavigator() {
   const segments = useSegments();
   const softLaunch = useSoftLaunch();
   const { bootstrapSession } = useAuth();
-  const { accessToken, isGuest, isBootstrapping, userRole, user } = useAuthStore();
+  const accessToken = useAuthStore((s) => s.accessToken);
+  const isGuest = useAuthStore((s) => s.isGuest);
+  const isBootstrapping = useAuthStore((s) => s.isBootstrapping);
+  const userRole = useAuthStore((s) => s.userRole);
+  const user = useAuthStore((s) => s.user);
   const isFreelancer = userRole === 'freelancer' || user?.role === 'freelancer';
   const isCorporate = isCorporateRole(userRole, user?.role);
-  // Non-blocking: Geist applies as soon as it loads (web also wires it via CSS).
-  useFonts({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold });
+  // Single font pass: Geist + Ionicons only (MaterialCommunityIcons was unused).
   const [fontsLoaded, fontError] = useFonts({
+    Geist_400Regular,
+    Geist_500Medium,
+    Geist_600SemiBold,
+    Geist_700Bold,
     ...Ionicons.font,
-    ...MaterialCommunityIcons.font,
   });
   const isE2E = process.env.EXPO_PUBLIC_E2E === 'true';
   const { checkForUpdate } = useAutoUpdate();
@@ -60,7 +67,11 @@ function RootNavigator() {
     () => ({ launchComplete: launchComplete || isE2E }),
     [isE2E, launchComplete],
   );
-  const handleLaunchComplete = useCallback(() => setLaunchComplete(true), []);
+  const handleLaunchComplete = useCallback(() => {
+    perfMark('launch_complete');
+    perfMeasure('cold_to_launch_complete', 'app_js_start', 'launch_complete');
+    setLaunchComplete(true);
+  }, []);
 
   // Fallback: never leave the launch overlay blocking the app if the animation callback fails.
   useEffect(() => {
@@ -85,6 +96,7 @@ function RootNavigator() {
     if (!launchComplete) {
       return;
     }
+    perfMark('first_interactive');
     void checkForUpdate();
   }, [checkForUpdate, launchComplete]);
 
@@ -181,6 +193,7 @@ function RootNavigator() {
     segments,
     softLaunch.enabled,
     softLaunch.showFreelancers,
+    softLaunch.showSmartMatch,
     userRole,
   ]);
 
@@ -188,6 +201,12 @@ function RootNavigator() {
     <LaunchAnimationProvider value={launchContext}>
       <View style={{ flex: 1 }}>
         <Stack screenOptions={{ headerShown: false }} />
+        {/* Defer voice + Chatwoot until after launch so cold start stays lean. */}
+        {launchComplete ? (
+          <VoiceFirstProvider>
+            <SupportChatHost />
+          </VoiceFirstProvider>
+        ) : null}
         {!launchComplete ? (
           <LaunchAnimation ready={isReady} variant={launchVariant} onComplete={handleLaunchComplete} />
         ) : null}
@@ -199,10 +218,7 @@ function RootNavigator() {
 export default function RootLayout() {
   return (
     <AppProviders>
-      <VoiceFirstProvider>
-        <RootNavigator />
-        <SupportChatHost />
-      </VoiceFirstProvider>
+      <RootNavigator />
     </AppProviders>
   );
 }

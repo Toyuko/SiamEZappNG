@@ -12,12 +12,13 @@ import { useSessionQueryEnabled } from './use-session-query-enabled';
 
 export const goalsQueryKey = ['goals'] as const;
 
-export function useGoals() {
-  const enabled = useSessionQueryEnabled();
+export function useGoals(options?: { enabled?: boolean }) {
+  const sessionEnabled = useSessionQueryEnabled();
+  const enabled = options?.enabled ?? true;
   return useQuery({
     queryKey: goalsQueryKey,
     queryFn: fetchMyGoals,
-    enabled,
+    enabled: sessionEnabled && enabled,
   });
 }
 

@@ -4,8 +4,12 @@ export function createAppQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 20_000,
+        // Lists/catalogs stay fresh briefly; avoid burst refetch when switching tabs.
+        staleTime: 60_000,
+        gcTime: 30 * 60_000,
         retry: 1,
+        refetchOnWindowFocus: false,
+        refetchOnReconnect: true,
       },
     },
   });

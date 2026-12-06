@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useMemo, useState, type ReactNode } from 'react';
-import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { Alert, FlatList, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -21,6 +21,7 @@ import type {
   PropertyType,
   RealEstateListing,
 } from '../../features/real-estate/real-estate.types';
+import { useDebouncedValue } from '../../hooks/use-debounced-value';
 import {
   useCreatePropertyListing,
   useDeletePropertyListing,
@@ -162,6 +163,7 @@ export default function RealEstateScreen() {
   const qc = useQueryClient();
 
   const [search, setSearch] = useState('');
+  const debouncedSearch = useDebouncedValue(search, 300);
   const [propertyType, setPropertyType] = useState<'all' | PropertyType>('all');
   const [listingType, setListingType] = useState<'all' | PropertyListingType>('all');
   const [sellerKind, setSellerKind] = useState<'all' | PropertySellerKind>('all');
@@ -182,7 +184,7 @@ export default function RealEstateScreen() {
 
   const filters = useMemo(
     () => ({
-      search,
+      search: debouncedSearch,
       propertyType,
       listingType,
       sellerKind,
@@ -193,7 +195,7 @@ export default function RealEstateScreen() {
       province: province.trim() || undefined,
       pageSize: 48,
     }),
-    [listingType, maxPrice, minBeds, minPrice, propertyType, province, search, sellerKind, sort]
+    [debouncedSearch, listingType, maxPrice, minBeds, minPrice, propertyType, province, sellerKind, sort]
   );
 
   const listingsQuery = useRealEstateListings(filters);
@@ -309,16 +311,51 @@ export default function RealEstateScreen() {
     });
   };
 
-  return (
-    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
-      <ScrollView
-        contentContainerStyle={{
-          paddingHorizontal: spacing.screenPaddingX,
-          paddingTop: spacing.stackMd,
-          paddingBottom: 40 + VOICE_FAB_SCROLL_EXTRA,
-          gap: spacing.sectionGap,
-        }}
-      >
+  const renderListing = useCallback(
+    ({ item: listing }: { item: RealEstateListing }) => {
+      const location = [listing.district, listing.province].filter(Boolean).join(', ');
+      const subtitleParts = [
+        t(`realEstate.propertyType.${listing.propertyType}`),
+        bedsLabel(listing.bedrooms),
+        bathsLabel(listing.bathrooms),
+        `${listing.areaSqm} m²`,
+        location || null,
+      ].filter(Boolean);
+      const priceLabel =
+        listing.priceAmount <= 0
+          ? t('realEstate.priceContactSeller')
+          : `${formatMoney(listing.priceAmount, listing.priceCurrency)}${
+              listing.listingType === 'rent' ? ` ${t('realEstate.perMonth')}` : ''
+            }`;
+      return (
+        <MarketplaceListingCard
+          heroImageUrl={listing.heroImageUrl}
+          title={listing.title}
+          subtitle={subtitleParts.join(' · ')}
+          priceLabel={priceLabel}
+          priceAmount={listing.priceAmount}
+          previousPriceAmount={listing.previousPriceAmount}
+          priceCurrency={listing.priceCurrency}
+          statusLabel={t(
+            `realEstate.status.${listing.status === 'pending_boost' ? 'available' : listing.status}`,
+          )}
+          statusTone={statusTone(listing.status)}
+          categoryLabel={t(`realEstate.listingType.${listing.listingType}`)}
+          categoryIcon="home"
+          createdAt={listing.createdAt}
+          isBoosted={listing.isBoosted}
+          boostExpiresAt={listing.boostExpiresAt}
+          isVerified={listing.isVerified}
+          recyclingKey={listing.id}
+          onPress={() => router.push(`/real-estate/${listing.id}`)}
+        />
+      );
+    },
+    [router],
+  );
+
+  const listHeader = (
+    <View style={{ gap: spacing.sectionGap, marginBottom: spacing.sectionGap }}>
         <FadeInView delay={0} distance={22}>
           <PageHeader title={t('realEstate.title')} subtitle={t('realEstate.subtitle')} />
         </FadeInView>
@@ -483,58 +520,11 @@ export default function RealEstateScreen() {
             </View>
           </Card>
         </FadeInView>
+    </View>
+  );
 
-        <View className="gap-3">
-          {filteredListings.map((listing, index) => {
-            const location = [listing.district, listing.province].filter(Boolean).join(', ');
-            const subtitleParts = [
-              t(`realEstate.propertyType.${listing.propertyType}`),
-              bedsLabel(listing.bedrooms),
-              bathsLabel(listing.bathrooms),
-              `${listing.areaSqm} m²`,
-              location || null,
-            ].filter(Boolean);
-            const priceLabel =
-              listing.priceAmount <= 0
-                ? t('realEstate.priceContactSeller')
-                : `${formatMoney(listing.priceAmount, listing.priceCurrency)}${
-                    listing.listingType === 'rent' ? ` ${t('realEstate.perMonth')}` : ''
-                  }`;
-            return (
-              <FadeInView key={listing.id} delay={Math.min(index * 60, 320)} distance={18} scaleFrom={0.98}>
-                <MarketplaceListingCard
-                  heroImageUrl={listing.heroImageUrl}
-                  title={listing.title}
-                  subtitle={subtitleParts.join(' · ')}
-                  priceLabel={priceLabel}
-                  priceAmount={listing.priceAmount}
-                  previousPriceAmount={listing.previousPriceAmount}
-                  priceCurrency={listing.priceCurrency}
-                  statusLabel={t(
-                    `realEstate.status.${listing.status === 'pending_boost' ? 'available' : listing.status}`,
-                  )}
-                  statusTone={statusTone(listing.status)}
-                  categoryLabel={t(`realEstate.listingType.${listing.listingType}`)}
-                  categoryIcon="home"
-                  createdAt={listing.createdAt}
-                  isBoosted={listing.isBoosted}
-                  boostExpiresAt={listing.boostExpiresAt}
-                  isVerified={listing.isVerified}
-                  onPress={() => router.push(`/real-estate/${listing.id}`)}
-                />
-              </FadeInView>
-            );
-          })}
-          {filteredListings.length === 0 ? (
-            <Card>
-              <EmptyState
-                icon={<Ionicons name="home-outline" size={26} color={colors.primary} />}
-                label={t('realEstate.empty')}
-              />
-            </Card>
-          ) : null}
-        </View>
-
+  const listFooter = (
+    <View style={{ gap: spacing.sectionGap, marginTop: spacing.sectionGap }}>
         <Card>
           <Text className="text-lg font-bold" style={{ color: colors.foreground }}>
             {t('realEstate.manageTitle')}
@@ -745,7 +735,38 @@ export default function RealEstateScreen() {
             />
           </View>
         </Card>
-      </ScrollView>
+    </View>
+  );
+
+  return (
+    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
+      <FlatList
+        data={filteredListings}
+        keyExtractor={(item) => item.id}
+        renderItem={renderListing}
+        ListHeaderComponent={listHeader}
+        ListFooterComponent={listFooter}
+        initialNumToRender={6}
+        maxToRenderPerBatch={8}
+        windowSize={7}
+        removeClippedSubviews
+        ListEmptyComponent={
+          !loadingRemote ? (
+            <Card>
+              <EmptyState
+                icon={<Ionicons name="home-outline" size={26} color={colors.primary} />}
+                label={t('realEstate.empty')}
+              />
+            </Card>
+          ) : null
+        }
+        ItemSeparatorComponent={() => <View style={{ height: spacing.stackMd }} />}
+        contentContainerStyle={{
+          paddingHorizontal: spacing.screenPaddingX,
+          paddingTop: spacing.stackMd,
+          paddingBottom: 40 + VOICE_FAB_SCROLL_EXTRA,
+        }}
+      />
     </SafeAreaView>
   );
 }

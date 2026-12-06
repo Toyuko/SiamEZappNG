@@ -134,7 +134,8 @@ export async function watchPositionAsync(options: WatchPositionOptions): Promise
       {
         accuracy: Location.Accuracy.Balanced,
         timeInterval: LIVE_TRANSIT_INTERVAL_MS,
-        distanceInterval: 0,
+        // Align with broadcast gate so the OS can coalesce GPS wakeups.
+        distanceInterval: LIVE_TRANSIT_MIN_DISTANCE_METERS,
       },
       (position) => {
         options.onPosition({

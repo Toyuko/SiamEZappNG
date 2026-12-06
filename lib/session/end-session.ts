@@ -1,4 +1,5 @@
-import { resetSupportLocalSession, useSupportChatStore } from '../../features/support';
+import { resetSupportLocalSession } from '../../features/support/storage';
+import { useSupportChatStore } from '../../features/support/support-chat-store';
 import { clearUserRole } from '../storage/user-role-storage';
 import { clearAccessToken } from '../storage/session-storage';
 import { getAppQueryClient } from '../query/query-client';

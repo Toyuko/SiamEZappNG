@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image, Pressable, Text, View } from 'react-native';
+import { memo } from 'react';
+import { Pressable, Text, View } from 'react-native';
 
 import { ListingBadges } from './ListingBadges';
+import { CachedImage } from '../ui/CachedImage';
 import { Card } from '../ui/Card';
 import { formatMoney } from '../../lib/format/money';
 import { overlays, radius, spacing } from '../../lib/theme/tokens';
@@ -23,10 +25,11 @@ export type MarketplaceListingCardProps = {
   isBoosted?: boolean;
   boostExpiresAt?: string | null;
   isVerified?: boolean;
+  recyclingKey?: string;
   onPress: () => void;
 };
 
-export function MarketplaceListingCard({
+function MarketplaceListingCardComponent({
   heroImageUrl,
   title,
   subtitle,
@@ -42,6 +45,7 @@ export function MarketplaceListingCard({
   isBoosted,
   boostExpiresAt,
   isVerified,
+  recyclingKey,
   onPress,
 }: MarketplaceListingCardProps) {
   const { colors } = useTheme();
@@ -68,10 +72,10 @@ export function MarketplaceListingCard({
     >
       <Card shadow="medium">
         <View style={{ position: 'relative' }}>
-          <Image
+          <CachedImage
             source={{ uri: heroImageUrl }}
             style={{ height: 176, width: '100%', borderRadius: radius.lg }}
-            resizeMode="cover"
+            recyclingKey={recyclingKey ?? heroImageUrl}
           />
           {statusLabel ? (
             <View
@@ -153,3 +157,5 @@ export function MarketplaceListingCard({
     </Pressable>
   );
 }
+
+export const MarketplaceListingCard = memo(MarketplaceListingCardComponent);

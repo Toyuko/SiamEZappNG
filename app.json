@@ -211,7 +211,9 @@
         {
           "icon": "./assets/android-icon-monochrome.png",
           "color": "#0645B5",
-          "sounds": ["./assets/sounds/ez_notification.wav"]
+          "sounds": [
+            "./assets/sounds/ez_notification.wav"
+          ]
         }
       ],
       [
@@ -254,7 +256,7 @@
             "minSdkVersion": 24,
             "compileSdkVersion": 36,
             "targetSdkVersion": 36,
-            "enableMinifyInReleaseBuilds": false
+            "enableMinifyInReleaseBuilds": true
           },
           "ios": {
             "deploymentTarget": "15.1"
@@ -262,7 +264,8 @@
         }
       ],
       "expo-audio",
-      "expo-video"
+      "expo-video",
+      "expo-image"
     ]
   }
 }

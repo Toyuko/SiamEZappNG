@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { InteractionManager, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -52,12 +53,18 @@ export default function DashboardScreen() {
     isCorporate: isCorporateRole(userRole, user?.role),
   });
   const { colors } = useTheme();
+  // Primary dashboard shell first; secondary widgets after interactions settle.
+  const [secondaryReady, setSecondaryReady] = useState(false);
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => setSecondaryReady(true));
+    return () => task.cancel();
+  }, []);
   const overviewQuery = useDashboard();
   const casesQuery = useCases();
-  const goalsQuery = useGoals();
-  const lifeEventsQuery = useLifeEventRuns();
-  const engagementQuery = useMarketplaceEngagement();
-  const recommendationsQuery = useRecommendations();
+  const goalsQuery = useGoals({ enabled: secondaryReady });
+  const lifeEventsQuery = useLifeEventRuns({ enabled: secondaryReady });
+  const engagementQuery = useMarketplaceEngagement(secondaryReady);
+  const recommendationsQuery = useRecommendations(secondaryReady);
 
   const isLoading = overviewQuery.isLoading || casesQuery.isLoading;
   const isError = overviewQuery.isError || casesQuery.isError;
