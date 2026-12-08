@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "additionalDirectories": ["G:/Users/touy_/Documents/GitHub/SiamEZwebNG"],
+    "allow": [
+      "Bash(npm run typecheck:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run web:*)",
+      "Bash(npx expo-doctor:*)",
+      "Bash(npx expo config:*)",
+      "Bash(adb devices:*)"
+    ],
+    "deny": [
+      "Read(./credentials/**)",
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Edit(./credentials/**)"
+    ]
+  },
+  "enabledMcpjsonServers": ["expo"]
+}
