@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react';
-import { Animated, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Check } from 'lucide-react-native';
 
 import type { TrackingHistoryEntry, TrackingStatus } from '../../types/tracking';
@@ -36,24 +35,11 @@ function formatTimestamp(iso: string, locale: string) {
   });
 }
 
+/** Static ring — the previous infinite pulse loop kept the UI thread busy for as long as tracking was open. */
 function ActiveStepDot({ color }: { color: string }) {
-  const pulse = useRef(new Animated.Value(1)).current;
-
-  useEffect(() => {
-    const animation = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulse, { toValue: 1.15, duration: 900, useNativeDriver: true }),
-        Animated.timing(pulse, { toValue: 1, duration: 900, useNativeDriver: true }),
-      ]),
-    );
-    animation.start();
-    return () => animation.stop();
-  }, [pulse]);
-
   return (
-    <Animated.View
+    <View
       style={{
-        transform: [{ scale: pulse }],
         width: 32,
         height: 32,
         borderRadius: radius.full,
@@ -72,7 +58,7 @@ function ActiveStepDot({ color }: { color: string }) {
           backgroundColor: '#ffffff',
         }}
       />
-    </Animated.View>
+    </View>
   );
 }
 

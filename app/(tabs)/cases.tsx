@@ -1,80 +1,90 @@
-import { useMemo, useState } from 'react';
-import { FlatList, Pressable, Text, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { Briefcase } from 'lucide-react-native';
 
-import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
+import { CaseCard } from '../../components/cases/CaseCard';
 import { EmptyState } from '../../components/ui/empty-state';
 import { ErrorState } from '../../components/ui/error-state';
-import { LoadingState } from '../../components/ui/loading-state';
 import { PageHeader } from '../../components/ui/PageHeader';
-import { StatusBadge } from '../../components/ui/status-badge';
+import { SkeletonList } from '../../components/ui/Skeleton';
+import { VOICE_FAB_SCROLL_EXTRA } from '../../components/voice/voice-fab-layout';
+import { isClosedCase, sortCasesByRecent } from '../../features/cases/case-progress';
+import type { ClientCase } from '../../features/cases/cases.types';
 import { useCases } from '../../hooks/use-cases';
 import { trackFunnel } from '../../lib/analytics/funnel';
-import { formatDisplayDate } from '../../lib/datetime/format';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { radius, siam, spacing, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type TabId = 'active' | 'completed';
-
-const COMPLETED_STATUSES = new Set(['COMPLETED', 'CANCELLED', 'CLOSED', 'DONE']);
 
 export default function CasesScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const language = useLanguageStore((state) => state.language);
-  const { data, isLoading, isError, refetch, error } = useCases();
+  const { data, isLoading, isError, refetch, error, isRefetching } = useCases();
   const [tab, setTab] = useState<TabId>('active');
 
-  const cases = data ?? [];
-  const filtered = useMemo(() => {
-    if (tab === 'completed') {
-      return cases.filter((item) => COMPLETED_STATUSES.has(String(item.status).toUpperCase()));
-    }
-    return cases.filter((item) => !COMPLETED_STATUSES.has(String(item.status).toUpperCase()));
-  }, [cases, tab]);
+  const { active, completed } = useMemo(() => {
+    const sorted = sortCasesByRecent(data ?? []);
+    return {
+      active: sorted.filter((item) => !isClosedCase(item.status)),
+      completed: sorted.filter((item) => isClosedCase(item.status)),
+    };
+  }, [data]);
 
-  const activeCount = cases.filter((item) => !COMPLETED_STATUSES.has(String(item.status).toUpperCase())).length;
+  const visible = tab === 'active' ? active : completed;
 
-  if (isLoading) {
-    return <LoadingState label={t('cases.loading')} />;
-  }
+  const renderItem = useCallback(
+    ({ item }: { item: ClientCase }) => <CaseCard item={item} language={language} />,
+    [language],
+  );
 
-  if (isError) {
-    return <ErrorState label={error instanceof Error ? error.message : t('cases.loadError')} onRetry={() => void refetch()} />;
-  }
+  const onRefresh = useCallback(() => {
+    void refetch();
+  }, [refetch]);
 
   const listHeader = (
     <View style={{ gap: spacing.sectionGap, marginBottom: spacing.stackMd }}>
       <PageHeader title={t('cases.title')} subtitle={t('cases.subtitle')} />
-      <View className="flex-row gap-2">
+      <View
+        accessibilityRole="tablist"
+        className="flex-row"
+        style={{
+          padding: 4,
+          gap: 4,
+          borderRadius: radius.full,
+          backgroundColor: colors.card,
+          borderWidth: 1,
+          borderColor: colors.border,
+        }}
+      >
         {(
           [
-            { id: 'active' as const, label: t('cases.tabActive', { count: activeCount }) },
-            { id: 'completed' as const, label: t('cases.tabCompleted') },
+            { id: 'active' as const, label: t('cases.tabActive', { count: active.length }) },
+            { id: 'completed' as const, label: t('cases.tabCompletedCount', { count: completed.length }) },
           ] as const
         ).map((item) => {
           const selected = tab === item.id;
           return (
             <Pressable
               key={item.id}
+              accessibilityRole="tab"
+              accessibilityState={{ selected }}
               onPress={() => setTab(item.id)}
               style={{
                 flex: 1,
-                paddingVertical: 10,
+                minHeight: 40,
+                justifyContent: 'center',
                 borderRadius: radius.full,
                 alignItems: 'center',
-                backgroundColor: selected ? siam.yellow.DEFAULT : colors.card,
-                borderWidth: 1,
-                borderColor: selected ? siam.yellow.dark : colors.border,
+                backgroundColor: selected ? siam.blue.DEFAULT : 'transparent',
               }}
             >
-              <Text className="text-sm font-semibold" style={{ color: selected ? siam.blue.navy : colors.foreground }}>
-                {item.label}
-              </Text>
+              <Text style={{ ...textStyles.label, color: selected ? '#FFFFFF' : colors.muted }}>{item.label}</Text>
             </Pressable>
           );
         })}
@@ -82,45 +92,52 @@ export default function CasesScreen() {
     </View>
   );
 
+  if (isError && !data) {
+    return (
+      <ErrorState
+        label={error instanceof Error ? error.message : t('cases.loadError')}
+        onRetry={() => void refetch()}
+      />
+    );
+  }
+
   return (
-    <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
+    <SafeAreaView className="flex-1" edges={['top', 'left', 'right']} style={{ backgroundColor: colors.background }}>
       <FlatList
-        data={filtered}
+        data={isLoading ? [] : visible}
         keyExtractor={(item) => item.id}
         ListHeaderComponent={listHeader}
+        refreshControl={
+          <RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.primary} colors={[colors.primary]} />
+        }
         ListEmptyComponent={
-          <View style={{ gap: 16 }}>
-            <EmptyState label={t('cases.empty')} />
-            <Button
-              label={t('home.bookService')}
-              variant="accent"
-              gradient
-              onPress={() => {
+          isLoading ? (
+            <SkeletonList count={3} lines={3} />
+          ) : tab === 'active' ? (
+            <EmptyState
+              icon={Briefcase}
+              label={t('cases.emptyActiveTitle')}
+              description={t('cases.emptyActiveBody')}
+              actionLabel={t('home.bookService')}
+              onAction={() => {
                 trackFunnel('booking_started', { source: 'cases_empty' });
                 router.push('/(tabs)/book');
               }}
             />
-          </View>
+          ) : (
+            <EmptyState icon={Briefcase} label={t('cases.emptyCompletedTitle')} description={t('cases.emptyCompletedBody')} />
+          )
         }
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32, gap: spacing.stackMd }}
-        renderItem={({ item }) => (
-          <Card>
-            <Pressable onPress={() => router.push(`/cases/${item.id}`)}>
-              <Text className="text-base font-bold" style={{ color: colors.foreground }}>
-                {item.title}
-              </Text>
-              <Text className="mt-1 text-sm" style={{ color: colors.muted }}>
-                {item.serviceType}
-              </Text>
-              <View className="mt-3 flex-row items-center justify-between">
-                <StatusBadge status={item.status} />
-                <Text className="text-xs" style={{ color: colors.muted }}>
-                  {formatDisplayDate(item.updatedAt, language)}
-                </Text>
-              </View>
-            </Pressable>
-          </Card>
-        )}
+        contentContainerStyle={{
+          paddingHorizontal: spacing.screenPaddingX,
+          paddingTop: spacing.standard,
+          paddingBottom: 32 + VOICE_FAB_SCROLL_EXTRA,
+          gap: spacing.stackMd,
+        }}
+        renderItem={renderItem}
+        initialNumToRender={6}
+        windowSize={7}
+        removeClippedSubviews
       />
     </SafeAreaView>
   );

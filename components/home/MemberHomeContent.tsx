@@ -1,27 +1,28 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { ChevronRight, FilePen } from 'lucide-react-native';
 import { useEffect, useMemo } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
-import type { ClientCase } from '../../features/cases/cases.types';
+import { isClosedCase, needsClientAction, sortCasesByRecent } from '../../features/cases/case-progress';
 import { getServiceTitle } from '../../features/services/service-display';
 import { serviceCatalog } from '../../features/services/services.data';
 import { useBookingDrafts } from '../../hooks/use-booking-drafts';
 import { useCases } from '../../hooks/use-cases';
-import { useDocuments } from '../../hooks/use-documents';
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
+import { iconSize, radius, spacing, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
+import { CaseCard } from '../cases/CaseCard';
 import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
+import { EmptyState } from '../ui/empty-state';
 import { Section } from '../ui/Section';
-import { StatusBadge } from '../ui/status-badge';
-import { BookingPromoBanner } from './BookingPromoBanner';
+import { SkeletonCard } from '../ui/Skeleton';
 import { HomeHeader } from './HomeHeader';
-import { HomeHero } from './HomeHero';
+import { HomeSearchBar } from './HomeSearchBar';
 import { PopularServicesGrid } from './PopularServicesGrid';
+import { QuickActions } from './QuickActions';
 import { TrustStrip } from './TrustStrip';
 
 function firstName(displayName: string): string {
@@ -35,28 +36,14 @@ function firstName(displayName: string): string {
   return trimmed.split(/\s+/)[0] ?? trimmed;
 }
 
-function CaseRow({ item }: { item: ClientCase }) {
-  const router = useRouter();
-  const { colors } = useTheme();
-
-  return (
-    <Card>
-      <Pressable onPress={() => router.push(`/cases/${item.id}`)} style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}>
-        <Text className="text-base font-bold" style={{ color: colors.foreground }}>
-          {item.title}
-        </Text>
-        <Text className="mt-1 text-sm" style={{ color: colors.muted }}>
-          {item.serviceType}
-        </Text>
-        <View className="mt-3 flex-row items-center justify-between">
-          <StatusBadge status={item.status} />
-          <Text className="text-xs" style={{ color: colors.muted }}>
-            {new Date(item.updatedAt).toLocaleDateString()}
-          </Text>
-        </View>
-      </Pressable>
-    </Card>
-  );
+function greetingKey(hour: number) {
+  if (hour < 12) {
+    return 'home.greet.morning';
+  }
+  if (hour < 18) {
+    return 'home.greet.afternoon';
+  }
+  return 'home.greet.evening';
 }
 
 export function MemberHomeContent() {
@@ -65,35 +52,35 @@ export function MemberHomeContent() {
   const language = useLanguageStore((state) => state.language);
   const user = useAuthStore((state) => state.user);
   const casesQuery = useCases();
-  const documentsQuery = useDocuments();
   const { drafts } = useBookingDrafts(true);
 
-  const displayName = user?.name?.trim() || user?.email || t('common.unknownUser');
-  const greetingName = firstName(String(displayName));
+  const name = firstName(String(user?.name?.trim() || user?.email || ''));
 
-  const cases = useMemo(() => {
-    const list = casesQuery.data ?? [];
-    return [...list].sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+  const { activeCases, attention } = useMemo(() => {
+    const sorted = sortCasesByRecent(casesQuery.data ?? []);
+    const active = sorted.filter((item) => !isClosedCase(item.status));
+    return {
+      activeCases: active,
+      attention: active.filter((item) => needsClientAction(item.status)),
+    };
   }, [casesQuery.data]);
 
-  const recentCases = cases.slice(0, 3);
-  const waitingCases = cases.filter((item) => item.status === 'WAITING_CLIENT').slice(0, 3);
-  const pendingDocs = (documentsQuery.data ?? []).filter((doc) => doc.status === 'PENDING').length;
-
-  const draftItems = useMemo(() => {
-    return drafts
-      .map((draft) => {
-        const service = serviceCatalog.find((item) => item.slug === draft.slug);
-        return {
-          slug: draft.slug,
-          title: service ? getServiceTitle(service, language) : draft.slug,
-        };
-      })
+  /** Cases needing the customer come first, then most recently updated. */
+  const spotlight = useMemo(() => {
+    const seen = new Set<string>();
+    return [...attention, ...activeCases]
+      .filter((item) => (seen.has(item.id) ? false : (seen.add(item.id), true)))
       .slice(0, 2);
-  }, [drafts, language]);
+  }, [activeCases, attention]);
 
-  const hasAttention = waitingCases.length > 0 || pendingDocs > 0 || draftItems.length > 0;
-  const hasActiveBooking = recentCases.length > 0 || draftItems.length > 0;
+  const draftItems = useMemo(
+    () =>
+      drafts.slice(0, 2).map((draft) => {
+        const service = serviceCatalog.find((item) => item.slug === draft.slug);
+        return { slug: draft.slug, title: service ? getServiceTitle(service, language) : draft.slug };
+      }),
+    [drafts, language],
+  );
 
   useEffect(() => {
     trackFunnel('home_viewed', { audience: 'member' });
@@ -101,125 +88,95 @@ export function MemberHomeContent() {
 
   return (
     <>
-      <HomeHeader />
+      <HomeHeader attentionCount={attention.length} />
 
-      <HomeHero
-        badge={t('home.hub.badge')}
-        title={t('home.hub.greeting', { name: greetingName })}
-        subtitle={t('home.hub.subtitle')}
-        primaryLabel={t('home.bookService')}
-        onPrimaryPress={() => {
-          trackFunnel('booking_started', { source: 'member_home_hero' });
-          router.push('/(tabs)/book');
-        }}
-        secondaryLabel={t('home.browseServices')}
-        onSecondaryPress={() => router.push('/(tabs)/services')}
-      />
+      <View style={{ gap: spacing.stackSm }}>
+        <Text accessibilityRole="header" style={{ ...textStyles.display, color: colors.foreground }}>
+          {name ? t(greetingKey(new Date().getHours()), { name }) : t('home.greet.fallback')}
+        </Text>
+        <Text style={{ ...textStyles.body, color: colors.muted }}>
+          {attention.length > 0
+            ? t('home.greet.attention', { count: attention.length })
+            : activeCases.length > 0
+              ? t('home.greet.active', { count: activeCases.length })
+              : t('home.greet.idle')}
+        </Text>
+      </View>
 
-      <TrustStrip />
+      <HomeSearchBar />
 
-      {hasAttention ? (
-        <Section title={t('home.hub.needsAttention')} subtitle={t('home.hub.needsAttentionSubtitle')}>
-          {waitingCases.map((item) => (
-            <CaseRow key={`wait-${item.id}`} item={item} />
-          ))}
+      <QuickActions attentionCount={attention.length} />
 
-          {pendingDocs > 0 ? (
-            <Card>
-              <Pressable
-                onPress={() => router.push('/(tabs)/documents')}
-                style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}
-              >
-                <View className="flex-row items-center gap-3">
-                  <Ionicons name="document-text-outline" size={22} color={colors.primary} />
-                  <View className="min-w-0 flex-1">
-                    <Text className="text-base font-bold" style={{ color: colors.foreground }}>
-                      {t('home.hub.pendingDocuments', { count: pendingDocs })}
-                    </Text>
-                    <Text className="mt-1 text-sm" style={{ color: colors.muted }}>
-                      {t('home.hub.pendingDocumentsHint')}
-                    </Text>
-                  </View>
-                  <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-                </View>
-              </Pressable>
-            </Card>
-          ) : null}
-
+      {draftItems.length > 0 ? (
+        <View style={{ gap: spacing.stackSm }}>
           {draftItems.map((draft) => (
-            <Card key={draft.slug}>
-              <Pressable
-                onPress={() =>
-                  router.push({ pathname: '/(tabs)/book', params: { serviceSlug: draft.slug } })
-                }
-                style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}
-              >
-                <View className="flex-row items-center gap-3">
-                  <Ionicons name="create-outline" size={22} color={colors.primary} />
-                  <View className="min-w-0 flex-1">
-                    <Text className="text-base font-bold" style={{ color: colors.foreground }}>
-                      {t('home.hub.resumeBooking')}
-                    </Text>
-                    <Text className="mt-1 text-sm" style={{ color: colors.muted }}>
-                      {draft.title}
-                    </Text>
-                  </View>
-                  <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-                </View>
-              </Pressable>
-            </Card>
+            <Pressable
+              key={draft.slug}
+              accessibilityRole="button"
+              accessibilityLabel={`${t('home.hub.resumeBooking')}: ${draft.title}`}
+              onPress={() => router.push({ pathname: '/(tabs)/book', params: { serviceSlug: draft.slug } })}
+              style={({ pressed }) => ({
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: spacing.stackMd,
+                padding: spacing.cardPaddingCompact,
+                borderRadius: radius.lg,
+                borderWidth: 1,
+                borderStyle: 'dashed',
+                borderColor: colors.primary,
+                backgroundColor: colors.card,
+                opacity: pressed ? 0.85 : 1,
+              })}
+            >
+              <FilePen size={iconSize.md} color={colors.primary} />
+              <View className="min-w-0 flex-1">
+                <Text style={{ ...textStyles.bodyStrong, color: colors.foreground }}>{t('home.hub.resumeBooking')}</Text>
+                <Text numberOfLines={1} style={{ ...textStyles.caption, color: colors.muted }}>
+                  {draft.title}
+                </Text>
+              </View>
+              <ChevronRight size={iconSize.md} color={colors.muted} />
+            </Pressable>
           ))}
-        </Section>
+        </View>
       ) : null}
+
+      <Section
+        title={attention.length > 0 ? t('home.hub.needsAttention') : t('home.hub.activeCases')}
+        subtitle={attention.length > 0 ? t('home.hub.needsAttentionSubtitle') : undefined}
+      >
+        {casesQuery.isLoading ? (
+          <SkeletonCard lines={3} />
+        ) : spotlight.length > 0 ? (
+          <>
+            {spotlight.map((item) => (
+              <CaseCard key={item.id} item={item} language={language} />
+            ))}
+            {activeCases.length > spotlight.length || (casesQuery.data?.length ?? 0) > spotlight.length ? (
+              <Button
+                label={t('home.hub.viewAllCases')}
+                variant="ghost"
+                size="md"
+                onPress={() => router.push('/(tabs)/cases')}
+              />
+            ) : null}
+          </>
+        ) : (
+          <EmptyState
+            label={t('home.hub.noActiveTitle')}
+            description={t('home.hub.emptyCases')}
+            actionLabel={t('home.bookService')}
+            onAction={() => {
+              trackFunnel('booking_started', { source: 'member_empty_cases' });
+              router.push('/(tabs)/book');
+            }}
+          />
+        )}
+      </Section>
 
       <PopularServicesGrid title={t('home.whatDoYouNeed')} subtitle={t('home.chooseServiceHint')} />
 
-      {hasActiveBooking ? (
-        <BookingPromoBanner variant="track" />
-      ) : (
-        <BookingPromoBanner variant="promo" />
-      )}
-
-      <Section
-        title={t('home.hub.recentCases')}
-        subtitle={
-          casesQuery.isLoading
-            ? t('cases.loading')
-            : recentCases.length > 0
-              ? t('home.hub.recentCasesSubtitle')
-              : t('home.hub.noCasesSubtitle')
-        }
-      >
-        {casesQuery.isLoading ? (
-          <View className="items-center py-6">
-            <ActivityIndicator color={colors.primary} />
-          </View>
-        ) : recentCases.length > 0 ? (
-          <>
-            {recentCases.map((item) => (
-              <CaseRow key={item.id} item={item} />
-            ))}
-            <Button label={t('home.hub.viewAllCases')} variant="secondary" onPress={() => router.push('/(tabs)/cases')} />
-          </>
-        ) : (
-          <Card>
-            <Text className="text-sm leading-5" style={{ color: colors.muted }}>
-              {t('home.hub.emptyCases')}
-            </Text>
-            <View className="mt-4">
-              <Button
-                label={t('home.bookService')}
-                variant="accent"
-                gradient
-                onPress={() => {
-                  trackFunnel('booking_started', { source: 'member_empty_cases' });
-                  router.push('/(tabs)/book');
-                }}
-              />
-            </View>
-          </Card>
-        )}
-      </Section>
+      <TrustStrip />
     </>
   );
 }

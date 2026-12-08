@@ -142,6 +142,70 @@ export const typography = {
   button: { fontSize: 16, fontWeight: '600' as const, lineHeight: 22 },
 } as const;
 
+/** Font weights — mapped to Geist families by `install-default-font`. */
+export const fontWeight = {
+  regular: '400',
+  medium: '500',
+  semibold: '600',
+  bold: '700',
+} as const;
+
+/** Full type scale. `typography` above stays for existing callers. */
+export const textStyles = {
+  display: { fontSize: 28, fontWeight: fontWeight.bold, lineHeight: 34, letterSpacing: -0.4 },
+  title: { fontSize: 22, fontWeight: fontWeight.bold, lineHeight: 28, letterSpacing: -0.2 },
+  heading: { fontSize: 18, fontWeight: fontWeight.semibold, lineHeight: 24 },
+  bodyStrong: { fontSize: 15, fontWeight: fontWeight.semibold, lineHeight: 22 },
+  body: { fontSize: 15, fontWeight: fontWeight.regular, lineHeight: 22 },
+  label: { fontSize: 13, fontWeight: fontWeight.semibold, lineHeight: 18 },
+  caption: { fontSize: 12, fontWeight: fontWeight.regular, lineHeight: 16 },
+  overline: { fontSize: 11, fontWeight: fontWeight.bold, lineHeight: 14, letterSpacing: 0.8 },
+} as const;
+
+export type TextStyleName = keyof typeof textStyles;
+
+export const iconSize = {
+  xs: 14,
+  sm: 16,
+  md: 20,
+  lg: 24,
+  xl: 28,
+} as const;
+
+/** Minimum accessible touch target (WCAG 2.5.5 / platform HIG). */
+export const touchTarget = 44;
+
+/** Semantic elevation aliases over `shadows`. */
+export const elevation = {
+  flat: null,
+  raised: shadows.cardLight,
+  floating: shadows.cardMedium,
+  overlay: shadows.cardStrong,
+} as const;
+
+/**
+ * Status palette — one source for badges, timeline dots and banners.
+ * `bg`/`fg` are light-mode; `bgDark`/`fgDark` for dark/night themes.
+ */
+export const statusColors = {
+  info: { bg: '#E6EEFF', fg: '#0647C7', bgDark: '#1E3A8A', fgDark: '#BFDBFE' },
+  pending: { bg: '#FEF3C7', fg: '#A16207', bgDark: '#78350F', fgDark: '#FDE68A' },
+  success: { bg: '#DCFCE7', fg: '#15803D', bgDark: '#14532D', fgDark: '#BBF7D0' },
+  error: { bg: '#FEE2E2', fg: '#B91C1C', bgDark: '#7F1D1D', fgDark: '#FECACA' },
+  neutral: { bg: '#EEF2F8', fg: '#475A7A', bgDark: '#27272B', fgDark: '#D4D4D8' },
+} as const;
+
+export type StatusTone = keyof typeof statusColors;
+
+/** Brand aliases matching the 2.0 brief (blue / navy / gold). */
+export const brand = {
+  blue: siam.blue.DEFAULT,
+  navy: siam.blue.navy,
+  gold: siam.yellow.DEFAULT,
+  goldDeep: siam.yellow.dark,
+  tint: siam.blue.tint,
+} as const;
+
 /** Hero gradient — deep → dark → primary */
 export const heroGradient = {
   colors: [siam.blue.navy, siam.blue.dark, siam.blue.DEFAULT] as const,

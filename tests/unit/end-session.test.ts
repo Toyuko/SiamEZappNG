@@ -19,6 +19,11 @@ vi.mock('../../lib/storage/session-storage', () => ({
   clearAccessToken: () => clearAccessToken(),
 }));
 
+const clearCachedUser = vi.fn();
+vi.mock('../../lib/storage/cached-user', () => ({
+  clearCachedUser: () => clearCachedUser(),
+}));
+
 vi.mock('../../lib/storage/user-role-storage', () => ({
   clearUserRole: () => clearUserRole(),
 }));
@@ -72,6 +77,7 @@ describe('endSession', () => {
     expect(resetSupportLocalSession).toHaveBeenCalledTimes(1);
     expect(clearAccessToken).toHaveBeenCalledTimes(1);
     expect(clearUserRole).toHaveBeenCalledTimes(1);
+    expect(clearCachedUser).toHaveBeenCalledTimes(1);
     expect(multiRemove).toHaveBeenCalledWith([
       '@booking-draft:visa-services',
       '@siamez/concierge-journey/v1',

@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   BackHandler,
   Keyboard,
@@ -16,8 +17,6 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import * as DocumentPicker from 'expo-document-picker';
-import * as ImagePicker from 'expo-image-picker';
 import * as WebBrowser from 'expo-web-browser';
 
 import { BookingServicePicker } from '../../components/booking/BookingServicePicker';
@@ -36,11 +35,10 @@ import {
 } from '../../features/bookings/booking-fields';
 import { BOOKING_DRAFT_PREFIX } from '../../features/bookings/booking-drafts';
 import { toBackendServiceSlug } from '../../features/bookings/in-app-booking';
-import { isAllowedDocumentUpload } from '../../features/documents/document-upload-rules';
 import { getServiceTitle } from '../../features/services/service-display';
 import { getActiveServices, serviceCatalog } from '../../features/services/services.data';
 import { useCreateBooking } from '../../hooks/use-create-booking';
-import { useUploadDocument } from '../../hooks/use-upload-document';
+import { useDocumentCapture } from '../../hooks/use-document-capture';
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { buildGuestCheckoutUrl, canOpenGuestCheckout } from '../../lib/bookings/guest-checkout';
 import { createSingleFlight } from '../../lib/single-flight';
@@ -70,9 +68,23 @@ export default function BookScreen() {
   const language = useLanguageStore((s) => s.language);
   const tabBarHeight = useBottomTabBarHeight();
   const { service, serviceSlug } = useLocalSearchParams<{ service?: string; serviceSlug?: string }>();
-  const { isGuest, guestProfile, user, updateGuestProfile, accessToken } = useAuthStore();
+  const isGuest = useAuthStore((s) => s.isGuest);
+  const guestProfile = useAuthStore((s) => s.guestProfile);
+  const user = useAuthStore((s) => s.user);
+  const updateGuestProfile = useAuthStore((s) => s.updateGuestProfile);
+  const accessToken = useAuthStore((s) => s.accessToken);
   const bookingMutation = useCreateBooking();
-  const uploadMutation = useUploadDocument();
+  const capture = useDocumentCapture({
+    copyNamespace: 'book',
+    canUpload: () => {
+      if (!accessToken) {
+        Alert.alert(t('book.signInToUpload'), t('book.signInToUploadHint'));
+        return false;
+      }
+      return true;
+    },
+    onUploaded: (doc) => setUploadedDocuments((prev) => [...prev, { id: doc.id, name: doc.name }]),
+  });
 
   const [step, setStep] = useState<WizardStep>(1);
   const [fullName, setFullName] = useState('');
@@ -333,85 +345,6 @@ export default function BookScreen() {
     }
   };
 
-  const pickFile = async () => {
-    if (!accessToken) {
-      Alert.alert(t('book.signInToUpload'), t('book.signInToUploadHint'));
-      return;
-    }
-    const result = await DocumentPicker.getDocumentAsync({ multiple: false });
-    if (result.canceled) {
-      return;
-    }
-    const asset = result.assets[0];
-    if (!asset?.uri) {
-      return;
-    }
-    const allowed = isAllowedDocumentUpload({
-      name: asset.name ?? 'document',
-      mimeType: asset.mimeType ?? undefined,
-      size: asset.size,
-    });
-    if (!allowed.ok) {
-      Alert.alert(
-        t('book.uploadFailed'),
-        allowed.reason === 'size' ? t('book.fileTooLarge') : t('book.unsupportedFile'),
-      );
-      return;
-    }
-    try {
-      const uploaded = await uploadMutation.mutateAsync({
-        uri: asset.uri,
-        name: asset.name ?? 'document',
-        mimeType: asset.mimeType ?? undefined,
-      });
-      setUploadedDocuments((prev) => [...prev, { id: uploaded.id, name: uploaded.name }]);
-    } catch (error) {
-      Alert.alert(t('book.uploadFailed'), error instanceof Error ? error.message : t('book.retryMessage'));
-    }
-  };
-
-  const takePhoto = async () => {
-    if (!accessToken) {
-      Alert.alert(t('book.signInToUpload'), t('book.signInToUploadHint'));
-      return;
-    }
-    const permissions = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permissions.granted) {
-      Alert.alert(t('book.permissionRequired'), t('book.cameraAccessNeeded'));
-      return;
-    }
-    const result = await ImagePicker.launchCameraAsync({ quality: 0.7 });
-    if (result.canceled) {
-      return;
-    }
-    const asset = result.assets[0];
-    if (!asset?.uri) {
-      return;
-    }
-    const allowed = isAllowedDocumentUpload({
-      name: 'camera-upload.jpg',
-      mimeType: 'image/jpeg',
-      size: asset.fileSize,
-    });
-    if (!allowed.ok) {
-      Alert.alert(
-        t('book.uploadFailed'),
-        allowed.reason === 'size' ? t('book.fileTooLarge') : t('book.unsupportedFile'),
-      );
-      return;
-    }
-    try {
-      const uploaded = await uploadMutation.mutateAsync({
-        uri: asset.uri,
-        name: 'camera-upload.jpg',
-        mimeType: 'image/jpeg',
-      });
-      setUploadedDocuments((prev) => [...prev, { id: uploaded.id, name: uploaded.name }]);
-    } catch (error) {
-      Alert.alert(t('book.uploadFailed'), error instanceof Error ? error.message : t('book.retryMessage'));
-    }
-  };
-
   const submitBooking = async () => {
     if (bookingMutation.isPending || submitted || !selectedService) {
       return;
@@ -594,7 +527,15 @@ export default function BookScreen() {
             <Button
               label={t('book.trackCase')}
               variant={canPay || isGuest ? 'secondary' : 'primary'}
-              onPress={() => router.push(isGuest ? '/(auth)/login' : '/(tabs)/cases')}
+              onPress={() => {
+                if (isGuest) {
+                  router.push('/(auth)/login');
+                } else if (bookingResult?.caseId) {
+                  router.push(`/cases/${encodeURIComponent(bookingResult.caseId)}`);
+                } else {
+                  router.push('/(tabs)/cases');
+                }
+              }}
             />
             <Button label={t('book.chatWhatsApp')} variant="secondary" onPress={() => void openWhatsApp()} />
             <Button label={t('tabs.home')} variant="secondary" onPress={() => router.replace('/(tabs)/home')} />
@@ -643,6 +584,9 @@ export default function BookScreen() {
           <Input
             label={t('auth.fullName')}
             placeholder={t('auth.fullName')}
+            autoComplete="name"
+            textContentType="name"
+            returnKeyType="next"
             value={fullName}
             onChangeText={(v) => {
               setFullName(v);
@@ -654,7 +598,11 @@ export default function BookScreen() {
             label={t('auth.email')}
             placeholder={t('auth.email')}
             autoCapitalize="none"
+            autoCorrect={false}
             keyboardType="email-address"
+            autoComplete="email"
+            textContentType="emailAddress"
+            returnKeyType="next"
             value={email}
             onChangeText={(v) => {
               setEmail(v);
@@ -666,6 +614,8 @@ export default function BookScreen() {
             label={t('auth.phone')}
             placeholder={t('auth.phone')}
             keyboardType="phone-pad"
+            autoComplete="tel"
+            textContentType="telephoneNumber"
             value={phone}
             onChangeText={(v) => {
               setPhone(v);
@@ -739,8 +689,8 @@ export default function BookScreen() {
                 <Button
                   label={t('book.uploadFile')}
                   minHeight={52}
-                  onPress={() => void pickFile()}
-                  disabled={uploadMutation.isPending}
+                  onPress={() => void capture.pickFile()}
+                  disabled={capture.isUploading}
                 />
               </View>
               <View className="flex-1">
@@ -748,11 +698,23 @@ export default function BookScreen() {
                   label={t('book.camera')}
                   variant="secondary"
                   minHeight={52}
-                  onPress={() => void takePhoto()}
-                  disabled={uploadMutation.isPending}
+                  onPress={() => void capture.takePhoto()}
+                  disabled={capture.isUploading}
                 />
               </View>
             </View>
+            {capture.isUploading ? (
+              <View
+                accessibilityRole="progressbar"
+                className="mt-3 flex-row items-center"
+                style={{ gap: 10, padding: 10, borderRadius: radius.md, backgroundColor: siam.blue.tint }}
+              >
+                <ActivityIndicator color={siam.blue.DEFAULT} />
+                <Text numberOfLines={1} className="flex-1 text-sm" style={{ color: siam.blue.navy }}>
+                  {t('documents.uploading', { name: capture.uploadingName ?? '' })}
+                </Text>
+              </View>
+            ) : null}
             {uploadedDocuments.length > 0 ? (
               <View className="mt-3 gap-2">
                 {uploadedDocuments.map((doc) => (
@@ -878,6 +840,25 @@ export default function BookScreen() {
           keyboardDismissMode="interactive"
           automaticallyAdjustKeyboardInsets
         >
+          {draftReady && selectedService && !submitted ? (
+            <View
+              accessibilityRole="text"
+              className="flex-row items-start"
+              style={{
+                gap: 10,
+                padding: 12,
+                borderRadius: radius.md,
+                backgroundColor: colors.card,
+                borderWidth: 1,
+                borderColor: colors.border,
+              }}
+            >
+              <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
+              <Text className="flex-1 text-sm leading-5" style={{ color: colors.muted }}>
+                {t(`book.help.step${step}`)}
+              </Text>
+            </View>
+          ) : null}
           {draftReady ? (
             <View>{renderStepContent()}</View>
           ) : (

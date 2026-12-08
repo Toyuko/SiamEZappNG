@@ -6,6 +6,7 @@ import { t } from '../../lib/i18n/i18n';
 import { BookingPromoBanner } from './BookingPromoBanner';
 import { HomeHeader } from './HomeHeader';
 import { HomeHero } from './HomeHero';
+import { HomeSearchBar } from './HomeSearchBar';
 import { PopularServicesGrid } from './PopularServicesGrid';
 import { TrustStrip } from './TrustStrip';
 
@@ -35,6 +36,8 @@ export function GuestHomeContent() {
         secondaryLabel={t('home.browseServices')}
         onSecondaryPress={() => router.push('/(tabs)/services')}
       />
+
+      <HomeSearchBar />
 
       <TrustStrip />
 

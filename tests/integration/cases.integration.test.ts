@@ -36,6 +36,7 @@ describe('cases API integration', () => {
       'https://example.com/api/cases/A%2FB%20C',
       expect.objectContaining({ method: 'GET' }),
     );
-    expect(result).toEqual({ id: 'abc', title: 'Case Title' });
+    // Normalised into the app's ClientCase model (legacy flat shape still accepted).
+    expect(result).toMatchObject({ id: 'abc', title: 'Case Title', status: 'unknown', documents: [], invoices: [] });
   });
 });

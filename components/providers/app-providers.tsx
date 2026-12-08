@@ -9,7 +9,10 @@ import { usePushNotifications } from '../../hooks/use-push-notifications';
 import { setI18nLanguage } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { getAppQueryClient } from '../../lib/query/query-client';
+import { installQueryLifecycle } from '../../lib/query/query-lifecycle';
 import { useTheme } from '../../lib/theme/theme';
+
+installQueryLifecycle();
 
 function AppEnvironment() {
   const language = useLanguageStore((state) => state.language);

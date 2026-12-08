@@ -25,6 +25,7 @@ import { useAutoUpdate } from '../hooks/useAutoUpdate';
 import { trackFunnel } from '../lib/analytics/funnel';
 import { isCorporateRole } from '../lib/auth/role';
 import { SOFT_LAUNCH_DEFERRED_ROUTES } from '../lib/soft-launch';
+import { useLanguageStore } from '../lib/i18n/useLanguageStore';
 import { installDefaultFont } from '../lib/theme/install-default-font';
 import { useAuthStore } from '../store/auth-store';
 
@@ -39,10 +40,15 @@ function RootNavigator() {
   const router = useRouter();
   const segments = useSegments();
   const softLaunch = useSoftLaunch();
+  const language = useLanguageStore((state) => state.language);
   const { bootstrapSession } = useAuth();
-  const { accessToken, isGuest, isBootstrapping, userRole, user } = useAuthStore();
-  const isFreelancer = userRole === 'freelancer' || user?.role === 'freelancer';
-  const isCorporate = isCorporateRole(userRole, user?.role);
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const isGuest = useAuthStore((state) => state.isGuest);
+  const isBootstrapping = useAuthStore((state) => state.isBootstrapping);
+  const userRole = useAuthStore((state) => state.userRole);
+  const apiRole = useAuthStore((state) => state.user?.role);
+  const isFreelancer = userRole === 'freelancer' || apiRole === 'freelancer';
+  const isCorporate = isCorporateRole(userRole, apiRole);
   // Non-blocking: Geist applies as soon as it loads (web also wires it via CSS).
   useFonts({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold });
   const [fontsLoaded, fontError] = useFonts({
@@ -186,7 +192,12 @@ function RootNavigator() {
   return (
     <LaunchAnimationProvider value={launchContext}>
       <View style={{ flex: 1 }}>
-        <Stack screenOptions={{ headerShown: false }} />
+        {/*
+          `t()` is not reactive, so most screens kept the old language after EN ⇄ TH.
+          Keying the navigator remounts screens in the new language; React Navigation
+          keeps navigation state in the container, so the user stays on the same route.
+        */}
+        <Stack key={language} screenOptions={{ headerShown: false }} />
         {!launchComplete ? (
           <LaunchAnimation ready={isReady} variant={launchVariant} onComplete={handleLaunchComplete} />
         ) : null}

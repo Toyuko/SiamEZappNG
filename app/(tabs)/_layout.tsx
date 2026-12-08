@@ -28,6 +28,7 @@ import {
 import { useSoftLaunch } from '../../hooks/use-soft-launch';
 import { isCorporateRole } from '../../lib/auth/role';
 import { t } from '../../lib/i18n/i18n';
+import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { useTheme } from '../../lib/theme/theme';
 import { radius, shadows, siam } from '../../lib/theme/tokens';
 import { useAuthStore } from '../../store/auth-store';
@@ -124,9 +125,13 @@ export default function TabsLayout() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const softLaunch = useSoftLaunch();
-  const { isGuest, userRole, user } = useAuthStore();
-  const isFreelancer = userRole === 'freelancer' || user?.role === 'freelancer';
-  const isCorporate = isCorporateRole(userRole, user?.role);
+  // Subscribe so tab labels re-render when the user switches EN ⇄ TH.
+  useLanguageStore((state) => state.language);
+  const isGuest = useAuthStore((state) => state.isGuest);
+  const userRole = useAuthStore((state) => state.userRole);
+  const apiRole = useAuthStore((state) => state.user?.role);
+  const isFreelancer = userRole === 'freelancer' || apiRole === 'freelancer';
+  const isCorporate = isCorporateRole(userRole, apiRole);
   const hideWhenGuest: { href: null } | Record<string, never> = isGuest ? { href: null } : {};
   const hideWhenMember: { href: null } | Record<string, never> = isGuest ? {} : { href: null };
   const hideFreelancerTabForClient: { href: null } | Record<string, never> =

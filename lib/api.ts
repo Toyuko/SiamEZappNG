@@ -8,6 +8,8 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export type RequestOptions = {
   tokenOverride?: string | null;
   timeoutMs?: number;
+  /** Caller cancellation (e.g. TanStack Query's `signal`) — aborts alongside the timeout. */
+  signal?: AbortSignal;
 };
 
 export type ApiEnvelope<T> = {
@@ -163,6 +165,15 @@ async function request<T>(method: HttpMethod, path: string, body?: unknown, opti
   }
 
   const timeout = createTimeoutSignal(options?.timeoutMs);
+  const callerSignal = options?.signal;
+  const onCallerAbort = () => timeout.abort();
+  if (callerSignal) {
+    if (callerSignal.aborted) {
+      timeout.abort();
+    } else {
+      callerSignal.addEventListener('abort', onCallerAbort);
+    }
+  }
   const init: RequestInit = {
     method,
     headers,
@@ -183,6 +194,12 @@ async function request<T>(method: HttpMethod, path: string, body?: unknown, opti
   try {
     response = await fetch(url, init);
   } catch (err) {
+    if (callerSignal?.aborted) {
+      // Cancelled by the caller (screen left / query superseded) — not a user-facing failure.
+      const cancelled = new ApiError('Request cancelled', 0, null);
+      cancelled.name = 'AbortError';
+      throw cancelled;
+    }
     // React Native often rejects aborted fetches as "Network request failed"
     // instead of AbortError — treat our own signal as a timeout either way.
     if (isAbortError(err) || timeout.signal.aborted) {
@@ -191,6 +208,7 @@ async function request<T>(method: HttpMethod, path: string, body?: unknown, opti
     throw new ApiError(toUserFacingNetworkMessage(err), 0, null);
   } finally {
     timeout.cancel();
+    callerSignal?.removeEventListener('abort', onCallerAbort);
   }
 
   const data = await parseResponseBody(response);

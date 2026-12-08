@@ -6,7 +6,11 @@ import { t } from '../lib/i18n/i18n';
 import { useAuthStore } from '../store/auth-store';
 
 export default function Index() {
-  const { accessToken, isGuest, isBootstrapping, userRole, user } = useAuthStore();
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const isGuest = useAuthStore((state) => state.isGuest);
+  const isBootstrapping = useAuthStore((state) => state.isBootstrapping);
+  const userRole = useAuthStore((state) => state.userRole);
+  const user = useAuthStore((state) => state.user);
   const isFreelancer = userRole === 'freelancer' || user?.role === 'freelancer';
   const isCorporate = isCorporateRole(userRole, user?.role);
   if (isBootstrapping) {

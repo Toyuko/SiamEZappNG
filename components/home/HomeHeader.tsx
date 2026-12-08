@@ -12,7 +12,7 @@ const LOGO = require('../../assets/brand/siamez-logo-circle.png');
 /**
  * Compact white header — logo + wordmark left; outline notification + profile right.
  */
-export function HomeHeader() {
+export function HomeHeader({ attentionCount = 0 }: { attentionCount?: number }) {
   const router = useRouter();
   const { colors } = useTheme();
   const isGuest = useAuthStore((s) => s.isGuest);
@@ -54,7 +54,11 @@ export function HomeHeader() {
       <View className="flex-row items-center gap-1.5">
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t('home.header.notifications')}
+          accessibilityLabel={
+            attentionCount > 0
+              ? `${t('home.header.notifications')}, ${t('home.quick.badge', { count: attentionCount })}`
+              : t('home.header.notifications')
+          }
           onPress={openNotifications}
           hitSlop={8}
           style={({ pressed }) => ({
@@ -67,6 +71,21 @@ export function HomeHeader() {
           })}
         >
           <Bell size={22} color={colors.foreground} strokeWidth={1.8} />
+          {attentionCount > 0 ? (
+            <View
+              style={{
+                position: 'absolute',
+                top: 8,
+                right: 9,
+                width: 10,
+                height: 10,
+                borderRadius: 5,
+                backgroundColor: colors.danger,
+                borderWidth: 2,
+                borderColor: colors.background,
+              }}
+            />
+          ) : null}
         </Pressable>
         <Pressable
           accessibilityRole="button"

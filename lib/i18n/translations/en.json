@@ -96,7 +96,21 @@
     "contactSupport": "Contact support",
     "openDeletionPage": "Open deletion page",
     "chatWithSiamEZSubtitle": "Message our support team in the app",
-    "logOut": "Log Out"
+    "logOut": "Log Out",
+    "logOutConfirmTitle": "Log out?",
+    "logOutConfirmBody": "You’ll need to sign in again to see your cases.",
+    "groupActivity": "Your activity",
+    "casesHint": "Track bookings and next steps",
+    "documentsHint": "Upload and view your files",
+    "notifications": "Notifications",
+    "notificationsHint": "Manage alerts in your device settings",
+    "groupAccount": "Account",
+    "updateDetails": "Update personal details",
+    "updateDetailsHint": "Our team updates name, phone, passport or address for you",
+    "groupHelp": "Help & legal",
+    "whatsapp": "WhatsApp chat",
+    "groupSecurity": "Privacy & security",
+    "version": "Version %{version}"
   },
   "support": {
     "chatWithSiamEZ": "Chat with SiamEZ",
@@ -306,7 +320,9 @@
       "viewAllCases": "View all cases",
       "shortcuts": "Shortcuts",
       "shortcutsSubtitle": "Jump to common destinations.",
-      "freelancers": "Freelancers"
+      "freelancers": "Freelancers",
+      "activeCases": "Your active cases",
+      "noActiveTitle": "No active cases"
     },
     "whatDoYouNeed": "What do you need help with?",
     "chooseServiceHint": "Choose a service to get started.",
@@ -331,6 +347,24 @@
       "title": "Already have a booking?",
       "subtitle": "Track your service status and next steps here.",
       "cta": "Track Now →"
+    },
+    "searchHint": "Opens service search",
+    "searchPlaceholder": "Search visas, licences, translation…",
+    "quick": {
+      "book": "Book",
+      "cases": "My cases",
+      "documents": "Documents",
+      "support": "Support",
+      "badge": "%{count} need attention"
+    },
+    "greet": {
+      "morning": "Good morning, %{name}",
+      "afternoon": "Good afternoon, %{name}",
+      "evening": "Good evening, %{name}",
+      "fallback": "Welcome back",
+      "attention": "Items needing your attention: %{count}",
+      "active": "Active cases in progress: %{count}",
+      "idle": "What can we take care of for you today?"
     }
   },
   "services": {
@@ -471,7 +505,15 @@
     "status": "Status",
     "lastUpdated": "Last updated",
     "tabActive": "Active (%{count})",
-    "tabCompleted": "Completed"
+    "tabCompleted": "Completed",
+    "openHint": "Opens case details",
+    "progress": "Case progress",
+    "updated": "Updated %{date}",
+    "tabCompletedCount": "Completed (%{count})",
+    "emptyActiveTitle": "No active cases",
+    "emptyActiveBody": "Book a service and track every step right here.",
+    "emptyCompletedTitle": "No completed cases yet",
+    "emptyCompletedBody": "Finished cases will appear here."
   },
   "documents": {
     "title": "Documents",
@@ -494,7 +536,27 @@
     "unsupportedFile": "Please upload a PDF or image (JPG, PNG, WebP, HEIC).",
     "open": "Open",
     "previewUnavailable": "Preview unavailable",
-    "previewUnavailableHint": "This file cannot be opened in the app yet. Ask SiamEZ support if you need a copy."
+    "previewUnavailableHint": "This file cannot be opened in the app yet. Ask SiamEZ support if you need a copy.",
+    "status": {
+      "PENDING": "In review",
+      "VERIFIED": "Verified",
+      "REJECTED": "Needs replacing"
+    },
+    "openHint": "Opens the file",
+    "rejectedHint": "This file couldn’t be accepted. Please upload a clearer or updated copy.",
+    "uploadNewVersion": "Upload new version",
+    "addTitle": "Add a document",
+    "acceptedTypes": "PDF, JPG, PNG, WebP or HEIC · up to 10 MB",
+    "uploading": "Uploading %{name}…",
+    "fromFiles": "Files",
+    "fromCamera": "Camera",
+    "filter": {
+      "all": "All (%{count})"
+    },
+    "emptyHint": "Upload passports, contracts or photos — they stay linked to your account.",
+    "case": "Case",
+    "unlinked": "Not linked yet",
+    "attachHint": "To attach a file to a specific case, upload it from that case’s page."
   },
   "contact": {
     "title": "Get In Touch",
@@ -734,7 +796,12 @@
       "confirm": "Confirm"
     },
     "continueToDetails": "Continue to Details",
-    "confirmBooking": "Confirm Booking"
+    "confirmBooking": "Confirm Booking",
+    "help": {
+      "step1": "We use these details to confirm your booking and send updates. We never share them.",
+      "step2": "Choose what fits best — not sure? Pick the closest option and add a note. Documents can be uploaded later.",
+      "step3": "Check everything looks right. You can edit any section before confirming."
+    }
   },
   "sales": {
     "title": "Sales Inventory",
@@ -926,7 +993,21 @@
     "loading": "Loading case...",
     "loadError": "Unable to load case.",
     "untitled": "Untitled case",
-    "serviceTypeUnavailable": "Service type unavailable"
+    "serviceTypeUnavailable": "Service type unavailable",
+    "subtitle": "Status, next steps and documents",
+    "reference": "Case reference",
+    "submitted": "Submitted",
+    "progress": "Progress",
+    "nextSteps": "What happens next",
+    "documents": "Documents",
+    "noDocuments": "No documents attached to this case yet.",
+    "documentsRequested": "Your specialist has asked for documents. Upload them here to keep your case moving.",
+    "payment": "Payment",
+    "paymentHint": "Amount outstanding",
+    "paymentDue": "Due %{date}",
+    "paymentRejected": "Payment could not be verified — please contact us.",
+    "paymentHow": "Our team sends secure payment instructions. Questions? Chat with us below.",
+    "help": "Need help?"
   },
   "freelancer": {
     "dashboardTitle": "Freelancer Portal",
@@ -1310,5 +1391,63 @@
       "accountSettings": "Account settings",
       "signOut": "Sign out"
     }
+  },
+  "state": {
+    "errorTitle": "Something went wrong",
+    "errorBody": "We couldn’t load this right now. Check your connection and try again."
+  },
+  "caseStatus": {
+    "new": "Submitted",
+    "under_review": "Under review",
+    "quoted": "Quote ready",
+    "awaiting_payment": "Awaiting payment",
+    "paid": "Paid",
+    "in_progress": "In progress",
+    "pending_docs": "Documents needed",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "unknown": "Updating"
+  },
+  "caseNext": {
+    "new": "We’ve received your request. A SiamEZ specialist will review it and contact you, usually within one business day.",
+    "under_review": "Our team is reviewing your details and preparing your quote. We’ll notify you as soon as it’s ready.",
+    "quoted": "Your quote is ready. Please review it — our team will contact you to confirm and arrange payment.",
+    "awaiting_payment": "Your payment is due. Once it’s received we start work on your case straight away.",
+    "paid": "Payment received — thank you. Your specialist is getting started.",
+    "in_progress": "Your specialist is working on your case. We’ll update you at each milestone.",
+    "pending_docs": "We need a few documents from you to continue. Upload them below or send them via chat.",
+    "completed": "Your case is complete. Thank you for choosing SiamEZ!",
+    "cancelled": "This case was cancelled. Contact us if you’d like to reopen it or book again.",
+    "unknown": "Your case is being updated. Pull down to refresh or contact us for details."
+  },
+  "caseAction": {
+    "quoted": "Your quote is ready to review",
+    "awaiting_payment": "Payment due",
+    "pending_docs": "Documents needed from you",
+    "new": "Action needed",
+    "under_review": "Action needed",
+    "paid": "Action needed",
+    "in_progress": "Action needed",
+    "completed": "Action needed",
+    "cancelled": "Action needed",
+    "unknown": "Action needed"
+  },
+  "caseStage": {
+    "submitted": "Submitted",
+    "submittedHint": "Request received",
+    "review": "Review & quote",
+    "reviewHint": "Specialist checks your details",
+    "payment": "Payment",
+    "paymentHint": "Secure payment confirmed",
+    "processing": "In progress",
+    "processingHint": "Work on your case",
+    "completed": "Completed",
+    "completedHint": "All done",
+    "waitingOnYou": "Waiting for you — see next steps"
+  },
+  "caseStageState": {
+    "done": "completed",
+    "current": "current step",
+    "upcoming": "upcoming"
   }
 }

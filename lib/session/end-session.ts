@@ -1,6 +1,7 @@
 import { resetSupportLocalSession, useSupportChatStore } from '../../features/support';
 import { clearUserRole } from '../storage/user-role-storage';
 import { clearAccessToken } from '../storage/session-storage';
+import { clearCachedUser } from '../storage/cached-user';
 import { getAppQueryClient } from '../query/query-client';
 import { useAuthStore } from '../../store/auth-store';
 import { unregisterPushTokenFromBackend } from '../../services/notificationService';
@@ -19,6 +20,7 @@ export async function endSession() {
   useSupportChatStore.getState().reset();
   await Promise.all([
     clearAccessToken(),
+    clearCachedUser(),
     clearUserRole(),
     clearUserLocalData(),
     resetSupportLocalSession(),

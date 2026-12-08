@@ -7,6 +7,11 @@ export function createTimeoutSignal(ms = API_REQUEST_TIMEOUT_MS) {
   }, ms);
   return {
     signal: controller.signal,
+    /** Abort immediately (caller cancellation). */
+    abort() {
+      clearTimeout(timer);
+      controller.abort();
+    },
     cancel() {
       clearTimeout(timer);
     },
