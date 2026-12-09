@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Keyboard, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Keyboard, Pressable, ScrollView, Text, TextInput, View, type TextInputInstance } from 'react-native';
 
 import { getCategoryLabel, getServiceDescription, getServiceTitle } from '../../features/services/service-display';
 import { fuzzySearchServicesWithScores } from '../../features/services/service-search';
@@ -23,7 +23,7 @@ type ServiceSearchBarProps = {
 export function ServiceSearchBar({ value, onChangeText, placeholder, backgroundColor }: ServiceSearchBarProps) {
   const { colors } = useTheme();
   const [modalOpen, setModalOpen] = useState(false);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   useFocusEffect(
     useCallback(() => {

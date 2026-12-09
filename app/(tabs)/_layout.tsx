@@ -17,8 +17,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react-native';
-import { Pressable, Text, View } from 'react-native';
-import type { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
+import { Pressable, Text, View, type PressableProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -80,8 +79,14 @@ function TabBarIcon({
   );
 }
 
+/**
+ * The subset of the tab bar's button props this button reads. `@react-navigation/bottom-tabs`
+ * (which exported `BottomTabBarButtonProps`) is no longer a dependency as of Expo SDK 56.
+ */
+type BookTabButtonProps = Pick<PressableProps, 'accessibilityState' | 'onPress' | 'onLongPress'>;
+
 /** Raised gold Book action — always the most visible path to booking. */
-function BookTabButton({ accessibilityState, onPress, onLongPress }: BottomTabBarButtonProps) {
+function BookTabButton({ accessibilityState, onPress, onLongPress }: BookTabButtonProps) {
   const focused = Boolean(accessibilityState?.selected);
   return (
     <Pressable

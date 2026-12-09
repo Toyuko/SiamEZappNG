@@ -9,7 +9,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useTabBarHeight } from '../../components/voice/voice-fab-layout';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -73,7 +73,7 @@ function openDeepLink(router: ReturnType<typeof useRouter>, href: string) {
 
 export default function ConciergeScreen() {
   const router = useRouter();
-  const tabBarHeight = useBottomTabBarHeight();
+  const tabBarHeight = useTabBarHeight();
   const { colors } = useTheme();
   const language = useLanguageStore((s) => s.language);
   const locale = language === 'th' ? 'th' : 'en';

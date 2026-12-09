@@ -10,8 +10,7 @@ import {
   UIManager,
   View,
 } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 import { Briefcase, Building2, ChevronRight, Sparkles, X } from 'lucide-react-native';
 
 import { JobPreviewModal } from '../../components/JobPreviewModal';

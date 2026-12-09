@@ -9,6 +9,7 @@ import {
   Pressable,
   Text,
   TextInput,
+  type TextInputInstance,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -35,7 +36,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
   const router = useRouter();
   const { colors, isDark } = useTheme();
   const language = useLanguageStore((state) => state.language);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   const { query, setQuery, results, hasQuery } = useServiceFuzzySearch('');
 
   const handleTranscript = useCallback(
@@ -250,7 +251,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
             data={results}
             keyExtractor={keyExtractor}
             renderItem={renderItem}
-            ListEmptyComponent={hasQuery ? listEmpty : null}
+            ListEmptyComponent={hasQuery ? listEmpty : undefined}
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="on-drag"
             showsVerticalScrollIndicator={false}

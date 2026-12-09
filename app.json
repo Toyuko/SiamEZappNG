@@ -242,12 +242,13 @@
             "enableMinifyInReleaseBuilds": false
           },
           "ios": {
-            "deploymentTarget": "15.1"
+            "deploymentTarget": "16.4"
           }
         }
       ],
       "expo-audio",
-      "expo-asset"
+      "expo-asset",
+      "expo-status-bar"
     ]
   }
 }

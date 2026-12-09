@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useTabBarHeight } from '../../components/voice/voice-fab-layout';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -12,6 +12,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   Text,
   View,
 } from 'react-native';
@@ -66,7 +67,7 @@ export default function BookScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const language = useLanguageStore((s) => s.language);
-  const tabBarHeight = useBottomTabBarHeight();
+  const tabBarHeight = useTabBarHeight();
   const { service, serviceSlug } = useLocalSearchParams<{ service?: string; serviceSlug?: string }>();
   const isGuest = useAuthStore((s) => s.isGuest);
   const guestProfile = useAuthStore((s) => s.guestProfile);
@@ -104,7 +105,7 @@ export default function BookScreen() {
   const [submitted, setSubmitted] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
   const runSubmit = useRef(createSingleFlight()).current;
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   const selectedService = useMemo(() => {
     if (serviceSlug) {

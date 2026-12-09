@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 
 import { AutoApprovalTimer } from '../../components/freelancer/auto-approval-timer';
 import { LiveIndicator } from '../../components/tracking/LiveIndicator';

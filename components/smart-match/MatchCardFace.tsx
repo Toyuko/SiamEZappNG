@@ -27,7 +27,7 @@ export function MatchCardFace({ item, stamp, onOpenProfile }: MatchCardFaceProps
         backgroundColor: siam.blue.dark,
       }}
     >
-      <View style={{ ...StyleSheet.absoluteFillObject }}>
+      <View style={{ ...StyleSheet.absoluteFill }}>
         <AvatarPhoto uri={freelancer.profilePhoto} name={freelancer.name} width="100%" height="100%" borderRadius={0} />
       </View>
       <LinearGradient

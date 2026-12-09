@@ -260,7 +260,7 @@ export function FreelancerDirectoryScreen({ showBack = true }: { showBack?: bool
             <View className="items-center py-4">
               <ActivityIndicator color={colors.primary} />
             </View>
-          ) : null
+          ) : undefined
         }
         ListEmptyComponent={
           <EmptyState

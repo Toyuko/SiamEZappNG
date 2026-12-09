@@ -1,3 +1,5 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import { spacing } from '../../lib/theme/tokens';
 
 /**
@@ -23,3 +25,13 @@ export const VOICE_FAB_RIGHT_INSET = spacing.screenPaddingX;
  * Add to existing `paddingBottom` on main tab ScrollViews / FlatLists.
  */
 export const VOICE_FAB_SCROLL_EXTRA = VOICE_FAB_SIZE + VOICE_FAB_MARGIN_ABOVE_TAB + 8;
+
+/**
+ * Full height of the tab bar set in `app/(tabs)/_layout.tsx`, including the bottom safe-area inset.
+ * Replaces `useBottomTabBarHeight` from `@react-navigation/bottom-tabs`, which expo-router no longer
+ * depends on as of Expo SDK 56.
+ */
+export function useTabBarHeight(): number {
+  const insets = useSafeAreaInsets();
+  return VOICE_FAB_TAB_BAR_HEIGHT + insets.bottom;
+}
