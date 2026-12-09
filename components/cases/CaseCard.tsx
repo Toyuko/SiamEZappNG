@@ -51,7 +51,7 @@ function CaseCardImpl({ item, language }: CaseCardProps) {
       <View className="flex-row items-start" style={{ gap: spacing.stackMd }}>
         <View className="min-w-0 flex-1" style={{ gap: 2 }}>
           <Text style={{ ...textStyles.overline, color: colors.muted }}>{reference}</Text>
-          <Text numberOfLines={2} style={{ ...textStyles.bodyStrong, color: colors.foreground }}>
+          <Text style={{ ...textStyles.bodyStrong, color: colors.foreground }}>
             {item.title}
           </Text>
           {item.serviceType && item.serviceType !== item.title ? (

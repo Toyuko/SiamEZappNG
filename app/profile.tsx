@@ -229,7 +229,7 @@ export default function ProfileScreen() {
                 <Text style={{ ...textStyles.heading, color: surfaces.white }}>{initialsOf(displayName)}</Text>
               </View>
               <View className="min-w-0 flex-1" style={{ gap: 2 }}>
-                <Text numberOfLines={1} style={{ ...textStyles.heading, color: colors.foreground }}>
+                <Text numberOfLines={2} style={{ ...textStyles.heading, color: colors.foreground }}>
                   {displayName}
                 </Text>
                 {user?.email ? (
