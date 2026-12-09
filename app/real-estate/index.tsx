@@ -27,7 +27,7 @@ import {
   useUpdatePropertyListing,
 } from '../../hooks/use-real-estate-listings';
 import { t } from '../../lib/i18n/i18n';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { accentForeground, radius, siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 import { Icon } from '../../components/ui/Icon';
@@ -239,9 +239,9 @@ export default function RealEstateScreen() {
   const isEditing = editingId !== null;
 
   const statusBadge = (status: PropertyListingStatus) => {
-    if (status === 'available' || status === 'pending_boost') return { bg: colors.success, fg: '#ffffff' };
-    if (status === 'reserved') return { bg: siam.yellow.DEFAULT, fg: '#1f2937' };
-    return { bg: colors.danger, fg: '#ffffff' };
+    if (status === 'available' || status === 'pending_boost') return { bg: colors.success, fg: surfaces.white };
+    if (status === 'reserved') return { bg: siam.yellow.DEFAULT, fg: accentForeground };
+    return { bg: colors.danger, fg: surfaces.white };
   };
 
   const resetForm = () => {
@@ -512,7 +512,7 @@ export default function RealEstateScreen() {
                           backgroundColor: 'rgba(15,23,42,0.65)',
                         }}
                       >
-                        <Text className="text-[10px] font-bold" style={{ color: '#ffffff' }}>
+                        <Text className="text-[10px] font-bold" style={{ color: surfaces.white }}>
                           {t(`realEstate.listingType.${listing.listingType}`)}
                         </Text>
                       </View>
@@ -528,7 +528,7 @@ export default function RealEstateScreen() {
                             backgroundColor: siam.yellow.DEFAULT,
                           }}
                         >
-                          <Text className="text-[10px] font-bold" style={{ color: '#1f2937' }}>
+                          <Text className="text-[10px] font-bold" style={{ color: accentForeground }}>
                             {t('realEstate.featuredBadge')}
                           </Text>
                         </View>
@@ -561,7 +561,7 @@ export default function RealEstateScreen() {
                             backgroundColor: colors.primary,
                           }}
                         >
-                          <Text className="text-[10px] font-semibold" style={{ color: '#ffffff' }}>
+                          <Text className="text-[10px] font-semibold" style={{ color: surfaces.white }}>
                             {t('realEstate.sellerKind.dealerChip')}
                           </Text>
                         </View>

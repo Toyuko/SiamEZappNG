@@ -21,7 +21,7 @@ import { LoadingState } from '../../components/ui/loading-state';
 import type { CorporateJobPosting } from '../../features/corporate/corporate.types';
 import { usePublicCompanyProfile } from '../../hooks/use-public-company-profile';
 import { t } from '../../lib/i18n/i18n';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { radius, siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
@@ -161,7 +161,7 @@ export function CorporatePublicProfileScreen({ companyIdOrSlug }: { companyIdOrS
                   borderRadius: radius.lg,
                   overflow: 'hidden',
                   borderWidth: 2,
-                  borderColor: '#ffffff',
+                  borderColor: surfaces.white,
                   backgroundColor: colors.card,
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -176,7 +176,7 @@ export function CorporatePublicProfileScreen({ companyIdOrSlug }: { companyIdOrS
                 )}
               </Animated.View>
               <View className="mb-1">
-                <Text className="text-xl font-bold" style={{ color: '#ffffff' }}>
+                <Text className="text-xl font-bold" style={{ color: surfaces.white }}>
                   {company.name}
                 </Text>
                 {company.verified ? (

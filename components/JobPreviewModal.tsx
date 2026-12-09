@@ -15,7 +15,7 @@ import { Button } from './ui/Button';
 import { feedPayoutAmount } from '../lib/jobs/job-board-mapper';
 import { formatJobAmount } from '../lib/jobs/format-amount';
 import { t } from '../lib/i18n/i18n';
-import { radius, spacing } from '../lib/theme/tokens';
+import { radius, spacing, surfaces } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 import type { JobBoardFeedItem } from '../types/job-board';
 
@@ -149,7 +149,7 @@ export function JobPreviewModal({
                   backgroundColor: colors.primary,
                 }}
               >
-                <ActivityIndicator color="#ffffff" accessibilityLabel={t('freelancer.jobPreview.accepting')} />
+                <ActivityIndicator color={surfaces.white} accessibilityLabel={t('freelancer.jobPreview.accepting')} />
               </View>
             ) : (
               <Button label={t('freelancer.jobPreview.acceptThisJob')} size="lg" onPress={onAccept} />

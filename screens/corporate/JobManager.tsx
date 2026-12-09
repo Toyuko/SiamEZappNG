@@ -29,7 +29,7 @@ import {
 } from '../../hooks/use-corporate-jobs';
 import { isCorporateRole } from '../../lib/auth/role';
 import { t } from '../../lib/i18n/i18n';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
@@ -91,7 +91,7 @@ function ApplicantRow({
         className="h-11 w-11 items-center justify-center rounded-full"
         style={{ backgroundColor: siam.blue.DEFAULT }}
       >
-        <Text className="text-sm font-bold" style={{ color: '#ffffff' }}>
+        <Text className="text-sm font-bold" style={{ color: surfaces.white }}>
           {initials}
         </Text>
       </View>

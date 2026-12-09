@@ -10,7 +10,7 @@ import { PIPELINE_LABELS, PIPELINE_STAGES } from '../../features/matching/matchi
 import { findFreelancer } from '../../features/matching/matching.service';
 import { useMatchingStore } from '../../features/matching/matching.store';
 import type { HiringPipelineStage } from '../../features/matching/matching.types';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 const FLOW: HiringPipelineStage[] = [...PIPELINE_STAGES];
@@ -77,7 +77,7 @@ export function HiringPipelineScreen() {
                               borderRadius: 999,
                             }}
                           >
-                            <Text style={{ color: '#fff', fontWeight: '800', fontSize: 12 }}>Move to {PIPELINE_LABELS[next]}</Text>
+                            <Text style={{ color: surfaces.white, fontWeight: '800', fontSize: 12 }}>Move to {PIPELINE_LABELS[next]}</Text>
                           </Pressable>
                         ) : null}
                         <Pressable
@@ -96,13 +96,13 @@ export function HiringPipelineScreen() {
                           onPress={() => advancePipeline(item.id, 'rejected')}
                           style={{
                             borderWidth: 1,
-                            borderColor: '#ef4444',
+                            borderColor: colors.danger,
                             paddingHorizontal: 12,
                             paddingVertical: 8,
                             borderRadius: 999,
                           }}
                         >
-                          <Text style={{ color: '#ef4444', fontWeight: '700', fontSize: 12 }}>Reject</Text>
+                          <Text style={{ color: colors.danger, fontWeight: '700', fontSize: 12 }}>Reject</Text>
                         </Pressable>
                       </View>
                     </View>

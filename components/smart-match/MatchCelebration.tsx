@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { CATEGORY_LABELS } from '../../features/matching/matching.constants';
 import type { CelebrationPayload } from '../../features/matching/matching.types';
-import { goldGradient, radius, siam, spacing } from '../../lib/theme/tokens';
+import { goldGradient, radius, siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { Button } from '../ui/Button';
 import { AvatarPhoto } from './AvatarPhoto';
 
@@ -42,7 +42,7 @@ export function MatchCelebration({ payload, onChat, onBook, onContinue }: MatchC
       <View style={{ marginTop: 18, marginBottom: 8 }}>
         <AvatarPhoto uri={payload.freelancerPhoto} name={payload.freelancerName} width={96} height={96} borderRadius={48} />
       </View>
-      <Text style={{ color: '#fff', fontSize: 22, fontWeight: '800' }}>You matched with {payload.freelancerName}</Text>
+      <Text style={{ color: surfaces.white, fontSize: 22, fontWeight: '800' }}>You matched with {payload.freelancerName}</Text>
       <Text style={{ color: 'rgba(255,255,255,0.85)', marginTop: 4 }}>{CATEGORY_LABELS[payload.category]}</Text>
       <Text style={{ color: siam.yellow.DEFAULT, marginTop: 10, fontWeight: '800' }}>{payload.score}% AI compatibility</Text>
       <View style={{ width: '100%', maxWidth: 360, gap: spacing.stackMd, marginTop: 28 }}>
@@ -54,7 +54,7 @@ export function MatchCelebration({ payload, onChat, onBook, onContinue }: MatchC
           accessibilityLabel="Continue browsing"
           style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: radius.button }}
         >
-          <Text style={{ color: '#fff', fontWeight: '700' }}>Continue Browsing</Text>
+          <Text style={{ color: surfaces.white, fontWeight: '700' }}>Continue Browsing</Text>
         </Pressable>
       </View>
     </View>

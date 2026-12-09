@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AVAILABILITY_LABELS, CATEGORY_LABELS } from '../../features/matching/matching.constants';
 import { formatRate } from '../../features/matching/matching.scoring';
 import type { RankedMatch } from '../../features/matching/matching.types';
-import { radius, siam } from '../../lib/theme/tokens';
+import { accentForeground, accentHues, radius, siam, surfaces } from '../../lib/theme/tokens';
 import { AvatarPhoto } from './AvatarPhoto';
 
 type MatchCardFaceProps = {
@@ -44,13 +44,13 @@ export function MatchCardFace({ item, stamp, onOpenProfile }: MatchCardFaceProps
             marginBottom: 10,
           }}
         >
-          <Text style={{ color: '#1f2937', fontWeight: '800', fontSize: 13 }}>
+          <Text style={{ color: accentForeground, fontWeight: '800', fontSize: 13 }}>
             {result.blocked ? 'MATCH BLOCKED' : `${result.score}% MATCH`}
           </Text>
         </View>
         <Pressable onPress={onOpenProfile} accessibilityRole="button" accessibilityLabel={`View ${freelancer.name} profile`}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <Text style={{ color: '#ffffff', fontSize: 28, fontWeight: '800' }}>{freelancer.name}</Text>
+            <Text style={{ color: surfaces.white, fontSize: 28, fontWeight: '800' }}>{freelancer.name}</Text>
             {freelancer.verified ? (
               <View
                 style={{
@@ -62,7 +62,7 @@ export function MatchCardFace({ item, stamp, onOpenProfile }: MatchCardFaceProps
                   justifyContent: 'center',
                 }}
               >
-                <Text style={{ color: '#fff', fontSize: 12, fontWeight: '800' }}>✓</Text>
+                <Text style={{ color: surfaces.white, fontSize: 12, fontWeight: '800' }}>✓</Text>
               </View>
             ) : null}
           </View>
@@ -72,18 +72,18 @@ export function MatchCardFace({ item, stamp, onOpenProfile }: MatchCardFaceProps
         </Pressable>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 }}>
           <Star size={16} color={siam.yellow.DEFAULT} fill={siam.yellow.DEFAULT} />
-          <Text style={{ color: '#fff', fontWeight: '700' }}>{freelancer.rating.toFixed(1)}</Text>
+          <Text style={{ color: surfaces.white, fontWeight: '700' }}>{freelancer.rating.toFixed(1)}</Text>
           <Text style={{ color: 'rgba(255,255,255,0.8)' }}>· {AVAILABILITY_LABELS[freelancer.availability]}</Text>
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
-          <Badge icon={<Text style={{ color: '#fff' }}>฿</Text>} label={formatRate(freelancer)} />
-          <Badge icon={<MapPin size={13} color="#fff" />} label={freelancer.location} />
-          <Badge icon={<Briefcase size={13} color="#fff" />} label={`${freelancer.yearsExperience} yrs exp.`} />
+          <Badge icon={<Text style={{ color: surfaces.white }}>฿</Text>} label={formatRate(freelancer)} />
+          <Badge icon={<MapPin size={13} color={surfaces.white} />} label={freelancer.location} />
+          <Badge icon={<Briefcase size={13} color={surfaces.white} />} label={`${freelancer.yearsExperience} yrs exp.`} />
         </View>
         <View style={{ marginTop: 12, gap: 4 }}>
           <Text style={{ color: siam.yellow.DEFAULT, fontWeight: '800', fontSize: 12 }}>AI MATCH REASONS</Text>
           {(result.blocked ? result.blockReasons : result.reasons).slice(0, 5).map((reason) => (
-            <Text key={reason} style={{ color: '#fff', fontSize: 12 }}>
+            <Text key={reason} style={{ color: surfaces.white, fontSize: 12 }}>
               {result.blocked ? '✕' : '✓'} {reason}
             </Text>
           ))}
@@ -95,9 +95,9 @@ export function MatchCardFace({ item, stamp, onOpenProfile }: MatchCardFaceProps
         </View>
       </LinearGradient>
 
-      {stamp === 'like' ? <Stamp label="LIKE" color="#16a34a" align="right" /> : null}
-      {stamp === 'pass' ? <Stamp label="PASS" color="#ef4444" align="left" /> : null}
-      {stamp === 'super' ? <Stamp label="SUPER MATCH" color="#7c3aed" align="center" /> : null}
+      {stamp === 'like' ? <Stamp label="LIKE" color={accentHues.green} align="right" /> : null}
+      {stamp === 'pass' ? <Stamp label="PASS" color={accentHues.rose} align="left" /> : null}
+      {stamp === 'super' ? <Stamp label="SUPER MATCH" color={accentHues.violet} align="center" /> : null}
     </View>
   );
 }
@@ -116,7 +116,7 @@ function Badge({ icon, label }: { icon: ReactNode; label: string }) {
       }}
     >
       {icon}
-      <Text style={{ color: '#fff', fontSize: 12, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: surfaces.white, fontSize: 12, fontWeight: '700' }}>{label}</Text>
     </View>
   );
 }

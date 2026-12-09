@@ -17,7 +17,7 @@ import { useDocuments } from '../hooks/use-documents';
 import { formatDisplayDate } from '../lib/datetime/format';
 import { t, type AppLanguage } from '../lib/i18n/i18n';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
-import { elevation, iconSize, radius, siam, spacing, textStyles, touchTarget, type StatusTone } from '../lib/theme/tokens';
+import { elevation, iconSize, radius, siam, spacing, surfaces, textStyles, touchTarget, type StatusTone } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 import { useAuthStore } from '../store/auth-store';
 
@@ -247,7 +247,7 @@ export default function DocumentsScreen() {
             <Button
               label={t('documents.fromFiles')}
               size="md"
-              icon={<FolderOpen size={iconSize.sm} color="#FFFFFF" />}
+              icon={<FolderOpen size={iconSize.sm} color={surfaces.white} />}
               onPress={() => void capture.pickFile()}
               disabled={capture.isUploading}
             />
@@ -291,7 +291,7 @@ export default function DocumentsScreen() {
                   backgroundColor: selected ? siam.blue.DEFAULT : colors.card,
                 }}
               >
-                <Text style={{ ...textStyles.label, color: selected ? '#FFFFFF' : colors.foreground }}>
+                <Text style={{ ...textStyles.label, color: selected ? surfaces.white : colors.foreground }}>
                   {category.id === ALL ? category.label : `${category.label} (${category.count})`}
                 </Text>
               </Pressable>

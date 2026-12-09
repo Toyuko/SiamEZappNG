@@ -46,7 +46,7 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
             const progressColor =
               job.status === 'completed' || job.status === 'approved'
                 ? job.status === 'approved'
-                  ? '#10b981'
+                  ? colors.success
                   : siam.yellow.DEFAULT
                 : colors.primary;
 
@@ -125,7 +125,7 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
                 ) : null}
 
                 {job.status === 'completed' ? (
-                  <Text className="mt-2 text-xs" style={{ color: '#d97706' }}>
+                  <Text className="mt-2 text-xs" style={{ color: colors.danger }}>
                     {t('freelancer.awaitingClientApproval')}
                   </Text>
                 ) : null}

@@ -2,7 +2,7 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 
 import { FLEXIBILITY_LABELS, IMPORTANCE_LABELS } from '../../features/matching/matching.constants';
 import type { PreferenceFlexibility, PreferenceImportance, PreferenceItem } from '../../features/matching/matching.types';
-import { radius, siam, spacing, touchTarget } from '../../lib/theme/tokens';
+import { radius, siam, spacing, surfaces, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 const IMPORTANCE_ORDER: PreferenceImportance[] = ['must_have', 'preferred', 'nice_to_have', 'not_important'];
@@ -104,7 +104,7 @@ export function PreferenceBuilder({ title, items, onChange, tone = 'consumer' }:
                     backgroundColor: selected ? (tone === 'corporate' ? siam.blue.DEFAULT : 'rgba(44,84,198,0.08)') : colors.background,
                   }}
                 >
-                  <Text style={{ color: selected && tone === 'corporate' ? '#fff' : colors.foreground, fontSize: 12, fontWeight: '700' }}>
+                  <Text style={{ color: selected && tone === 'corporate' ? surfaces.white : colors.foreground, fontSize: 12, fontWeight: '700' }}>
                     {IMPORTANCE_LABELS[importance]}
                   </Text>
                 </Pressable>

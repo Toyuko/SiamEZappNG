@@ -14,7 +14,7 @@ import { useAuth } from '../../hooks/use-auth';
 import { useCorporateDashboard } from '../../hooks/use-corporate-dashboard';
 import { isCorporateRole } from '../../lib/auth/role';
 import { t } from '../../lib/i18n/i18n';
-import { spacing } from '../../lib/theme/tokens';
+import { spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
@@ -63,7 +63,7 @@ export default function CorporateProfileTabScreen() {
               className="h-14 w-14 items-center justify-center rounded-2xl"
               style={{ backgroundColor: colors.primary }}
             >
-              <Building2 size={26} color="#ffffff" />
+              <Building2 size={26} color={surfaces.white} />
             </View>
             <View className="min-w-0 flex-1">
               <Text className="text-lg font-bold" style={{ color: colors.foreground }}>

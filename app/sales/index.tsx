@@ -21,7 +21,7 @@ import {
   useUpdateVehicleListing,
 } from '../../hooks/use-sales-listings';
 import { t } from '../../lib/i18n/i18n';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { accentForeground, radius, siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 import { Icon } from '../../components/ui/Icon';
@@ -136,9 +136,9 @@ export default function SalesScreen() {
     : null;
 
   const statusBadge = (status: ListingStatus) => {
-    if (status === 'available') return { bg: colors.success, fg: '#ffffff' };
-    if (status === 'reserved') return { bg: siam.yellow.DEFAULT, fg: '#1f2937' };
-    return { bg: colors.danger, fg: '#ffffff' };
+    if (status === 'available') return { bg: colors.success, fg: surfaces.white };
+    if (status === 'reserved') return { bg: siam.yellow.DEFAULT, fg: accentForeground };
+    return { bg: colors.danger, fg: surfaces.white };
   };
 
   const resetForm = () => {
@@ -305,8 +305,8 @@ export default function SalesScreen() {
                           backgroundColor: 'rgba(15,23,42,0.55)',
                         }}
                       >
-                        <Icon name={listing.category === 'motorcycle' ? 'bicycle' : 'car-sport'} size={13} color="#ffffff" />
-                        <Text className="text-[10px] font-semibold" style={{ color: '#ffffff' }}>
+                        <Icon name={listing.category === 'motorcycle' ? 'bicycle' : 'car-sport'} size={13} color={surfaces.white} />
+                        <Text className="text-[10px] font-semibold" style={{ color: surfaces.white }}>
                           {t(listing.category === 'motorcycle' ? 'sales.categoryMotorcycles' : 'sales.categoryCars')}
                         </Text>
                       </View>

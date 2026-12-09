@@ -14,6 +14,8 @@ export const siam = {
     dark: '#06358E',
     /** Brand blue for text and icons on dark surfaces (≥ 6:1 on dark and night). */
     onDark: '#6B9BFF',
+    /** Native splash and launch-animation background (matches app.json expo-splash-screen). */
+    splash: '#052A70',
     /** Primary deep / navy */
     navy: '#062B78',
     /** Soft tint for chips / icon wells */
@@ -282,6 +284,21 @@ export const accentHues = {
   violet: '#7C3AED',
 } as const;
 
+/** Two-stop gradients for the mock ad panels (EXPO_PUBLIC_ALLOW_MOCKS only). */
+export const adGradients = {
+  sky: ['#0ea5e9', '#0369a1'],
+  violet: ['#8b5cf6', '#5b21b6'],
+  emerald: ['#10b981', '#047857'],
+  amber: ['#f59e0b', '#b45309'],
+  indigo: ['#6366f1', '#4338ca'],
+  teal: ['#14b8a6', '#0f766e'],
+  pink: ['#ec4899', '#be185d'],
+  purple: ['#a855f7', '#7e22ce'],
+  slate: ['#64748b', '#334155'],
+  /** Bottom stop shared by every ad gradient. */
+  base: '#0f172a',
+} as const;
+
 export type AccentHue = keyof typeof accentHues;
 
 /** Translucent well behind an accent icon: the hue at 10% opacity (pass more for dark themes). */
@@ -295,6 +312,9 @@ export function accentTint(hue: AccentHue, alpha = 0.1): string {
 
 /** Dimmed backdrop behind sheets and modals. */
 export const scrim = 'rgba(5,15,40,0.45)';
+
+/** Letterbox behind contain-fit media (ad images). */
+export const letterbox = '#0A0A0A';
 
 /** Near-black backdrop behind a full-screen image or PDF preview. */
 export const lightboxScrim = 'rgba(0,0,0,0.85)';

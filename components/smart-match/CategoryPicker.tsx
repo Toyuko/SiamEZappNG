@@ -20,7 +20,7 @@ import {
 
 import { CATEGORY_LABELS, CATEGORY_ORDER } from '../../features/matching/matching.constants';
 import type { ServiceCategoryId } from '../../features/matching/matching.types';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { radius, siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 const ICONS: Record<ServiceCategoryId, typeof Wrench> = {
@@ -79,7 +79,7 @@ export function CategoryPicker({ value, onChange, values, onToggle }: CategoryPi
             }}
           >
             <Icon size={20} color={selected ? siam.yellow.DEFAULT : colors.primary} />
-            <Text style={{ color: selected ? '#fff' : colors.foreground, fontWeight: '700', fontSize: 13 }}>
+            <Text style={{ color: selected ? surfaces.white : colors.foreground, fontWeight: '700', fontSize: 13 }}>
               {CATEGORY_LABELS[id]}
             </Text>
           </Pressable>

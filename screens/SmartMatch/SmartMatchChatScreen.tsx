@@ -10,7 +10,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { findFreelancer } from '../../features/matching/matching.service';
 import { useMatchingStore } from '../../features/matching/matching.store';
 import type { ChatMessage } from '../../features/matching/matching.types';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 const EMPTY_THREAD: ChatMessage[] = [];
@@ -57,7 +57,7 @@ export function SmartMatchChatScreen() {
                     borderColor: colors.border,
                   }}
                 >
-                  <Text style={{ color: mine ? '#fff' : colors.foreground }}>{message.text}</Text>
+                  <Text style={{ color: mine ? surfaces.white : colors.foreground }}>{message.text}</Text>
                 </View>
               );
             })}

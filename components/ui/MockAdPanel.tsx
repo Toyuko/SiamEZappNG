@@ -4,7 +4,7 @@ import { Image, Pressable, Text, useWindowDimensions, View } from 'react-native'
 
 import { DEFAULT_MOCK_AD, type MockAdConfig } from '../../features/ads/mock-ads';
 import { t } from '../../lib/i18n/i18n';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { adGradients, letterbox, radius, siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { Icon } from './Icon';
 
@@ -24,7 +24,7 @@ function SponsoredBadge({ compact = false }: { compact?: boolean }) {
         paddingVertical: compact ? 2 : 3,
       }}
     >
-      <Text style={{ fontSize: compact ? 8 : 9, fontWeight: '800', letterSpacing: 0.6, color: '#64748b' }}>
+      <Text style={{ fontSize: compact ? 8 : 9, fontWeight: '800', letterSpacing: 0.6, color: surfaces.textSecondary }}>
         {t('ads.sponsored').toUpperCase()}
       </Text>
     </View>
@@ -33,7 +33,7 @@ function SponsoredBadge({ compact = false }: { compact?: boolean }) {
 
 function ImageAdPanel({ ad, width, height }: { ad: MockAdConfig; width: number; height: number }) {
   return (
-    <View style={{ width, height, backgroundColor: '#0a0a0a' }}>
+    <View style={{ width, height, backgroundColor: letterbox }}>
       <Image
         source={ad.image}
         style={{ width, height }}
@@ -58,7 +58,7 @@ function ImageAdPanel({ ad, width, height }: { ad: MockAdConfig; width: number; 
 function GradientAdPanel({ ad, colors }: { ad: MockAdConfig; colors: ReturnType<typeof useTheme>['colors'] }) {
   return (
     <LinearGradient
-      colors={[ad.gradient![0], ad.gradient![1], '#0f172a']}
+      colors={[ad.gradient![0], ad.gradient![1], adGradients.base]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={{
@@ -80,7 +80,7 @@ function GradientAdPanel({ ad, colors }: { ad: MockAdConfig; colors: ReturnType<
             justifyContent: 'center',
           }}
         >
-          <Icon name={ad.icon!} size={18} color="#ffffff" />
+          <Icon name={ad.icon!} size={18} color={surfaces.white} />
         </View>
       </View>
 
@@ -88,7 +88,7 @@ function GradientAdPanel({ ad, colors }: { ad: MockAdConfig; colors: ReturnType<
         <Text style={{ fontSize: 11, fontWeight: '600', color: 'rgba(255,255,255,0.85)' }}>
           {t(ad.advertiserKey)}
         </Text>
-        <Text style={{ fontSize: 20, fontWeight: '800', color: '#ffffff', marginTop: 4 }} numberOfLines={2}>
+        <Text style={{ fontSize: 20, fontWeight: '800', color: surfaces.white, marginTop: 4 }} numberOfLines={2}>
           {t(ad.titleKey)}
         </Text>
         <Text
@@ -114,7 +114,7 @@ function GradientAdPanel({ ad, colors }: { ad: MockAdConfig; colors: ReturnType<
           </View>
           <View
             style={{
-              backgroundColor: '#ffffff',
+              backgroundColor: surfaces.white,
               borderRadius: radius.full,
               paddingHorizontal: 16,
               paddingVertical: 10,

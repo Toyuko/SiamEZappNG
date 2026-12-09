@@ -192,7 +192,7 @@ export function VoiceListeningSheet() {
             </Text>
 
             {errorMessage ? (
-              <Text className="mt-3 text-center text-sm" style={{ color: '#b91c1c' }}>
+              <Text className="mt-3 text-center text-sm" style={{ color: colors.danger }}>
                 {errorMessage}
               </Text>
             ) : null}

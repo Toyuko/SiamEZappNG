@@ -2,6 +2,7 @@ import { Image, type ImageSourcePropType } from 'react-native';
 
 import type { ServiceCategoryId } from '../services/services.types';
 import { KRISTIE_LTD_AD_IMAGE } from './ad-images';
+import { adGradients } from '../../lib/theme/tokens';
 
 export type MockAdId =
   | 'kristieLtd'
@@ -46,7 +47,7 @@ export const MOCK_ADS: MockAdConfig[] = [
     id: 'healthCheckup',
     variant: 'gradient',
     icon: 'medkit',
-    gradient: ['#0ea5e9', '#0369a1'],
+    gradient: [...adGradients.sky],
     advertiserKey: 'ads.mock.healthCheckup.advertiser',
     titleKey: 'ads.mock.healthCheckup.title',
     subtitleKey: 'ads.mock.healthCheckup.subtitle',
@@ -57,7 +58,7 @@ export const MOCK_ADS: MockAdConfig[] = [
     id: 'airportTransfer',
     variant: 'gradient',
     icon: 'airplane',
-    gradient: ['#8b5cf6', '#5b21b6'],
+    gradient: [...adGradients.violet],
     advertiserKey: 'ads.mock.airportTransfer.advertiser',
     titleKey: 'ads.mock.airportTransfer.title',
     subtitleKey: 'ads.mock.airportTransfer.subtitle',
@@ -68,7 +69,7 @@ export const MOCK_ADS: MockAdConfig[] = [
     id: 'expatInsurance',
     variant: 'gradient',
     icon: 'shield-checkmark',
-    gradient: ['#10b981', '#047857'],
+    gradient: [...adGradients.emerald],
     advertiserKey: 'ads.mock.expatInsurance.advertiser',
     titleKey: 'ads.mock.expatInsurance.title',
     subtitleKey: 'ads.mock.expatInsurance.subtitle',
@@ -79,7 +80,7 @@ export const MOCK_ADS: MockAdConfig[] = [
     id: 'drivingLicense',
     variant: 'gradient',
     icon: 'car',
-    gradient: ['#f59e0b', '#b45309'],
+    gradient: [...adGradients.amber],
     advertiserKey: 'ads.mock.drivingLicense.advertiser',
     titleKey: 'ads.mock.drivingLicense.title',
     subtitleKey: 'ads.mock.drivingLicense.subtitle',
@@ -90,7 +91,7 @@ export const MOCK_ADS: MockAdConfig[] = [
     id: 'visaExtension',
     variant: 'gradient',
     icon: 'document-text',
-    gradient: ['#6366f1', '#4338ca'],
+    gradient: [...adGradients.indigo],
     advertiserKey: 'ads.mock.visaExtension.advertiser',
     titleKey: 'ads.mock.visaExtension.title',
     subtitleKey: 'ads.mock.visaExtension.subtitle',
@@ -101,7 +102,7 @@ export const MOCK_ADS: MockAdConfig[] = [
     id: 'certifiedTranslation',
     variant: 'gradient',
     icon: 'language',
-    gradient: ['#14b8a6', '#0f766e'],
+    gradient: [...adGradients.teal],
     advertiserKey: 'ads.mock.certifiedTranslation.advertiser',
     titleKey: 'ads.mock.certifiedTranslation.title',
     subtitleKey: 'ads.mock.certifiedTranslation.subtitle',
@@ -112,7 +113,7 @@ export const MOCK_ADS: MockAdConfig[] = [
     id: 'homeDeepClean',
     variant: 'gradient',
     icon: 'home',
-    gradient: ['#ec4899', '#be185d'],
+    gradient: [...adGradients.pink],
     advertiserKey: 'ads.mock.homeDeepClean.advertiser',
     titleKey: 'ads.mock.homeDeepClean.title',
     subtitleKey: 'ads.mock.homeDeepClean.subtitle',
@@ -123,7 +124,7 @@ export const MOCK_ADS: MockAdConfig[] = [
     id: 'weddingPlanner',
     variant: 'gradient',
     icon: 'sparkles',
-    gradient: ['#a855f7', '#7e22ce'],
+    gradient: [...adGradients.purple],
     advertiserKey: 'ads.mock.weddingPlanner.advertiser',
     titleKey: 'ads.mock.weddingPlanner.title',
     subtitleKey: 'ads.mock.weddingPlanner.subtitle',
@@ -134,7 +135,7 @@ export const MOCK_ADS: MockAdConfig[] = [
     id: 'companyRegistration',
     variant: 'gradient',
     icon: 'briefcase',
-    gradient: ['#64748b', '#334155'],
+    gradient: [...adGradients.slate],
     advertiserKey: 'ads.mock.companyRegistration.advertiser',
     titleKey: 'ads.mock.companyRegistration.title',
     subtitleKey: 'ads.mock.companyRegistration.subtitle',

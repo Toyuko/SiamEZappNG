@@ -12,7 +12,7 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { Section } from '../components/ui/Section';
 import { SupportChatButton, isChatwootEnabled } from '../features/support';
 import { t } from '../lib/i18n/i18n';
-import { radius, spacing } from '../lib/theme/tokens';
+import { radius, spacing, surfaces } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 import { Icon, type IconName } from '../components/ui/Icon';
 
@@ -196,7 +196,7 @@ export default function ContactScreen() {
                       style={{ backgroundColor: colors.primary }}
                       onPress={() => void openSocialUrl(item.url)}
                     >
-                      <Icon name={item.icon} size={22} color="#ffffff" />
+                      <Icon name={item.icon} size={22} color={surfaces.white} />
                     </Pressable>
                   ))}
                 </View>
@@ -258,7 +258,7 @@ export default function ContactScreen() {
                       setErrors((prev) => ({ ...prev, serviceRequired: '' }));
                     }}
                   >
-                    <Text style={{ color: serviceRequired === item ? '#ffffff' : colors.foreground }}>{item}</Text>
+                    <Text style={{ color: serviceRequired === item ? surfaces.white : colors.foreground }}>{item}</Text>
                   </Pressable>
                 ))}
               </Card>

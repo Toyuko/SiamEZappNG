@@ -10,7 +10,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { DEMO_JOB_PRESETS, DEMO_SCENARIOS, MOCK_FREELANCERS } from '../../features/matching/matching.mock-data';
 import { useMatchingStore } from '../../features/matching/matching.store';
 import type { DemoRole } from '../../features/matching/matching.types';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { radius, siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 const ROLES: { id: DemoRole; label: string }[] = [
@@ -97,7 +97,7 @@ export function SmartMatchHomeScreen() {
                   borderColor: active ? siam.blue.DEFAULT : colors.border,
                 }}
               >
-                <Text style={{ color: active ? '#fff' : colors.foreground, fontWeight: '800', fontSize: 12 }}>
+                <Text style={{ color: active ? surfaces.white : colors.foreground, fontWeight: '800', fontSize: 12 }}>
                   {item.label}
                 </Text>
               </Pressable>

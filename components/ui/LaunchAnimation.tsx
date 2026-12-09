@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { motion } from '../../lib/theme/motion';
-import { heroGradient, siam } from '../../lib/theme/tokens';
+import { heroGradient, siam, surfaces } from '../../lib/theme/tokens';
 
 const LOGO = require('../../assets/brand/siamez-logo-circle.png');
 
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   root: {
     zIndex: 9999,
     elevation: 9999,
-    backgroundColor: '#052A70',
+    backgroundColor: siam.blue.splash,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     marginTop: 18,
     fontSize: 34,
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: surfaces.white,
     letterSpacing: 0.4,
   },
   tagline: {

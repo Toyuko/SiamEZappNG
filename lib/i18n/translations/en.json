@@ -13,7 +13,8 @@
     "close": "Close",
     "dismissNotification": "Dismiss notification",
     "remove": "Remove",
-    "share": "Share"
+    "share": "Share",
+    "crashBody": "Please try again. If this keeps happening, contact SiamEZ support."
   },
   "cta": {
     "getStarted": "Get Started",

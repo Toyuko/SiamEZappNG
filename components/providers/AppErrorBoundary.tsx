@@ -1,5 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { radius, siam, spacing, surfaces, textStyles, touchTarget } from '../../lib/theme/tokens';
+import { t } from '../../lib/i18n/i18n';
 
 type Props = {
   children: ReactNode;
@@ -41,28 +43,29 @@ export class AppErrorBoundary extends Component<Props, State> {
           alignItems: 'center',
           justifyContent: 'center',
           padding: 24,
-          backgroundColor: '#F8FAFC',
+          backgroundColor: surfaces.background,
         }}
       >
-        <Text style={{ fontSize: 20, fontWeight: '700', color: '#0F172A', textAlign: 'center' }}>
-          Something went wrong
+        <Text style={{ ...textStyles.title, color: surfaces.textPrimary, textAlign: 'center' }}>
+          {t('state.errorTitle')}
         </Text>
-        <Text style={{ marginTop: 8, fontSize: 15, lineHeight: 22, color: '#475569', textAlign: 'center' }}>
-          Please try again. If this keeps happening, contact SiamEZ support.
+        <Text style={{ ...textStyles.body, marginTop: spacing.compact, color: surfaces.textSecondary, textAlign: 'center' }}>
+          {t('common.crashBody')}
         </Text>
         <Pressable
           onPress={this.handleRetry}
           accessibilityRole="button"
-          accessibilityLabel="Try again"
+          accessibilityLabel={t('common.tryAgain')}
           style={{
             marginTop: 20,
-            backgroundColor: '#2C54C6',
+            backgroundColor: siam.blue.DEFAULT,
+            minHeight: touchTarget,
+            justifyContent: 'center',
             paddingHorizontal: 20,
-            paddingVertical: 12,
-            borderRadius: 12,
+            borderRadius: radius.sm,
           }}
         >
-          <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 15 }}>Try again</Text>
+          <Text style={{ ...textStyles.bodyStrong, color: surfaces.white }}>{t('common.tryAgain')}</Text>
         </Pressable>
       </View>
     );

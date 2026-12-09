@@ -27,7 +27,7 @@ import { useSoftLaunch } from '../../hooks/use-soft-launch';
 import { VOICE_FAB_SCROLL_EXTRA } from '../../components/voice/voice-fab-layout';
 import { t } from '../../lib/i18n/i18n';
 import { formatJobAmount } from '../../lib/jobs/format-amount';
-import { spacing } from '../../lib/theme/tokens';
+import { spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 function FreelancerCard({ item, onPress }: { item: FreelancerPublicCard; onPress: () => void }) {
@@ -203,7 +203,7 @@ export function FreelancerDirectoryScreen({ showBack = true }: { showBack?: bool
                 >
                   <Text
                     className="text-xs font-semibold"
-                    style={{ color: skillFilter ? colors.foreground : '#ffffff' }}
+                    style={{ color: skillFilter ? colors.foreground : surfaces.white }}
                   >
                     {t('freelancer.publicProfile.directory.allSkills')}
                   </Text>
@@ -223,7 +223,7 @@ export function FreelancerDirectoryScreen({ showBack = true }: { showBack?: bool
                     >
                       <Text
                         className="text-xs font-semibold"
-                        style={{ color: selected ? '#ffffff' : colors.foreground }}
+                        style={{ color: selected ? surfaces.white : colors.foreground }}
                       >
                         {skill}
                       </Text>

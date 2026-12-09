@@ -20,7 +20,7 @@ import { useLiveTransitTracking } from '../../hooks/use-live-transit-tracking';
 import { t } from '../../lib/i18n/i18n';
 import { isAwaitingReviewStatus } from '../../lib/jobs/auto-approve';
 import { trackingProgressPercent } from '../../lib/jobs/tracking-steps';
-import { spacing } from '../../lib/theme/tokens';
+import { onHero, radius, spacing, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
@@ -133,15 +133,18 @@ export function JobTrackingScreen({ jobId }: JobTrackingScreenProps) {
               accessibilityRole="button"
               accessibilityLabel={t('tracking.openChat')}
               style={{
-                paddingHorizontal: 12,
-                paddingVertical: 8,
-                borderRadius: 999,
-                backgroundColor: 'rgba(255,255,255,0.2)',
+                minHeight: touchTarget,
+                justifyContent: 'center',
+                paddingHorizontal: spacing.small,
+                borderRadius: radius.full,
+                backgroundColor: onHero.chipFill,
                 borderWidth: 1,
-                borderColor: 'rgba(255,255,255,0.35)',
+                borderColor: onHero.ghostBorder,
               }}
             >
-              <Text style={{ color: '#ffffff', fontSize: 12, fontWeight: '700' }}>{t('tracking.openChat')}</Text>
+              <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '700', color: onHero.text }}>
+                {t('tracking.openChat')}
+              </Text>
             </Pressable>
           }
         />

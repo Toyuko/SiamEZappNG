@@ -8,18 +8,18 @@ import {
 import type { ServiceItem } from '../../features/services/services.types';
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius, shadows } from '../../lib/theme/tokens';
+import { accentHues, radius, shadows } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { Icon } from '../ui/Icon';
 
 const CATEGORY_ACCENT: Record<ServiceItem['category'], string> = {
-  'driving-vehicle': '#0645B5',
-  'immigration-legal': '#1559D6',
-  'translation-documents': '#7C3AED',
-  'home-property': '#C026D3',
-  'transport-private-driver': '#0D9488',
-  'events-lifestyle': '#DB2777',
-  'business-services': '#EA580C',
+  'driving-vehicle': accentHues.royal,
+  'immigration-legal': accentHues.blue,
+  'translation-documents': accentHues.violet,
+  'home-property': accentHues.fuchsia,
+  'transport-private-driver': accentHues.teal,
+  'events-lifestyle': accentHues.pink,
+  'business-services': accentHues.orange,
 };
 
 type ServiceDiscoveryCardProps = {

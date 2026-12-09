@@ -4,6 +4,7 @@ import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '../../lib/i18n/i18n';
+import { statusColors, textStyles } from '../../lib/theme/tokens';
 
 /**
  * Non-blocking banner when the device reports no connectivity.
@@ -32,10 +33,10 @@ export function OfflineBanner() {
         paddingTop: Math.max(insets.top, 8),
         paddingBottom: 8,
         paddingHorizontal: 16,
-        backgroundColor: '#92400E',
+        backgroundColor: statusColors.pending.bgDark,
       }}
     >
-      <Text style={{ color: '#FFFBEB', textAlign: 'center', fontSize: 13, fontWeight: '600' }}>
+      <Text style={{ ...textStyles.label, color: statusColors.pending.fgDark, textAlign: 'center' }}>
         {t('common.offlineBanner')}
       </Text>
     </View>

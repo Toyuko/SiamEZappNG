@@ -21,7 +21,7 @@ import {
   type ConciergeServiceRecommendation,
 } from '../features/concierge/concierge.api';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
-import { spacing } from '../lib/theme/tokens';
+import { spacing, surfaces } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 
 type ChatBubble = {
@@ -195,7 +195,7 @@ export default function ConciergeScreen() {
           >
             <Text
               className="text-sm leading-5"
-              style={{ color: item.role === 'user' ? '#ffffff' : colors.foreground }}
+              style={{ color: item.role === 'user' ? surfaces.white : colors.foreground }}
             >
               {item.content}
             </Text>
@@ -298,7 +298,7 @@ export default function ConciergeScreen() {
             style={{ backgroundColor: colors.primary, opacity: sending ? 0.6 : 1 }}
           >
             {sending ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color={surfaces.white} />
             ) : (
               <Text className="text-sm font-semibold text-white">Send</Text>
             )}

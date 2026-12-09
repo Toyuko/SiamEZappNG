@@ -13,6 +13,7 @@ import Animated, {
 
 import type { RankedMatch } from '../../features/matching/matching.types';
 import { MatchCardFace } from './MatchCardFace';
+import { accentHues } from '../../lib/theme/tokens';
 
 const SWIPE_X = 110;
 const SWIPE_Y = 95;
@@ -160,13 +161,13 @@ export function SwipeDeck({ items, onLike, onPass, onSuper, onOpenProfile, progr
         <Animated.View style={[{ flex: 1 }, cardStyle]}>
           <MatchCardFace item={current} onOpenProfile={() => onOpenProfile(current.freelancer.id)} />
           <Animated.View pointerEvents="none" style={[stampBox('right'), likeStyle]}>
-            <Stamp label="LIKE" color="#16a34a" tilt="18deg" />
+            <Stamp label="LIKE" color={accentHues.green} tilt="18deg" />
           </Animated.View>
           <Animated.View pointerEvents="none" style={[stampBox('left'), passStyle]}>
-            <Stamp label="PASS" color="#ef4444" tilt="-18deg" />
+            <Stamp label="PASS" color={accentHues.rose} tilt="-18deg" />
           </Animated.View>
           <Animated.View pointerEvents="none" style={[stampBox('center'), superStyle]}>
-            <Stamp label="SUPER MATCH" color="#7c3aed" tilt="0deg" />
+            <Stamp label="SUPER MATCH" color={accentHues.violet} tilt="0deg" />
           </Animated.View>
         </Animated.View>
       </GestureDetector>
