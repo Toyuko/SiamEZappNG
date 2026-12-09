@@ -18,7 +18,7 @@ import { useSoftLaunch } from '../hooks/use-soft-launch';
 import { isCorporateRole } from '../lib/auth/role';
 import { appConfig } from '../lib/config';
 import { t } from '../lib/i18n/i18n';
-import { elevation, radius, siam, spacing, textStyles } from '../lib/theme/tokens';
+import { elevation, radius, siam, spacing, surfaces, textStyles } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 import { sendTestNotification } from '../services/notificationService';
 import { useAuthStore } from '../store/auth-store';
@@ -226,7 +226,7 @@ export default function ProfileScreen() {
                   borderColor: siam.yellow.DEFAULT,
                 }}
               >
-                <Text style={{ ...textStyles.heading, color: '#FFFFFF' }}>{initialsOf(displayName)}</Text>
+                <Text style={{ ...textStyles.heading, color: surfaces.white }}>{initialsOf(displayName)}</Text>
               </View>
               <View className="min-w-0 flex-1" style={{ gap: 2 }}>
                 <Text numberOfLines={1} style={{ ...textStyles.heading, color: colors.foreground }}>

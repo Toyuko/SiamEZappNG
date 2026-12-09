@@ -15,8 +15,8 @@ import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
 type MoreLink = {
-  title: string;
-  subtitle: string;
+  /** i18n: more.items.<key>.title / .subtitle */
+  key: string;
   icon: Parameters<typeof MenuRow>[0]['icon'];
   path:
     | '/concierge'
@@ -36,71 +36,60 @@ type MoreLink = {
 
 const MORE_LINKS: MoreLink[] = [
   {
-    title: 'Ask SiamEZ',
-    subtitle: 'Get help finding the right service',
+    key: 'ask',
     icon: 'chatbubbles-outline',
     path: '/concierge',
   },
   {
-    title: 'Book a Service',
-    subtitle: 'Start a booking in a few taps',
+    key: 'book',
     icon: 'calendar-outline',
     path: '/(tabs)/book',
   },
   {
-    title: 'Vehicles',
-    subtitle: 'Cars and motorcycles for sale',
+    key: 'vehicles',
     icon: 'car-outline',
     path: '/sales',
   },
   {
-    title: 'Property',
-    subtitle: 'Homes, condos, and rentals',
+    key: 'property',
     icon: 'home-outline',
     path: '/real-estate',
   },
   {
-    title: 'Freelancers',
-    subtitle: 'Browse public freelancer profiles',
+    key: 'freelancers',
     icon: 'people-outline',
     path: '/freelancers',
   },
   {
-    title: 'Search',
-    subtitle: 'Services, vehicles, and property',
+    key: 'search',
     icon: 'search-outline',
     path: '/search',
   },
   {
-    title: 'Documents',
-    subtitle: 'Upload and manage case files',
+    key: 'documents',
     icon: 'document-text-outline',
     path: '/documents',
     memberOnly: true,
   },
   {
-    title: 'Dashboard',
-    subtitle: 'Overview of your account',
+    key: 'dashboard',
     icon: 'speedometer-outline',
     path: '/dashboard',
     memberOnly: true,
   },
   {
-    title: 'SiamEZ Smart Match',
-    subtitle: 'AI job ↔ freelancer matching',
+    key: 'smartMatch',
     icon: 'sparkles-outline',
     path: '/smart-match',
     softLaunch: false,
   },
   {
-    title: 'Contact',
-    subtitle: 'Reach our support team',
+    key: 'contact',
     icon: 'mail-outline',
     path: '/contact',
   },
   {
-    title: 'Profile',
-    subtitle: 'Preferences and account settings',
+    key: 'profile',
     icon: 'person-outline',
     path: '/profile',
     memberOnly: true,
@@ -143,23 +132,21 @@ export default function MoreScreen() {
         <BrandHeader
           title={t('tabs.more')}
           subtitle={
-            softLaunch.enabled
-              ? 'Services, vehicles, property, and Ask SiamEZ.'
-              : 'Everything else in one place.'
+            softLaunch.enabled ? t('more.subtitleSoftLaunch') : t('more.subtitle')
           }
         />
 
         <Card>
           <View>
             {links.map((item, index) => (
-              <View key={item.path}>
+              <View key={item.key}>
                 {index > 0 ? (
                   <View style={{ height: 1, backgroundColor: colors.border }} />
                 ) : null}
                 <MenuRow
                   icon={item.icon}
-                  title={item.title}
-                  subtitle={item.subtitle}
+                  title={t(`more.items.${item.key}.title`)}
+                  subtitle={t(`more.items.${item.key}.subtitle`)}
                   onPress={() =>
                     router.push(item.path === '/freelancers' ? freelancersHref : item.path)
                   }

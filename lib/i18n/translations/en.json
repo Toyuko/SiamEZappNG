@@ -1464,5 +1464,55 @@
     "done": "completed",
     "current": "current step",
     "upcoming": "upcoming"
+  },
+  "more": {
+    "subtitle": "Everything else in one place.",
+    "subtitleSoftLaunch": "Services, vehicles, property, and Ask SiamEZ.",
+    "items": {
+      "ask": {
+        "title": "Ask SiamEZ",
+        "subtitle": "Get help finding the right service"
+      },
+      "book": {
+        "title": "Book a Service",
+        "subtitle": "Start a booking in a few taps"
+      },
+      "vehicles": {
+        "title": "Vehicles",
+        "subtitle": "Cars and motorcycles for sale"
+      },
+      "property": {
+        "title": "Property",
+        "subtitle": "Homes, condos, and rentals"
+      },
+      "freelancers": {
+        "title": "Freelancers",
+        "subtitle": "Browse public freelancer profiles"
+      },
+      "search": {
+        "title": "Search",
+        "subtitle": "Services, vehicles, and property"
+      },
+      "documents": {
+        "title": "Documents",
+        "subtitle": "Upload and manage case files"
+      },
+      "dashboard": {
+        "title": "Dashboard",
+        "subtitle": "Overview of your account"
+      },
+      "smartMatch": {
+        "title": "SiamEZ Smart Match",
+        "subtitle": "AI job ↔ freelancer matching"
+      },
+      "contact": {
+        "title": "Contact",
+        "subtitle": "Reach our support team"
+      },
+      "profile": {
+        "title": "Profile",
+        "subtitle": "Preferences and account settings"
+      }
+    }
   }
 }
