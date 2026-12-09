@@ -120,7 +120,7 @@ export default function SalesDetailScreen() {
               {t('sales.gallery')}
             </Text>
             <Image source={{ uri: listing.heroImageUrl }} className="h-56 w-full rounded-xl" resizeMode="cover" />
-            <Text className="mt-4 text-2xl font-bold" style={{ color: colors.primary }}>
+            <Text className="mt-4 text-2xl font-bold" style={{ color: colors.link }}>
               {formatMoney(listing.priceAmount)}
             </Text>
             <Text className="mt-1 text-xl font-semibold" style={{ color: colors.foreground }}>

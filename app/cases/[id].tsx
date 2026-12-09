@@ -50,7 +50,7 @@ function Panel({ title, icon: Icon, children }: { title: string; icon: LucideIco
       }}
     >
       <View className="flex-row items-center" style={{ gap: spacing.stackSm }}>
-        <Icon size={iconSize.md} color={colors.primary} strokeWidth={2} />
+        <Icon size={iconSize.md} color={colors.link} strokeWidth={2} />
         <Text accessibilityRole="header" style={{ ...textStyles.heading, color: colors.foreground }}>
           {title}
         </Text>
@@ -161,7 +161,7 @@ export default function CaseDetailScreen() {
       <ScrollView
         contentContainerStyle={{ padding: spacing.screenPaddingX, gap: spacing.standard, paddingBottom: 40 }}
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.primary} colors={[colors.primary]} />
+          <RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.link} colors={[colors.primary]} />
         }
       >
         <PageHeader
@@ -264,7 +264,7 @@ export default function CaseDetailScreen() {
                     backgroundColor: isDark ? iconWell.dark : iconWell.light,
                   }}
                 >
-                  <ActivityIndicator color={colors.primary} />
+                  <ActivityIndicator color={colors.link} />
                   <Text numberOfLines={1} style={{ ...textStyles.label, color: colors.foreground, flex: 1 }}>
                     {t('documents.uploading', { name: capture.uploadingName ?? '' })}
                   </Text>
@@ -288,7 +288,7 @@ export default function CaseDetailScreen() {
                     label={t('documents.fromCamera')}
                     variant="secondary"
                     size="md"
-                    icon={<Camera size={iconSize.sm} color={colors.primary} />}
+                    icon={<Camera size={iconSize.sm} color={colors.link} />}
                     disabled={capture.isUploading}
                     onPress={() => void capture.takePhoto()}
                   />

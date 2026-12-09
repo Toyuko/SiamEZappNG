@@ -60,7 +60,7 @@ export function ClientApprovalBanner({
           <ShieldCheck size={iconSize.lg} color={surfaces.white} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text className="text-base font-semibold" style={{ color: colors.primary }}>
+          <Text className="text-base font-semibold" style={{ color: colors.link }}>
             {t('tracking.approvalBannerTitle')}
           </Text>
           <Text className="mt-2 text-sm leading-5" style={{ color: colors.foreground }}>

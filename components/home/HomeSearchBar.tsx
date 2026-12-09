@@ -37,7 +37,7 @@ export function HomeSearchBar() {
           ...(isDark ? null : elevation.raised),
         })}
       >
-        <Search size={iconSize.md} color={colors.primary} strokeWidth={2.2} />
+        <Search size={iconSize.md} color={colors.link} strokeWidth={2.2} />
         <Text numberOfLines={1} style={{ ...textStyles.body, color: colors.muted, flex: 1 }}>
           {t('home.searchPlaceholder')}
         </Text>

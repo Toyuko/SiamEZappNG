@@ -53,7 +53,7 @@ function FreelancerCard({ item, onPress }: { item: FreelancerPublicCard; onPress
               className="h-14 w-14 items-center justify-center rounded-full"
               style={{ backgroundColor: 'rgba(44, 84, 198, 0.12)' }}
             >
-              <Text className="text-base font-bold" style={{ color: colors.primary }}>
+              <Text className="text-base font-bold" style={{ color: colors.link }}>
                 {initials || '?'}
               </Text>
             </View>
@@ -82,7 +82,7 @@ function FreelancerCard({ item, onPress }: { item: FreelancerPublicCard; onPress
 
             {item.totalReviews > 0 ? (
               <View className="mt-2 flex-row items-center gap-1">
-                <Star size={14} color={colors.primary} fill={colors.primary} />
+                <Star size={14} color={colors.link} fill={colors.primary} />
                 <Text className="text-xs font-semibold" style={{ color: colors.foreground }}>
                   {item.averageRating.toFixed(1)}
                 </Text>
@@ -105,7 +105,7 @@ function FreelancerCard({ item, onPress }: { item: FreelancerPublicCard; onPress
         </View>
 
         {item.hourlyRate != null ? (
-          <Text className="mt-3 text-sm font-bold" style={{ color: colors.primary }}>
+          <Text className="mt-3 text-sm font-bold" style={{ color: colors.link }}>
             {t('freelancer.publicProfile.fromRate', { amount: formatJobAmount(item.hourlyRate) })}
           </Text>
         ) : null}
@@ -246,7 +246,7 @@ export function FreelancerDirectoryScreen({ showBack = true }: { showBack?: bool
           <RefreshControl
             refreshing={directoryQuery.isRefetching && !directoryQuery.isFetchingNextPage}
             onRefresh={() => void directoryQuery.refetch()}
-            tintColor={colors.primary}
+            tintColor={colors.link}
           />
         }
         onEndReached={() => {
@@ -258,7 +258,7 @@ export function FreelancerDirectoryScreen({ showBack = true }: { showBack?: bool
         ListFooterComponent={
           directoryQuery.isFetchingNextPage ? (
             <View className="items-center py-4">
-              <ActivityIndicator color={colors.primary} />
+              <ActivityIndicator color={colors.link} />
             </View>
           ) : undefined
         }

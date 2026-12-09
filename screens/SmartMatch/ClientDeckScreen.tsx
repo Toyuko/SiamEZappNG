@@ -183,7 +183,7 @@ export function ClientDeckScreen() {
               </Card>
             ) : null}
             <Pressable onPress={() => setFiltersOpen((v) => !v)} accessibilityRole="button">
-              <Text style={{ color: colors.primary, fontWeight: '800' }}>{filtersOpen ? 'Hide filters' : 'Show filters'}</Text>
+              <Text style={{ color: colors.link, fontWeight: '800' }}>{filtersOpen ? 'Hide filters' : 'Show filters'}</Text>
             </Pressable>
             {filtersOpen ? <MatchFilterBar filters={filters} onChange={updateFilters} /> : null}
           </View>

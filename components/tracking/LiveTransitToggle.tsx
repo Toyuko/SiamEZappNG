@@ -32,7 +32,7 @@ export function LiveTransitToggle({ active, busy, disabled, onToggle }: LiveTran
           ) : null}
         </View>
         {busy ? (
-          <ActivityIndicator color={colors.primary} />
+          <ActivityIndicator color={colors.link} />
         ) : (
           <Switch
             value={active}

@@ -27,7 +27,7 @@ export function FreelancerSkillChips({ skills, onRemove, maxVisible }: Freelance
           className="flex-row items-center gap-1 rounded-full px-2.5 py-1"
           style={{ backgroundColor: 'rgba(44, 84, 198, 0.1)' }}
         >
-          <Text className="text-xs font-semibold" style={{ color: colors.primary }}>
+          <Text className="text-xs font-semibold" style={{ color: colors.link }}>
             {skill}
           </Text>
           {onRemove ? (
@@ -37,7 +37,7 @@ export function FreelancerSkillChips({ skills, onRemove, maxVisible }: Freelance
               accessibilityRole="button"
               accessibilityLabel={`Remove ${skill}`}
             >
-              <X size={12} color={colors.primary} />
+              <X size={12} color={colors.link} />
             </Pressable>
           ) : null}
         </View>

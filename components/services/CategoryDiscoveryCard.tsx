@@ -117,7 +117,7 @@ export function CategoryDiscoveryCard({ categoryId, width, onPress }: CategoryDi
         <Text style={{ ...textStyles.caption, color: colors.muted }} numberOfLines={2}>
           {description}
         </Text>
-        <Text style={{ ...textStyles.caption, fontWeight: '700', color: colors.primary }}>
+        <Text style={{ ...textStyles.caption, fontWeight: '700', color: colors.link }}>
           {t('services.serviceCount', { count: serviceCount })} →
         </Text>
       </View>

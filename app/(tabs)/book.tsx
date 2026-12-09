@@ -430,12 +430,12 @@ export default function BookScreen() {
       </Text>
       <View className="flex-row flex-wrap justify-center" style={{ gap: spacing.stackMd }}>
         <Pressable onPress={() => void openWhatsApp()} accessibilityRole="link">
-          <Text className="text-sm font-semibold underline" style={{ color: colors.primary }}>
+          <Text className="text-sm font-semibold underline" style={{ color: colors.link }}>
             {t('book.chatWhatsApp')}
           </Text>
         </Pressable>
         <Pressable onPress={() => router.push('/contact')} accessibilityRole="link">
-          <Text className="text-sm font-semibold underline" style={{ color: colors.primary }}>
+          <Text className="text-sm font-semibold underline" style={{ color: colors.link }}>
             {t('book.contactTeam')}
           </Text>
         </Pressable>
@@ -549,7 +549,7 @@ export default function BookScreen() {
                 accessibilityRole="link"
                 className="items-center py-2"
               >
-                <Text className="text-sm font-semibold underline" style={{ color: colors.primary }}>
+                <Text className="text-sm font-semibold underline" style={{ color: colors.link }}>
                   {t('book.createAccount')}
                 </Text>
               </Pressable>
@@ -572,7 +572,7 @@ export default function BookScreen() {
                 <Text className="mt-1 text-lg font-bold" style={{ color: colors.foreground }}>
                   {getServiceTitle(selectedService, language)}
                 </Text>
-                <Text className="mt-2 text-base font-semibold" style={{ color: colors.primary }}>
+                <Text className="mt-2 text-base font-semibold" style={{ color: colors.link }}>
                   {startingPriceLine}
                 </Text>
                 <Text className="mt-1 text-xs" style={{ color: colors.mutedText }}>
@@ -674,7 +674,7 @@ export default function BookScreen() {
                   backgroundColor: isDark ? iconWell.dark : iconWell.light,
                 }}
               >
-                <Icon name="document-text-outline" size={iconSize.md} color={colors.primary} />
+                <Icon name="document-text-outline" size={iconSize.md} color={colors.link} />
               </View>
               <View className="min-w-0 flex-1">
                 <Text className="font-semibold" style={{ color: colors.foreground }}>
@@ -713,7 +713,7 @@ export default function BookScreen() {
                 className="mt-3 flex-row items-center"
                 style={{ gap: 10, padding: 10, borderRadius: radius.md, backgroundColor: isDark ? iconWell.dark : iconWell.light }}
               >
-                <ActivityIndicator color={colors.primary} />
+                <ActivityIndicator color={colors.link} />
                 <Text numberOfLines={1} className="flex-1 text-sm" style={{ color: colors.foreground }}>
                   {t('documents.uploading', { name: capture.uploadingName ?? '' })}
                 </Text>
@@ -756,7 +756,7 @@ export default function BookScreen() {
           <Text className="text-lg font-bold" style={{ color: colors.foreground }}>
             {getServiceTitle(selectedService, language)}
           </Text>
-          <Text className="mt-2 text-base font-semibold" style={{ color: colors.primary }}>
+          <Text className="mt-2 text-base font-semibold" style={{ color: colors.link }}>
             {startingPriceLine}
           </Text>
 
@@ -857,7 +857,7 @@ export default function BookScreen() {
                 borderColor: colors.border,
               }}
             >
-              <Icon name="information-circle-outline" size={18} color={colors.primary} />
+              <Icon name="information-circle-outline" size={18} color={colors.link} />
               <Text className="flex-1 text-sm leading-5" style={{ color: colors.muted }}>
                 {t(`book.help.step${step}`)}
               </Text>

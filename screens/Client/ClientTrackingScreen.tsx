@@ -188,7 +188,7 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
 
       <ScrollView
         contentContainerStyle={{ padding: 16, gap: spacing.sectionGap, paddingBottom: 32 }}
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.primary} />}
+        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.link} />}
       >
         <PageHeader
           title={job.title}

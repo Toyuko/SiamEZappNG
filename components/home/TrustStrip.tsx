@@ -40,7 +40,7 @@ export function TrustStrip() {
                 : undefined
             }
           >
-            <Icon size={iconSize.md} color={colors.primary} strokeWidth={2} />
+            <Icon size={iconSize.md} color={colors.link} strokeWidth={2} />
             {/* Caption is the smallest size allowed; four short labels wrap rather than clip. */}
             <Text
               maxFontSizeMultiplier={1.4}

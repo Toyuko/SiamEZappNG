@@ -184,7 +184,7 @@ export function AuthSwitchLink({ prompt, actionLabel, onPress }: { prompt: strin
     <View style={styles.switchRow}>
       <Text style={[textStyles.body, { color: colors.muted }]}>{prompt}</Text>
       <Pressable accessibilityRole="link" accessibilityLabel={actionLabel} hitSlop={spacing.small} onPress={onPress}>
-        <Text style={[textStyles.bodyStrong, { color: colors.primary }]}>{actionLabel}</Text>
+        <Text style={[textStyles.bodyStrong, { color: colors.link }]}>{actionLabel}</Text>
       </Pressable>
     </View>
   );
@@ -238,7 +238,7 @@ export function AuthChoiceGroup<T extends string>({
                 <View style={[styles.radio, { borderColor: selected ? colors.primary : colors.border }]}>
                   {selected ? <View style={[styles.radioDot, { backgroundColor: colors.primary }]} /> : null}
                 </View>
-                <Text style={[textStyles.label, styles.choiceLabel, { color: selected ? colors.primary : colors.muted }]}>
+                <Text style={[textStyles.label, styles.choiceLabel, { color: selected ? colors.link : colors.muted }]}>
                   {option.label}
                 </Text>
               </View>

@@ -332,7 +332,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
         borderTopColor: colors.border,
       },
       composer: { color: colors.foreground },
-      send: { color: colors.primary },
+      send: { color: colors.link },
       bubbleLeft: { backgroundColor: isDark ? statusColors.neutral.bgDark : statusColors.neutral.bg },
       bubbleRight: { backgroundColor: colors.primary },
       textLeft: { color: colors.foreground },
@@ -397,7 +397,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
           </View>
           {(sending || uploading) && (
             <View className="flex-row items-center gap-2">
-              <ActivityIndicator size="small" color={colors.primary} />
+              <ActivityIndicator size="small" color={colors.link} />
               <Text className="text-xs" style={{ color: colors.muted }}>
                 {uploading ? t('chat.uploading') : t('chat.sending')}
               </Text>
@@ -425,7 +425,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
               accessibilityLabel={t('chat.attachTitle')}
               style={{ padding: 8 }}
             >
-              <Paperclip size={22} color={colors.primary} strokeWidth={2} />
+              <Paperclip size={22} color={colors.link} strokeWidth={2} />
             </Pressable>
             <Pressable
               onPress={() => void pickImageAndSend('camera')}
@@ -434,7 +434,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
               accessibilityLabel={t('tracking.takePhoto')}
               style={{ padding: 8 }}
             >
-              <Camera size={22} color={colors.primary} strokeWidth={2} />
+              <Camera size={22} color={colors.link} strokeWidth={2} />
             </Pressable>
           </View>
         )}

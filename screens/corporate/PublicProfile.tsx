@@ -55,7 +55,7 @@ function JobOpeningCard({ job }: { job: CorporateJobPosting }) {
             className="rounded-full px-2.5 py-1"
             style={{ backgroundColor: 'rgba(44, 84, 198, 0.1)' }}
           >
-            <Text className="text-xs font-semibold" style={{ color: colors.primary }}>
+            <Text className="text-xs font-semibold" style={{ color: colors.link }}>
               {skill}
             </Text>
           </View>
@@ -213,7 +213,7 @@ export function CorporatePublicProfileScreen({ companyIdOrSlug }: { companyIdOrS
               >
                 <Text
                   className="text-sm font-semibold"
-                  style={{ color: active ? colors.primary : colors.muted }}
+                  style={{ color: active ? colors.link : colors.muted }}
                 >
                   {key === 'about' ? t('corporate.public.tabAbout') : t('corporate.public.tabOpenings')}
                 </Text>

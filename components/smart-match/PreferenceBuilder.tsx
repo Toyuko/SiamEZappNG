@@ -2,7 +2,7 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 
 import { FLEXIBILITY_LABELS, IMPORTANCE_LABELS } from '../../features/matching/matching.constants';
 import type { PreferenceFlexibility, PreferenceImportance, PreferenceItem } from '../../features/matching/matching.types';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { radius, siam, spacing, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 const IMPORTANCE_ORDER: PreferenceImportance[] = ['must_have', 'preferred', 'nice_to_have', 'not_important'];
@@ -122,7 +122,7 @@ export function PreferenceBuilder({ title, items, onChange, tone = 'consumer' }:
                   accessibilityState={{ selected }}
                   style={{
                     flex: 1,
-                    minHeight: 40,
+                    minHeight: touchTarget,
                     alignItems: 'center',
                     justifyContent: 'center',
                     borderRadius: radius.md,

@@ -143,7 +143,7 @@ export function TrackingStepper({
           >
             <View className="items-center">
               {isActive ? (
-                <ActiveStepDot color={colors.primary} ring={currentRing} />
+                <ActiveStepDot color={colors.link} ring={currentRing} />
               ) : (
                 <View
                   style={{
@@ -183,7 +183,7 @@ export function TrackingStepper({
               <Text
                 style={{
                   ...textStyles.bodyStrong,
-                  color: isActive ? colors.primary : isCompleted ? colors.foreground : colors.muted,
+                  color: isActive ? colors.link : isCompleted ? colors.foreground : colors.muted,
                 }}
               >
                 {label}

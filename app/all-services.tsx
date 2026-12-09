@@ -13,7 +13,7 @@ import { SERVICE_CATEGORIES } from '../features/services/services.types';
 import type { ServiceCategoryId } from '../features/services/services.types';
 import { t } from '../lib/i18n/i18n';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
-import { spacing, textStyles } from '../lib/theme/tokens';
+import { radius, spacing, textStyles, touchTarget } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 import { Icon } from '../components/ui/Icon';
 
@@ -84,9 +84,9 @@ export default function AllServicesScreen() {
           accessibilityRole="button"
           accessibilityLabel={t('common.back')}
           style={({ pressed }) => ({
-            width: 40,
-            height: 40,
-            borderRadius: 20,
+            width: touchTarget,
+            height: touchTarget,
+            borderRadius: radius.full,
             alignItems: 'center',
             justifyContent: 'center',
             backgroundColor: colors.card,

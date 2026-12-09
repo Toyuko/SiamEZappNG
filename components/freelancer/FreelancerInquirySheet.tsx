@@ -18,7 +18,7 @@ import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 import { useSendFreelancerInquiry } from '../../hooks/use-send-freelancer-inquiry';
 import { t } from '../../lib/i18n/i18n';
-import { radius, spacing } from '../../lib/theme/tokens';
+import { iconSize, radius, spacing, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
@@ -102,7 +102,12 @@ export function FreelancerInquirySheet({
         style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(15, 23, 42, 0.45)' }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <Pressable style={{ flex: 1 }} onPress={handleClose} />
+        <Pressable
+          style={{ flex: 1 }}
+          onPress={handleClose}
+          accessibilityRole="button"
+          accessibilityLabel={t('common.close')}
+        />
         <View
           style={{
             backgroundColor: colors.card,
@@ -119,7 +124,12 @@ export function FreelancerInquirySheet({
             <Text className="flex-1 text-lg font-bold" style={{ color: colors.foreground }}>
               {t('freelancer.publicProfile.inquiry.title', { name: freelancerName })}
             </Text>
-            <Pressable onPress={handleClose} hitSlop={10} accessibilityRole="button">
+            <Pressable
+              onPress={handleClose}
+              hitSlop={(touchTarget - iconSize.lg) / 2}
+              accessibilityRole="button"
+              accessibilityLabel={t('common.close')}
+            >
               <X size={22} color={colors.muted} />
             </Pressable>
           </View>
@@ -188,7 +198,7 @@ export function FreelancerInquirySheet({
                   disabled={inquiryMutation.isPending}
                 />
                 {inquiryMutation.isPending ? (
-                  <ActivityIndicator color={colors.primary} style={{ marginTop: 4 }} />
+                  <ActivityIndicator color={colors.link} style={{ marginTop: 4 }} />
                 ) : null}
               </View>
             </ScrollView>

@@ -28,11 +28,11 @@ export default function TabsLayout() {
 
   return (
     <NativeTabs
-      tintColor={colors.primary}
+      tintColor={colors.link}
       iconColor={{ default: colors.mutedText, selected: colors.primary }}
       labelStyle={{
         default: { ...labelFont, color: colors.mutedText },
-        selected: { ...labelFont, color: colors.primary },
+        selected: { ...labelFont, color: colors.link },
       }}
       // iOS keeps the system material (Liquid Glass / chrome blur, which honours Reduce
       // Transparency); Android gets the opaque M3 surface — no real-time blur (skill §6).

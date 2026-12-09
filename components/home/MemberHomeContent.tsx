@@ -129,7 +129,7 @@ export function MemberHomeContent() {
                 opacity: pressed ? 0.85 : 1,
               })}
             >
-              <FilePen size={iconSize.md} color={colors.primary} />
+              <FilePen size={iconSize.md} color={colors.link} />
               <View className="min-w-0 flex-1">
                 <Text style={{ ...textStyles.bodyStrong, color: colors.foreground }}>{t('home.hub.resumeBooking')}</Text>
                 <Text numberOfLines={1} style={{ ...textStyles.caption, color: colors.muted }}>

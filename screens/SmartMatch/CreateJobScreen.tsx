@@ -140,7 +140,10 @@ export function CreateJobScreen() {
                   borderRadius: 99,
                   backgroundColor: active || n < step ? colors.primary : colors.border,
                 }}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
                 accessibilityLabel={`Step ${n}: ${label}`}
+                hitSlop={{ top: 19, bottom: 19 }}
               />
             );
           })}

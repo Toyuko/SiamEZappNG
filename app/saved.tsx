@@ -51,7 +51,7 @@ function ListingRow({
                 {card.subtitle}
               </Text>
             ) : null}
-            <Text className="mt-1 text-sm font-semibold" style={{ color: colors.primary }}>
+            <Text className="mt-1 text-sm font-semibold" style={{ color: colors.link }}>
               {formatMoney(card.priceAmount, card.priceCurrency)}
             </Text>
           </View>

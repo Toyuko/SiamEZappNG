@@ -74,7 +74,7 @@ export function ServiceSearchBar({ value, onChangeText, placeholder, backgroundC
           hitSlop={8}
           style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
         >
-          <Icon name="mic-outline" size={22} color={colors.primary} />
+          <Icon name="mic-outline" size={22} color={colors.link} />
         </Pressable>
       </View>
       <ServiceSearchModal visible={modalOpen} onClose={() => setModalOpen(false)} initialQuery={value} />
@@ -162,7 +162,7 @@ export function ServiceSearchResults({ query }: ServiceSearchResultsProps) {
                     backgroundColor: tint,
                   }}
                 >
-                  <Icon name={item.icon} size={iconSize.md} color={colors.primary} />
+                  <Icon name={item.icon} size={iconSize.md} color={colors.link} />
                 </View>
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={{ ...textStyles.bodyStrong, color: colors.foreground }}>
@@ -171,7 +171,7 @@ export function ServiceSearchResults({ query }: ServiceSearchResultsProps) {
                   <Text style={{ ...textStyles.caption, marginTop: 1, color: colors.muted }} numberOfLines={1}>
                     {description}
                   </Text>
-                  <Text style={{ ...textStyles.caption, fontWeight: '600', marginTop: 2, color: colors.primary }} numberOfLines={1}>
+                  <Text style={{ ...textStyles.caption, fontWeight: '600', marginTop: 2, color: colors.link }} numberOfLines={1}>
                     {getCategoryLabel(item.category)}
                   </Text>
                 </View>

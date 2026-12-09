@@ -11,7 +11,9 @@
     "pageNotFoundTitle": "Page not found",
     "pageNotFoundBody": "This link isn’t available in the app. Browse services or contact us for help.",
     "close": "Close",
-    "dismissNotification": "Dismiss notification"
+    "dismissNotification": "Dismiss notification",
+    "remove": "Remove",
+    "share": "Share"
   },
   "cta": {
     "getStarted": "Get Started",

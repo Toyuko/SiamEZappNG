@@ -121,7 +121,7 @@ export function CorporateDashboardScreen() {
               <Text className="text-base font-semibold" style={{ color: colors.foreground }}>
                 {job.title}
               </Text>
-              <Text className="mt-1 text-xs font-semibold uppercase tracking-wide" style={{ color: colors.primary }}>
+              <Text className="mt-1 text-xs font-semibold uppercase tracking-wide" style={{ color: colors.link }}>
                 {job.status.replace('_', ' ')}
               </Text>
               <Text className="mt-2 text-sm leading-5" style={{ color: colors.muted }} numberOfLines={2}>

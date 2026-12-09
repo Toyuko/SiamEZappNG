@@ -12,6 +12,8 @@ export const siam = {
     bright: '#1457D9',
     /** Primary dark */
     dark: '#06358E',
+    /** Brand blue for text and icons on dark surfaces (≥ 6:1 on dark and night). */
+    onDark: '#6B9BFF',
     /** Primary deep / navy */
     navy: '#062B78',
     /** Soft tint for chips / icon wells */
@@ -35,7 +37,7 @@ export const surfaces = {
   background: '#F3F7FF',
   card: '#FFFFFF',
   textPrimary: '#102A5E',
-  textSecondary: '#60789C',
+  textSecondary: '#566E92',
   border: '#DCE6F8',
   disabled: '#A5B5CC',
   success: '#16A34A',
@@ -189,7 +191,7 @@ export const elevation = {
  */
 export const statusColors = {
   info: { bg: '#E6EEFF', fg: '#0647C7', bgDark: '#1E3A8A', fgDark: '#BFDBFE' },
-  pending: { bg: '#FEF3C7', fg: '#A16207', bgDark: '#78350F', fgDark: '#FDE68A' },
+  pending: { bg: '#FEF3C7', fg: '#8A5A06', bgDark: '#78350F', fgDark: '#FDE68A' },
   success: { bg: '#DCFCE7', fg: '#15803D', bgDark: '#14532D', fgDark: '#BBF7D0' },
   error: { bg: '#FEE2E2', fg: '#B91C1C', bgDark: '#7F1D1D', fgDark: '#FECACA' },
   neutral: { bg: '#EEF2F8', fg: '#475A7A', bgDark: '#27272B', fgDark: '#D4D4D8' },

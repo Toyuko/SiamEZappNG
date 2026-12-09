@@ -29,7 +29,7 @@ export function TrackingMessageToastBanner({ toast, onDismiss }: TrackingMessage
         ...(isDark ? null : elevation.overlay),
       }}
     >
-      <MessageCircle size={iconSize.sm} color={colors.primary} strokeWidth={2} style={{ marginTop: 2 }} />
+      <MessageCircle size={iconSize.sm} color={colors.link} strokeWidth={2} style={{ marginTop: 2 }} />
       <Text style={{ ...textStyles.bodyStrong, flex: 1, color: colors.foreground }}>
         {toast.message}
       </Text>

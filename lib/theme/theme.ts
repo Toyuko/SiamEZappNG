@@ -14,6 +14,12 @@ export type ThemeColors = {
   /** @deprecated Prefer `foreground` */
   text: string;
   primary: string;
+  /**
+   * Brand blue for text and icons (links, selected labels, chevrons, spinners). Same as
+   * `primary` in light; lighter in dark / night, where `primary` text is under 4.5:1.
+   * Keep `primary` for fills and borders: white button text needs the darker blue.
+   */
+  link: string;
   /** @deprecated Prefer `muted` */
   mutedText: string;
   muted: string;
@@ -35,6 +41,7 @@ export const themeColors: Record<ResolvedTheme, ThemeColors> = {
     cardForeground: surfaces.textPrimary,
     text: surfaces.textPrimary,
     primary: siam.blue.DEFAULT,
+    link: siam.blue.DEFAULT,
     mutedText: surfaces.textSecondary,
     muted: surfaces.textSecondary,
     border: surfaces.border,
@@ -53,6 +60,7 @@ export const themeColors: Record<ResolvedTheme, ThemeColors> = {
     cardForeground: '#f4f4f5',
     text: '#f4f4f5',
     primary: siam.blue.bright,
+    link: siam.blue.onDark,
     mutedText: '#a1a1aa',
     muted: '#a1a1aa',
     border: '#27272b',
@@ -71,6 +79,7 @@ export const themeColors: Record<ResolvedTheme, ThemeColors> = {
     cardForeground: '#e7ecf7',
     text: '#e7ecf7',
     primary: siam.blue.bright,
+    link: siam.blue.onDark,
     mutedText: '#93a0bd',
     muted: '#93a0bd',
     border: '#26314f',

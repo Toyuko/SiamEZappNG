@@ -60,8 +60,8 @@ function StarRatingRow({
           >
             <Star
               size={32}
-              color={filled ? colors.primary : colors.muted}
-              fill={filled ? colors.primary : 'transparent'}
+              color={filled ? colors.link : colors.muted}
+              fill={filled ? colors.link : 'transparent'}
               strokeWidth={filled ? 0 : 2}
             />
           </Pressable>

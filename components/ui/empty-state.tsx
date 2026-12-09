@@ -43,7 +43,7 @@ export function EmptyState({ label, description, icon: Icon = Inbox, actionLabel
           marginBottom: spacing.micro,
         }}
       >
-        <Icon size={iconSize.lg} color={colors.primary} strokeWidth={1.8} />
+        <Icon size={iconSize.lg} color={colors.link} strokeWidth={1.8} />
       </View>
       <Text style={{ ...textStyles.bodyStrong, color: colors.foreground, textAlign: 'center' }}>{label}</Text>
       {description ? (

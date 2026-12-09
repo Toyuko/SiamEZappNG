@@ -67,7 +67,7 @@ export function FreelancerDeckScreen() {
             <Card>
               <WhyThisMatch result={current.result} />
             </Card>
-            {hint ? <Text style={{ color: colors.primary, fontWeight: '700' }}>{hint}</Text> : null}
+            {hint ? <Text style={{ color: colors.link, fontWeight: '700' }}>{hint}</Text> : null}
             <MatchActionBar
               disableUndo={history.length === 0}
               onUndo={undo}

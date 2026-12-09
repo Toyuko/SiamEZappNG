@@ -22,7 +22,7 @@ export function ListingBadges(props: {
   return (
     <View className="mt-2 flex-row flex-wrap gap-1.5">
       {badges.map((badge) => (
-        <BadgeChip key={badge} badge={badge} color={colors.primary} border={colors.border} />
+        <BadgeChip key={badge} badge={badge} color={colors.link} border={colors.border} />
       ))}
     </View>
   );

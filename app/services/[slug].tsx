@@ -158,7 +158,7 @@ export default function ServiceDetailScreen() {
                 <Text className="text-lg font-bold" style={{ color: colors.foreground }}>
                   {pkg.name}
                 </Text>
-                <Text className="mt-1 font-semibold" style={{ color: colors.primary }}>
+                <Text className="mt-1 font-semibold" style={{ color: colors.link }}>
                   {pkg.price}
                 </Text>
                 <View className="mt-2">

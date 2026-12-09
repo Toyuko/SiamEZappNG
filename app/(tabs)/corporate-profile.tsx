@@ -97,7 +97,7 @@ export default function CorporateProfileTabScreen() {
             className="flex-row items-center justify-between py-2"
           >
             <View className="flex-row items-center gap-2">
-              <Settings size={18} color={colors.primary} />
+              <Settings size={18} color={colors.link} />
               <Text className="text-base font-semibold" style={{ color: colors.foreground }}>
                 {t('corporate.profile.accountSettings')}
               </Text>
@@ -112,8 +112,8 @@ export default function CorporateProfileTabScreen() {
           onPress={() => void logout()}
         >
           <View className="flex-row items-center gap-2">
-            <LogOut size={18} color={colors.primary} />
-            <Text className="text-base font-semibold" style={{ color: colors.primary }}>
+            <LogOut size={18} color={colors.link} />
+            <Text className="text-base font-semibold" style={{ color: colors.link }}>
               {t('corporate.profile.signOut')}
             </Text>
           </View>

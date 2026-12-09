@@ -133,8 +133,8 @@ export default function ServicesScreen() {
                 ...(isDark ? null : elevation.raised),
               })}
             >
-              <Icon name="grid-outline" size={iconSize.md} color={colors.primary} />
-              <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '600', textAlign: 'center', color: colors.primary }}>
+              <Icon name="grid-outline" size={iconSize.md} color={colors.link} />
+              <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '600', textAlign: 'center', color: colors.link }}>
                 {t('services.categoriesButton')}
               </Text>
             </Pressable>

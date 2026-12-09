@@ -201,7 +201,7 @@ export default function ConciergeScreen() {
             </Text>
 
             {item.goalChangeLabel ? (
-              <Text className="mt-2 text-xs font-semibold" style={{ color: colors.primary }}>
+              <Text className="mt-2 text-xs font-semibold" style={{ color: colors.link }}>
                 {item.goalChangeLabel}
               </Text>
             ) : null}
@@ -247,7 +247,7 @@ export default function ConciergeScreen() {
                     className="rounded-full border px-2.5 py-1"
                     style={{ borderColor: colors.border }}
                   >
-                    <Text className="text-[11px] font-medium" style={{ color: colors.primary }}>
+                    <Text className="text-[11px] font-medium" style={{ color: colors.link }}>
                       {link.label}
                     </Text>
                   </Pressable>

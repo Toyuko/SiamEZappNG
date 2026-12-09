@@ -24,7 +24,7 @@ import { usePublicFreelancerProfile } from '../../hooks/use-freelancer-directory
 import { appConfig } from '../../lib/config';
 import { t } from '../../lib/i18n/i18n';
 import { formatJobAmount } from '../../lib/jobs/format-amount';
-import { spacing } from '../../lib/theme/tokens';
+import { iconSize, onHero, spacing, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 function ServiceCard({ service }: { service: FreelancerServiceOffering }) {
@@ -43,7 +43,7 @@ function ServiceCard({ service }: { service: FreelancerServiceOffering }) {
           ) : null}
         </View>
         {service.price != null ? (
-          <Text className="text-base font-bold" style={{ color: colors.primary }}>
+          <Text className="text-base font-bold" style={{ color: colors.link }}>
             {formatJobAmount(service.price, service.currency ?? 'THB')}
           </Text>
         ) : null}
@@ -108,8 +108,13 @@ export function FreelancerProfileDetailScreen({ slug }: { slug: string }) {
             subtitle={profile.title ?? undefined}
             onBack={() => router.back()}
             rightSlot={
-              <Pressable onPress={() => void handleShare()} hitSlop={10} accessibilityRole="button">
-                <Share2 size={20} color="#ffffff" />
+              <Pressable
+                onPress={() => void handleShare()}
+                hitSlop={(touchTarget - iconSize.md) / 2}
+                accessibilityRole="button"
+                accessibilityLabel={t('common.share')}
+              >
+                <Share2 size={iconSize.md} color={onHero.text} />
               </Pressable>
             }
           />
@@ -126,7 +131,7 @@ export function FreelancerProfileDetailScreen({ slug }: { slug: string }) {
                   className="h-24 w-24 items-center justify-center rounded-full"
                   style={{ backgroundColor: 'rgba(44, 84, 198, 0.12)' }}
                 >
-                  <Text className="text-2xl font-bold" style={{ color: colors.primary }}>
+                  <Text className="text-2xl font-bold" style={{ color: colors.link }}>
                     {initials || '?'}
                   </Text>
                 </View>
@@ -135,7 +140,7 @@ export function FreelancerProfileDetailScreen({ slug }: { slug: string }) {
               <View className="flex-row flex-wrap items-center justify-center gap-2">
                 {profile.verificationStatus === 'verified' ? (
                   <View className="flex-row items-center gap-1">
-                    <BadgeCheck size={18} color={colors.primary} />
+                    <BadgeCheck size={18} color={colors.link} />
                     <Badge label={t('freelancer.verified')} variant="success" />
                   </View>
                 ) : (
@@ -148,7 +153,7 @@ export function FreelancerProfileDetailScreen({ slug }: { slug: string }) {
 
               {profile.totalReviews > 0 ? (
                 <View className="flex-row items-center gap-1.5">
-                  <Star size={16} color={colors.primary} fill={colors.primary} />
+                  <Star size={16} color={colors.link} fill={colors.primary} />
                   <Text className="text-sm font-semibold" style={{ color: colors.foreground }}>
                     {profile.averageRating.toFixed(1)}
                   </Text>
@@ -159,7 +164,7 @@ export function FreelancerProfileDetailScreen({ slug }: { slug: string }) {
               ) : null}
 
               {profile.hourlyRate != null ? (
-                <Text className="text-base font-bold" style={{ color: colors.primary }}>
+                <Text className="text-base font-bold" style={{ color: colors.link }}>
                   {t('freelancer.publicProfile.fromRate', { amount: formatJobAmount(profile.hourlyRate) })}
                 </Text>
               ) : null}
@@ -171,7 +176,7 @@ export function FreelancerProfileDetailScreen({ slug }: { slug: string }) {
                   style={{ backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border }}
                   accessibilityLabel={t('freelancer.publicProfile.detail.contact')}
                 >
-                  <Mail size={18} color={colors.primary} />
+                  <Mail size={18} color={colors.link} />
                 </Pressable>
               </View>
             </View>

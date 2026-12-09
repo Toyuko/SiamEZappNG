@@ -108,31 +108,31 @@ export function JobPreviewModal({
             </Text>
 
             <PreviewRow
-              icon={<Tag size={14} color={colors.primary} strokeWidth={2} />}
+              icon={<Tag size={14} color={colors.link} strokeWidth={2} />}
               label={t('freelancer.jobPreview.category')}
               value={category}
             />
 
             <PreviewRow
-              icon={<Wallet size={14} color={colors.primary} strokeWidth={2} />}
+              icon={<Wallet size={14} color={colors.link} strokeWidth={2} />}
               label={t('freelancer.jobPreview.budget')}
               value={budget}
             />
 
             <PreviewRow
-              icon={<MapPin size={14} color={colors.primary} strokeWidth={2} />}
+              icon={<MapPin size={14} color={colors.link} strokeWidth={2} />}
               label={t('freelancer.jobPreview.location')}
               value={location}
             />
 
             <PreviewRow
-              icon={<FileText size={14} color={colors.primary} strokeWidth={2} />}
+              icon={<FileText size={14} color={colors.link} strokeWidth={2} />}
               label={t('freelancer.jobPreview.clientNotes')}
               value={clientNotes}
             />
 
             {job.isSpecialMemberOnly ? (
-              <Text style={{ fontSize: 13, fontWeight: '600', color: colors.primary }}>
+              <Text style={{ fontSize: 13, fontWeight: '600', color: colors.link }}>
                 {t('freelancer.specialMemberOnly')}
               </Text>
             ) : null}

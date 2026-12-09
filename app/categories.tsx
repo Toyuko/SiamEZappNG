@@ -43,9 +43,9 @@ export default function CategoriesScreen() {
           accessibilityRole="button"
           accessibilityLabel={t('common.back')}
           style={({ pressed }) => ({
-            width: 40,
-            height: 40,
-            borderRadius: 20,
+            width: touchTarget,
+            height: touchTarget,
+            borderRadius: radius.full,
             alignItems: 'center',
             justifyContent: 'center',
             backgroundColor: colors.card,

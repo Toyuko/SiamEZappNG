@@ -101,7 +101,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
             className="h-12 w-12 items-center justify-center rounded-xl"
             style={{ backgroundColor: tint }}
           >
-            <Icon name={item.icon} size={24} color={colors.primary} accessibilityIgnoresInvertColors />
+            <Icon name={item.icon} size={24} color={colors.link} accessibilityIgnoresInvertColors />
           </View>
           <View className="min-w-0 flex-1">
             <Text className="text-base font-semibold leading-5" style={{ color: colors.foreground }} numberOfLines={1}>
@@ -110,7 +110,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
             <Text className="mt-0.5 text-sm leading-5" style={{ color: colors.muted }} numberOfLines={2}>
               {description}
             </Text>
-            <Text className="mt-1 text-xs font-medium" style={{ color: colors.primary }}>
+            <Text className="mt-1 text-xs font-medium" style={{ color: colors.link }}>
               {getCategoryLabel(item.category)}
             </Text>
           </View>
@@ -129,7 +129,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
         className="mb-4 h-14 w-14 items-center justify-center rounded-2xl"
         style={{ backgroundColor: isDark ? 'rgba(91, 118, 224, 0.2)' : 'rgba(44, 84, 198, 0.1)' }}
       >
-        <Icon name="search-outline" size={28} color={colors.primary} />
+        <Icon name="search-outline" size={28} color={colors.link} />
       </View>
       <Text className="text-center text-lg font-bold" style={{ color: colors.foreground }}>
         {t('search.emptyTitle')}
@@ -217,9 +217,9 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
                 }}
               >
                 {isListening ? (
-                  <ActivityIndicator size="small" color={colors.primary} />
+                  <ActivityIndicator size="small" color={colors.link} />
                 ) : (
-                  <Icon name="mic-outline" size={22} color={colors.primary} />
+                  <Icon name="mic-outline" size={22} color={colors.link} />
                 )}
               </Pressable>
             </View>
@@ -230,7 +230,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
                 style={{ backgroundColor: isDark ? 'rgba(91, 118, 224, 0.18)' : 'rgba(44, 84, 198, 0.08)' }}
               >
                 <View className="h-2 w-2 rounded-full" style={{ backgroundColor: colors.primary }} />
-                <Text className="text-sm font-medium" style={{ color: colors.primary }}>
+                <Text className="text-sm font-medium" style={{ color: colors.link }}>
                   {t('search.listening')}
                 </Text>
               </View>

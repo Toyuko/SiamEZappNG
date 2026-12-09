@@ -14,7 +14,7 @@ export function LoadingState({ label }: { label?: string }) {
       className="flex-1 items-center justify-center px-6"
       style={{ backgroundColor: colors.background, gap: spacing.stackMd, paddingVertical: spacing.sectionGap }}
     >
-      <ActivityIndicator color={colors.primary} size="large" />
+      <ActivityIndicator color={colors.link} size="large" />
       <Text style={{ ...textStyles.body, color: colors.muted, textAlign: 'center' }}>
         {label ?? t('common.loading')}
       </Text>

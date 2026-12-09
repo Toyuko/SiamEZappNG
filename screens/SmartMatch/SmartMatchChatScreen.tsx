@@ -82,7 +82,7 @@ export function SmartMatchChatScreen() {
             }}
           />
           <Pressable onPress={() => router.push('/smart-match/matches')} style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ color: colors.primary, fontWeight: '700' }}>All matches</Text>
+            <Text style={{ color: colors.link, fontWeight: '700' }}>All matches</Text>
           </Pressable>
         </View>
       </KeyboardAvoidingView>

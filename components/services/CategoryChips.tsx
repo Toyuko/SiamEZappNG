@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SERVICE_CATEGORIES } from '../../features/services/services.types';
 import type { ServiceCategoryId } from '../../features/services/services.types';
 import { t } from '../../lib/i18n/i18n';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { radius, siam, spacing, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { Icon, type IconName } from '../ui/Icon';
 import { selectionHaptic } from '../../lib/haptics';
@@ -54,7 +54,7 @@ export function CategoryChips({ activeCategory, onSelect }: CategoryChipsProps) 
             accessibilityState={{ selected }}
             style={({ pressed }) => ({
               opacity: pressed ? 0.88 : 1,
-              minHeight: 40,
+              minHeight: touchTarget,
               paddingHorizontal: 14,
               paddingVertical: 8,
               borderRadius: radius.full,

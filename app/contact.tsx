@@ -36,7 +36,7 @@ function ContactRow({ icon, label, value, onPress }: ContactRowProps) {
         className="h-10 w-10 items-center justify-center rounded-xl"
         style={{ backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border }}
       >
-        <Icon name={icon} size={19} color={colors.primary} />
+        <Icon name={icon} size={19} color={colors.link} />
       </View>
       <View className="min-w-0 flex-1">
         <Text className="text-xs" style={{ color: colors.muted }}>

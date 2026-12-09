@@ -83,7 +83,7 @@ export function VoiceListeningSheet() {
             className="h-11 w-11 items-center justify-center rounded-xl"
             style={{ backgroundColor: tint }}
           >
-            <Icon name={service.icon} size={22} color={colors.primary} />
+            <Icon name={service.icon} size={22} color={colors.link} />
           </View>
           <View className="min-w-0 flex-1">
             <Text className="text-base font-semibold" style={{ color: colors.foreground }} numberOfLines={1}>
@@ -173,9 +173,9 @@ export function VoiceListeningSheet() {
                 }}
               >
                 {showProcessing ? (
-                  <ActivityIndicator size="large" color={colors.primary} />
+                  <ActivityIndicator size="large" color={colors.link} />
                 ) : (
-                  <Icon name="mic" size={36} color={colors.primary} />
+                  <Icon name="mic" size={36} color={colors.link} />
                 )}
               </View>
               <VoiceWaveform active={showWaveform && !showProcessing} />

@@ -47,7 +47,7 @@ export function SupportChatButton({
           className="h-9 w-9 items-center justify-center rounded-xl"
           style={{ backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border }}
         >
-          <Icon name="chatbubbles-outline" size={18} color={colors.primary} />
+          <Icon name="chatbubbles-outline" size={18} color={colors.link} />
         </View>
         <View className="flex-1">
           <Text className="text-base font-semibold" style={{ color: colors.foreground }}>

@@ -44,7 +44,7 @@ export function SmartMatchMatchesScreen() {
                   {job?.title ?? CATEGORY_LABELS[freelancer?.category ?? 'driver']}
                   {booked ? ' · Booking confirmed' : ''}
                 </Text>
-                <Text style={{ color: colors.primary, marginTop: 8, fontWeight: '700' }}>Open chat</Text>
+                <Text style={{ color: colors.link, marginTop: 8, fontWeight: '700' }}>Open chat</Text>
               </Card>
             </Pressable>
           );

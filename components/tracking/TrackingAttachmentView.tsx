@@ -44,8 +44,8 @@ export function TrackingAttachmentView({ attachmentUrl, attachmentName }: Tracki
             resizeMode="cover"
           />
           <View className="mt-1 flex-row items-center gap-1">
-            <Paperclip size={12} color={colors.primary} />
-            <Text className="text-xs font-medium" style={{ color: colors.primary }}>
+            <Paperclip size={12} color={colors.link} />
+            <Text className="text-xs font-medium" style={{ color: colors.link }}>
               {t('tracking.viewAttachment')}
             </Text>
           </View>
@@ -103,8 +103,8 @@ export function TrackingAttachmentView({ attachmentUrl, attachmentName }: Tracki
         alignSelf: 'flex-start',
       }}
     >
-      <FileText size={18} color={colors.primary} />
-      <Text className="text-xs font-medium" numberOfLines={1} style={{ color: colors.primary, maxWidth: 200 }}>
+      <FileText size={18} color={colors.link} />
+      <Text className="text-xs font-medium" numberOfLines={1} style={{ color: colors.link, maxWidth: 200 }}>
         {label}
       </Text>
       {isPdfAttachment(attachmentUrl, attachmentName) ? (

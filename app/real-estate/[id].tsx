@@ -143,7 +143,7 @@ export default function RealEstateDetailScreen() {
               {t('realEstate.gallery')}
             </Text>
             <Image source={{ uri: listing.heroImageUrl }} className="h-56 w-full rounded-xl" resizeMode="cover" />
-            <Text className="mt-4 text-2xl font-bold" style={{ color: colors.primary }}>
+            <Text className="mt-4 text-2xl font-bold" style={{ color: colors.link }}>
               {listing.priceAmount <= 0
                 ? t('realEstate.priceContactSeller')
                 : formatMoney(listing.priceAmount, listing.priceCurrency)}

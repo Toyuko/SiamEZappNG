@@ -2,7 +2,7 @@ import { Pressable, View } from 'react-native';
 import { Monitor, Moon, MoonStar, Sun, type LucideIcon } from 'lucide-react-native';
 
 import { t } from '../../lib/i18n/i18n';
-import { iconSize, radius, surfaces } from '../../lib/theme/tokens';
+import { iconSize, radius, surfaces, touchTarget } from '../../lib/theme/tokens';
 import { useTheme, type ThemeMode } from '../../lib/theme/theme';
 import { useThemeStore } from '../../lib/theme/useThemeStore';
 import { selectionHaptic } from '../../lib/haptics';
@@ -57,8 +57,9 @@ export function ThemePicker() {
             accessibilityRole="button"
             accessibilityState={{ selected }}
             accessibilityLabel={t(option.labelKey)}
+            hitSlop={{ top: (touchTarget - 32) / 2, bottom: (touchTarget - 32) / 2 }}
             style={({ pressed }) => ({
-              minWidth: 36,
+              minWidth: touchTarget,
               height: 32,
               paddingHorizontal: 8,
               borderRadius: radius.sm,

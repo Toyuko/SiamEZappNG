@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import { useIsFocused, useRouter } from 'expo-router';
+import { useReducedMotion } from 'react-native-reanimated';
 import { Briefcase, Building2, ChevronRight, Sparkles, X } from 'lucide-react-native';
 
 import { JobPreviewModal } from '../../components/JobPreviewModal';
@@ -67,7 +68,7 @@ function JobBoardToast({ toast, onDismiss }: { toast: JobToast; onDismiss: () =>
         elevation: 4,
       }}
     >
-      <Sparkles size={16} color={colors.primary} strokeWidth={2} style={{ marginTop: 2 }} />
+      <Sparkles size={16} color={colors.link} strokeWidth={2} style={{ marginTop: 2 }} />
       <Text style={{ flex: 1, fontSize: 14, fontWeight: '600', color: colors.foreground }}>
         {toast.message}
       </Text>
@@ -155,7 +156,7 @@ function JobBoardCard({
               fontWeight: '600',
               letterSpacing: 0.6,
               textTransform: 'uppercase',
-              color: colors.primary,
+              color: colors.link,
             }}
           >
             {job.category}
@@ -177,7 +178,7 @@ function JobBoardCard({
           ) : (
             <View />
           )}
-          <Text className="text-sm font-semibold" style={{ color: colors.primary }}>
+          <Text className="text-sm font-semibold" style={{ color: colors.link }}>
             {formatJobAmount(feedPayoutAmount(job), job.currency)}
           </Text>
         </View>
@@ -194,6 +195,7 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
   const { colors } = useTheme();
   const router = useRouter();
   const isFocused = useIsFocused();
+  const reduceMotion = useReducedMotion();
   const acceptMutation = useAcceptFreelancerJob();
   const [jobs, setJobs] = useState<JobBoardFeedItem[]>([]);
   const [selectedJob, setSelectedJob] = useState<JobBoardFeedItem | null>(null);
@@ -234,7 +236,9 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
 
   const prependJob = useCallback(
     (job: JobBoardFeedItem, showToast: boolean) => {
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      if (!reduceMotion) {
+        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      }
       setJobs((prev) => {
         if (prev.some((item) => item.id === job.id)) return prev;
         return [job, ...prev];
@@ -245,7 +249,7 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
         pushToast(t('freelancer.newJobToast', { category }));
       }
     },
-    [markHighlighted, pushToast],
+    [markHighlighted, pushToast, reduceMotion],
   );
 
   const handleNewJob = useCallback(
@@ -267,7 +271,9 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
     setIsAccepting(true);
     try {
       await acceptMutation.mutateAsync(jobId);
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      if (!reduceMotion) {
+        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      }
       setJobs((prev) => prev.filter((job) => job.id !== jobId));
       setSelectedJob(null);
       router.push(`/freelancer/tracking/${jobId}`);
@@ -279,7 +285,7 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
     } finally {
       setIsAccepting(false);
     }
-  }, [acceptMutation, isAccepting, router, selectedJob]);
+  }, [acceptMutation, isAccepting, reduceMotion, router, selectedJob]);
 
   useEffect(() => {
     let cancelled = false;
@@ -353,9 +359,9 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
 
       <Card>
         <View className="flex-row items-center gap-2 border-b pb-3" style={{ borderColor: colors.border }}>
-          <Briefcase size={20} color={colors.primary} strokeWidth={2} />
+          <Briefcase size={20} color={colors.link} strokeWidth={2} />
           <View style={{ flex: 1 }}>
-            <Text className="text-base font-semibold" style={{ color: colors.primary }}>
+            <Text className="text-base font-semibold" style={{ color: colors.link }}>
               {t('freelancer.jobFeed')}
             </Text>
             <Text className="text-sm" style={{ color: colors.muted }}>
@@ -372,7 +378,7 @@ export function JobBoardScreen({ nestedInScrollView = false, isSpecialMember = f
 
         {isLoading ? (
           <View style={{ marginTop: spacing.stackMd, minHeight: 80, alignItems: 'center', justifyContent: 'center' }}>
-            <ActivityIndicator color={colors.primary} />
+            <ActivityIndicator color={colors.link} />
           </View>
         ) : (
           <FlatList

@@ -139,7 +139,7 @@ function ServicePickCard({
           backgroundColor: isDark ? iconWell.dark : iconWell.light,
         }}
       >
-        <Icon name="chevron-forward" size={iconSize.md} color={colors.primary} />
+        <Icon name="chevron-forward" size={iconSize.md} color={colors.link} />
       </View>
     </AnimatedPressable>
   );
@@ -236,7 +236,7 @@ export function BookingServicePicker({ services, onSelect }: BookingServicePicke
           opacity: pressed ? 0.75 : 1,
         })}
       >
-        <Text style={{ ...textStyles.bodyStrong, color: colors.primary }}>
+        <Text style={{ ...textStyles.bodyStrong, color: colors.link }}>
           {t('book.notSureAsk')}
         </Text>
       </Pressable>

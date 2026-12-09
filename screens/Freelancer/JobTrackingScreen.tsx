@@ -112,7 +112,7 @@ export function JobTrackingScreen({ jobId }: JobTrackingScreenProps) {
       <ScrollView
         contentContainerStyle={{ padding: 16, gap: spacing.sectionGap, paddingBottom: 32 }}
         keyboardShouldPersistTaps="handled"
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.primary} />}
+        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.link} />}
       >
         <PageHeader
           title={job.title}
@@ -165,7 +165,7 @@ export function JobTrackingScreen({ jobId }: JobTrackingScreenProps) {
                 <Text className="text-xs" style={{ color: colors.muted }}>
                   {t('freelancer.progress')}
                 </Text>
-                <Text className="text-xs font-semibold" style={{ color: colors.primary }}>
+                <Text className="text-xs font-semibold" style={{ color: colors.link }}>
                   {progress}%
                 </Text>
               </View>

@@ -56,7 +56,7 @@ export function PopularServicesGrid({
         </View>
         {onViewAll ? (
           <Pressable onPress={onViewAll} hitSlop={8} accessibilityRole="button">
-            <Text style={{ fontSize: 13, fontWeight: '600', color: colors.primary }}>
+            <Text style={{ fontSize: 13, fontWeight: '600', color: colors.link }}>
               {t('services.viewAll')}
             </Text>
           </Pressable>

@@ -583,7 +583,7 @@ export default function RealEstateScreen() {
                         ) : null}
                       </View>
                       <View className="items-end">
-                        <Text className="text-lg font-extrabold" style={{ color: colors.primary }}>
+                        <Text className="text-lg font-extrabold" style={{ color: colors.link }}>
                           {listing.priceAmount <= 0
                             ? t('realEstate.priceContactSeller')
                             : formatMoney(listing.priceAmount, listing.priceCurrency)}
@@ -811,7 +811,7 @@ export default function RealEstateScreen() {
 
         <Card compact>
           <View className="flex-row items-center gap-2">
-            <Icon name="home-outline" size={16} color={colors.primary} />
+            <Icon name="home-outline" size={16} color={colors.link} />
             <Text className="flex-1 text-sm" style={{ color: colors.muted }}>
               {t('realEstate.serviceTeaser')}
             </Text>

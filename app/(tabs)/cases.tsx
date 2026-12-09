@@ -108,7 +108,7 @@ export default function CasesScreen() {
         keyExtractor={(item) => item.id}
         ListHeaderComponent={listHeader}
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.primary} colors={[colors.primary]} />
+          <RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.link} colors={[colors.primary]} />
         }
         ListEmptyComponent={
           isLoading ? (

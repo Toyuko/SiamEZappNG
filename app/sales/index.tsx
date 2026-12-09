@@ -320,7 +320,7 @@ export default function SalesScreen() {
                           {listing.year} · {listing.mileageKm.toLocaleString()} km
                         </Text>
                       </View>
-                      <Text className="text-lg font-extrabold" style={{ color: colors.primary }}>
+                      <Text className="text-lg font-extrabold" style={{ color: colors.link }}>
                         {formatMoney(listing.priceAmount)}
                       </Text>
                     </View>

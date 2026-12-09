@@ -31,7 +31,7 @@ export function JobSummaryCard({ job, matchScore }: { job: Job; matchScore?: num
             paddingVertical: 4,
           }}
         >
-          <Text style={{ color: colors.primary, fontWeight: '800' }}>{matchScore}% AI MATCH</Text>
+          <Text style={{ color: colors.link, fontWeight: '800' }}>{matchScore}% AI MATCH</Text>
         </View>
       ) : null}
       <View style={{ gap: 6, marginTop: spacing.stackMd }}>

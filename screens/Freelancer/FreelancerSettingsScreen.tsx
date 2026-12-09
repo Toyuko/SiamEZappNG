@@ -33,7 +33,7 @@ import {
 import { appConfig } from '../../lib/config';
 import { t } from '../../lib/i18n/i18n';
 import { formatJobAmount } from '../../lib/jobs/format-amount';
-import { spacing } from '../../lib/theme/tokens';
+import { iconSize, spacing, surfaces, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type ServiceDraft = {
@@ -331,10 +331,12 @@ export function FreelancerSettingsScreen() {
               </View>
               <Pressable
                 onPress={addSkill}
-                className="mb-0.5 h-[52px] items-center justify-center rounded-xl px-4"
-                style={{ backgroundColor: colors.primary }}
+                accessibilityRole="button"
+                accessibilityLabel={t('freelancer.publicProfile.settings.skillPlaceholder')}
+                className="mb-0.5 items-center justify-center rounded-xl px-4"
+                style={{ minHeight: touchTarget + 8, backgroundColor: colors.primary }}
               >
-                <Plus size={20} color="#fff" />
+                <Plus size={iconSize.md} color={surfaces.white} />
               </Pressable>
             </View>
             <View className="mt-3">
@@ -348,8 +350,8 @@ export function FreelancerSettingsScreen() {
                 {t('freelancer.publicProfile.settings.servicesLabel')}
               </Text>
               <Pressable onPress={openServiceModal} className="flex-row items-center gap-1">
-                <Plus size={16} color={colors.primary} />
-                <Text className="text-sm font-semibold" style={{ color: colors.primary }}>
+                <Plus size={16} color={colors.link} />
+                <Text className="text-sm font-semibold" style={{ color: colors.link }}>
                   {t('freelancer.publicProfile.settings.addService')}
                 </Text>
               </Pressable>
@@ -378,13 +380,18 @@ export function FreelancerSettingsScreen() {
                           </Text>
                         ) : null}
                         {service.priceBaht.trim() && bahtToSatang(service.priceBaht) != null ? (
-                          <Text className="mt-2 text-sm font-bold" style={{ color: colors.primary }}>
+                          <Text className="mt-2 text-sm font-bold" style={{ color: colors.link }}>
                             {formatJobAmount(bahtToSatang(service.priceBaht)!)}
                           </Text>
                         ) : null}
                       </View>
-                      <Pressable onPress={() => removeService(service.key)} hitSlop={8}>
-                        <Trash2 size={18} color={colors.danger} />
+                      <Pressable
+                        onPress={() => removeService(service.key)}
+                        hitSlop={(touchTarget - iconSize.md) / 2}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${t('common.remove')} ${service.title}`}
+                      >
+                        <Trash2 size={iconSize.md} color={colors.danger} />
                       </Pressable>
                     </View>
                   </View>
@@ -406,7 +413,12 @@ export function FreelancerSettingsScreen() {
           style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(15, 23, 42, 0.45)' }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
-          <Pressable style={{ flex: 1 }} onPress={() => setServiceModalOpen(false)} />
+          <Pressable
+            style={{ flex: 1 }}
+            onPress={() => setServiceModalOpen(false)}
+            accessibilityRole="button"
+            accessibilityLabel={t('common.close')}
+          />
           <View
             className="rounded-t-3xl px-4 pb-8 pt-4"
             style={{ backgroundColor: colors.card, gap: spacing.stackMd }}

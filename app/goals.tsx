@@ -122,7 +122,7 @@ export default function GoalsScreen() {
                     className="rounded-lg px-3 py-2"
                     style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}
                   >
-                    <Text className="text-xs font-semibold" style={{ color: colors.primary }}>
+                    <Text className="text-xs font-semibold" style={{ color: colors.link }}>
                       Mark complete
                     </Text>
                   </Pressable>

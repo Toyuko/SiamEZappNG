@@ -17,7 +17,7 @@ import { useDocuments } from '../hooks/use-documents';
 import { formatDisplayDate } from '../lib/datetime/format';
 import { t, type AppLanguage } from '../lib/i18n/i18n';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
-import { elevation, iconSize, radius, siam, spacing, type StatusTone, textStyles } from '../lib/theme/tokens';
+import { elevation, iconSize, radius, siam, spacing, textStyles, touchTarget, type StatusTone } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 import { useAuthStore } from '../store/auth-store';
 
@@ -96,7 +96,7 @@ const DocumentRow = memo(function DocumentRow({
             backgroundColor: isDark ? 'rgba(21,89,214,0.2)' : siam.blue.tint,
           }}
         >
-          <Icon size={iconSize.md} color={colors.primary} strokeWidth={1.8} />
+          <Icon size={iconSize.md} color={colors.link} strokeWidth={1.8} />
         </View>
         <View className="min-w-0 flex-1" style={{ gap: 2 }}>
           <Text numberOfLines={1} style={{ ...textStyles.bodyStrong, color: colors.foreground }}>
@@ -218,7 +218,7 @@ export default function DocumentsScreen() {
         }}
       >
         <View className="flex-row items-center" style={{ gap: spacing.stackSm }}>
-          <Upload size={iconSize.md} color={colors.primary} />
+          <Upload size={iconSize.md} color={colors.link} />
           <Text style={{ ...textStyles.heading, color: colors.foreground }}>{t('documents.addTitle')}</Text>
         </View>
         <Text style={{ ...textStyles.caption, color: colors.muted }}>{t('documents.acceptedTypes')}</Text>
@@ -235,7 +235,7 @@ export default function DocumentsScreen() {
               backgroundColor: isDark ? 'rgba(21,89,214,0.18)' : siam.blue.tint,
             }}
           >
-            <ActivityIndicator color={colors.primary} />
+            <ActivityIndicator color={colors.link} />
             <Text numberOfLines={1} style={{ ...textStyles.label, color: colors.foreground, flex: 1 }}>
               {t('documents.uploading', { name: capture.uploadingName ?? '' })}
             </Text>
@@ -257,7 +257,7 @@ export default function DocumentsScreen() {
               label={t('documents.fromCamera')}
               variant="secondary"
               size="md"
-              icon={<Camera size={iconSize.sm} color={colors.primary} />}
+              icon={<Camera size={iconSize.sm} color={colors.link} />}
               onPress={() => void capture.takePhoto()}
               disabled={capture.isUploading}
             />
@@ -282,7 +282,7 @@ export default function DocumentsScreen() {
                 accessibilityState={{ selected }}
                 onPress={() => setFilter(category.id)}
                 style={{
-                  minHeight: 36,
+                  minHeight: touchTarget,
                   justifyContent: 'center',
                   paddingHorizontal: 14,
                   borderRadius: radius.full,
@@ -317,7 +317,7 @@ export default function DocumentsScreen() {
           )
         }
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={() => void refetch()} tintColor={colors.primary} colors={[colors.primary]} />
+          <RefreshControl refreshing={isRefetching} onRefresh={() => void refetch()} tintColor={colors.link} colors={[colors.primary]} />
         }
         contentContainerStyle={{
           padding: spacing.screenPaddingX,
