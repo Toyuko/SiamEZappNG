@@ -1,24 +1,26 @@
 import { useState } from 'react';
-import { Alert, Keyboard, Pressable, Text, View } from 'react-native';
+import { Alert, Keyboard, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { ApiError } from '../../lib/api';
 import { AuthScreenLayout } from '../../components/auth/AuthScreenLayout';
 import {
+  AUTH_CARD_MAX_WIDTH,
+  AuthCard,
+  AuthChoiceGroup,
   AuthField,
-  AuthLogo,
+  AuthHeading,
   AuthSubmitButton,
   AuthSwitchLink,
   OrDivider,
   SocialButton,
-  useAuthColors,
 } from '../../components/auth/auth-ui';
 import { FadeInView } from '../../components/ui/FadeInView';
 import { LanguageToggle } from '../../components/ui/LanguageToggle';
 import { useAuth } from '../../hooks/use-auth';
 import { useSoftLaunch } from '../../hooks/use-soft-launch';
 import { t } from '../../lib/i18n/i18n';
-import { radius, spacing } from '../../lib/theme/tokens';
+import { spacing } from '../../lib/theme/tokens';
 
 type AccountType = 'customer' | 'freelancer' | 'corporate';
 
@@ -40,7 +42,6 @@ function isValidEmail(value: string) {
 export default function SignUpScreen() {
   const router = useRouter();
   const softLaunch = useSoftLaunch();
-  const { colors } = useAuthColors();
   const { signUpMutation, loginWithProvider, continueAsGuest } = useAuth();
   const [accountType, setAccountType] = useState<AccountType>('customer');
   const [name, setName] = useState('');
@@ -92,58 +93,19 @@ export default function SignUpScreen() {
       await signUpMutation.mutateAsync({ name, email, phone, password, accountType: resolvedType });
     } catch (error) {
       const message =
-        error instanceof ApiError ? error.message : error instanceof Error ? error.message : 'Unable to create account.';
-      Alert.alert(t('auth.signupFailed'), message);
+        error instanceof ApiError ? error.message : error instanceof Error ? error.message : '';
+      Alert.alert(t('auth.signupFailed'), message || t('auth.signupFailedMessage'));
     }
   };
 
   return (
     <AuthScreenLayout>
-      <FadeInView
-        distance={22}
-        scaleFrom={0.98}
-        style={{ width: '100%', alignSelf: 'center', maxWidth: 440 }}
-      >
-        <View
-          style={{
-            alignSelf: 'center',
-            width: '100%',
-            maxWidth: 440,
-            backgroundColor: colors.card,
-            borderColor: colors.border,
-            borderWidth: 1,
-            borderRadius: radius.xl,
-            padding: spacing.cardPadding + 4,
-          }}
-        >
-          <View style={{ alignItems: 'flex-end', marginBottom: 8 }}>
+      <FadeInView distance={22} scaleFrom={0.98} style={{ width: '100%', alignSelf: 'center', maxWidth: AUTH_CARD_MAX_WIDTH }}>
+        <AuthCard>
+          <View style={{ alignItems: 'flex-end', marginBottom: spacing.micro }}>
             <LanguageToggle />
           </View>
-          <View style={{ marginBottom: 16 }}>
-            <AuthLogo />
-          </View>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontSize: 24,
-              fontWeight: '700',
-              color: colors.foreground,
-              marginBottom: 6,
-            }}
-          >
-            {t('auth.createAccount')}
-          </Text>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontSize: 14,
-              lineHeight: 21,
-              color: colors.muted,
-              marginBottom: 18,
-            }}
-          >
-            {t('auth.welcomeSubtitle')}
-          </Text>
+          <AuthHeading title={t('auth.createAccount')} subtitle={t('auth.welcomeSubtitle')} />
 
           <SocialButton kind="google" label={t('auth.continueWithGoogle')} onPress={() => loginWithProvider('google')} />
           <SocialButton kind="line" label={t('auth.continueWithLine')} onPress={() => loginWithProvider('line')} />
@@ -161,57 +123,12 @@ export default function SignUpScreen() {
           <OrDivider label={t('auth.orContinueWith')} />
 
           {showAccountTypePicker ? (
-            <>
-              <Text style={{ fontSize: 13, fontWeight: '600', color: colors.foreground, marginBottom: 8 }}>
-                {t('auth.accountType')}
-              </Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 14 }}>
-                {availableAccountTypes.map((type) => {
-                  const selected = accountType === type;
-                  return (
-                    <Pressable
-                      key={type}
-                      onPress={() => setAccountType(type)}
-                      style={{
-                        flexGrow: 1,
-                        flexBasis: '30%',
-                        minHeight: 50,
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        gap: 8,
-                        borderRadius: radius.button,
-                        borderWidth: selected ? 2 : 1,
-                        borderColor: selected ? colors.primary : colors.border,
-                        backgroundColor: selected ? `${colors.primary}12` : colors.card,
-                        paddingHorizontal: 12,
-                      }}
-                    >
-                      <View
-                        style={{
-                          width: 18,
-                          height: 18,
-                          borderRadius: 9,
-                          borderWidth: 2,
-                          borderColor: selected ? colors.primary : colors.border,
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
-                      >
-                        {selected ? (
-                          <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.primary }} />
-                        ) : null}
-                      </View>
-                      <Text
-                        style={{ fontSize: 14, fontWeight: '600', color: selected ? colors.primary : colors.muted }}
-                        numberOfLines={1}
-                      >
-                        {accountTypeLabel(type)}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            </>
+            <AuthChoiceGroup
+              label={t('auth.accountType')}
+              options={availableAccountTypes.map((type) => ({ value: type, label: accountTypeLabel(type) }))}
+              value={accountType}
+              onChange={setAccountType}
+            />
           ) : null}
 
           <AuthField label={t('auth.fullName')} placeholder={t('auth.fullName')} value={name} onChangeText={setName} />
@@ -256,7 +173,7 @@ export default function SignUpScreen() {
             actionLabel={t('auth.signIn')}
             onPress={() => router.replace('/(auth)/login')}
           />
-        </View>
+        </AuthCard>
       </FadeInView>
     </AuthScreenLayout>
   );

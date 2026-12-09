@@ -135,6 +135,7 @@ const LUCIDE_ICONS = {
  */
 const BRAND_ICONS = {
   'logo-facebook': 'logo-facebook',
+  'logo-google': 'logo-google',
   'logo-instagram': 'logo-instagram',
   'logo-linkedin': 'logo-linkedin',
   'logo-tiktok': 'logo-tiktok',

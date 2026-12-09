@@ -245,6 +245,7 @@
     "loginFailed": "Login failed",
     "loginFailedMessage": "Please check your credentials and try again.",
     "signupFailed": "Sign up failed",
+    "signupFailedMessage": "Unable to create your account. Please try again.",
     "signIn": "Sign In",
     "signingIn": "Signing in...",
     "signUp": "Sign Up",

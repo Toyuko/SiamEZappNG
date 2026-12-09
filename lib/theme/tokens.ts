@@ -213,6 +213,30 @@ export const iconWell = {
   dark: 'rgba(21,89,214,0.2)',
 } as const;
 
+/** Soft fill behind form inputs, keyed light / dark (dark also covers night). */
+export const inputFill = {
+  light: '#EEF2F8',
+  dark: 'rgba(255,255,255,0.06)',
+} as const;
+
+/**
+ * Third-party sign-in buttons. These are each provider's own brand colours, fixed by their
+ * brand guidelines, so they do not follow the app theme.
+ */
+export const socialBrand = {
+  google: '#DB4437',
+  facebook: '#1877F2',
+  line: '#06C755',
+  onBrand: '#FFFFFF',
+} as const;
+
+/** Web-only phone bezel drawn around auth screens on wide viewports (LoginPhoneFrame). */
+export const deviceFrame = {
+  backdrop: '#111827',
+  bezel: '#1F2937',
+  island: '#000000',
+} as const;
+
 /** Dimmed backdrop behind sheets and modals. */
 export const scrim = 'rgba(5,15,40,0.45)';
 

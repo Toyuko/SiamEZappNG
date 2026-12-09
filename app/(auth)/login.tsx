@@ -1,21 +1,13 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import {
-  Alert,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Alert, Keyboard, Pressable, View } from 'react-native';
 
-import { LoginPhoneFrame } from '../../components/auth/LoginPhoneFrame';
+import { AuthScreenLayout } from '../../components/auth/AuthScreenLayout';
 import {
+  AUTH_CARD_MAX_WIDTH,
+  AuthCard,
   AuthField,
-  AuthLogo,
+  AuthHeading,
   AuthSubmitButton,
   AuthSwitchLink,
   OrDivider,
@@ -28,16 +20,8 @@ import { useAuth } from '../../hooks/use-auth';
 import { useSoftLaunch } from '../../hooks/use-soft-launch';
 import { ApiError } from '../../lib/api';
 import { t } from '../../lib/i18n/i18n';
-import { radius, spacing } from '../../lib/theme/tokens';
+import { iconSize, spacing } from '../../lib/theme/tokens';
 import { Icon } from '../../components/ui/Icon';
-
-const CARD_SHADOW = {
-  shadowColor: '#0f172a',
-  shadowOffset: { width: 0, height: 8 },
-  shadowOpacity: 0.08,
-  shadowRadius: 24,
-  elevation: 6,
-} as const;
 
 function isValidEmail(value: string) {
   const trimmed = value.trim();
@@ -46,8 +30,7 @@ function isValidEmail(value: string) {
 
 export default function LoginScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
-  const { colors, pageBackground } = useAuthColors();
+  const { colors } = useAuthColors();
   const softLaunch = useSoftLaunch();
   const { loginMutation, loginWithProvider, continueAsGuest } = useAuth();
   const [email, setEmail] = useState('');
@@ -82,52 +65,13 @@ export default function LoginScreen() {
   };
 
   return (
-    <LoginPhoneFrame>
-      <KeyboardAvoidingView
-        style={{ flex: 1, backgroundColor: pageBackground }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 4 : 0}
-      >
-        <ScrollView
-          style={{ flex: 1 }}
-          contentContainerStyle={{
-            flexGrow: 1,
-            justifyContent: 'center',
-            paddingHorizontal: spacing.screenPaddingX,
-            paddingVertical: spacing.sectionGap,
-            paddingBottom: spacing.sectionGap + insets.bottom,
-          }}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="interactive"
-          automaticallyAdjustKeyboardInsets
-          showsVerticalScrollIndicator={false}
-        >
-          <FadeInView distance={22} scaleFrom={0.98} style={{ width: '100%', alignSelf: 'center', maxWidth: 440 }}>
-            <View
-              style={{
-                alignSelf: 'center',
-                width: '100%',
-                maxWidth: 440,
-                backgroundColor: colors.card,
-                borderColor: colors.border,
-                borderWidth: 1,
-                borderRadius: radius.xl,
-                padding: spacing.cardPadding + 4,
-                ...CARD_SHADOW,
-              }}
-            >
-              <View style={{ alignItems: 'flex-end', marginBottom: 4 }}>
+    <AuthScreenLayout>
+      <FadeInView distance={22} scaleFrom={0.98} style={{ width: '100%', alignSelf: 'center', maxWidth: AUTH_CARD_MAX_WIDTH }}>
+        <AuthCard>
+              <View style={{ alignItems: 'flex-end', marginBottom: spacing.micro }}>
                 <LanguageToggle />
               </View>
-              <AuthLogo />
-              <Text
-                style={{ textAlign: 'center', fontSize: 24, fontWeight: '700', color: colors.foreground, marginTop: 16 }}
-              >
-                {t('auth.welcome')}
-              </Text>
-              <Text style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.muted, marginTop: 6, marginBottom: 18 }}>
-                {t('auth.welcomeSubtitle')}
-              </Text>
+              <AuthHeading title={t('auth.welcome')} subtitle={t('auth.welcomeSubtitle')} />
 
               <SocialButton kind="google" label={t('auth.continueWithGoogle')} onPress={() => loginWithProvider('google')} />
               <SocialButton kind="line" label={t('auth.continueWithLine')} onPress={() => loginWithProvider('line')} />
@@ -181,10 +125,10 @@ export default function LoginScreen() {
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-                    hitSlop={10}
+                    hitSlop={spacing.small}
                     onPress={() => setShowPassword((prev) => !prev)}
                   >
-                    <Icon name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={22} color={colors.muted} />
+                    <Icon name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={iconSize.md} color={colors.muted} />
                   </Pressable>
                 }
               />
@@ -196,10 +140,8 @@ export default function LoginScreen() {
                 actionLabel={t('auth.signUpHere')}
                 onPress={() => router.push('/(auth)/signup')}
               />
-            </View>
-          </FadeInView>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </LoginPhoneFrame>
+        </AuthCard>
+      </FadeInView>
+    </AuthScreenLayout>
   );
 }
