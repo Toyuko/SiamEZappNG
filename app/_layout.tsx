@@ -3,7 +3,7 @@ import '../global.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { useFonts } from 'expo-font';
-import { Stack, useRouter, useSegments } from 'expo-router';
+import { Stack, useRouter, useSegments, type Href } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { enableScreens } from 'react-native-screens';
 
@@ -24,6 +24,7 @@ import { useSoftLaunch } from '../hooks/use-soft-launch';
 import { useAutoUpdate } from '../hooks/useAutoUpdate';
 import { trackFunnel } from '../lib/analytics/funnel';
 import { isCorporateRole } from '../lib/auth/role';
+import { resolveRouteRedirect } from '../lib/navigation/route-guard';
 import { SOFT_LAUNCH_DEFERRED_ROUTES } from '../lib/soft-launch';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
 import { installDefaultFont } from '../lib/theme/install-default-font';
@@ -104,78 +105,28 @@ function RootNavigator() {
       return;
     }
 
-    const isProtectedRoute = segments[0] !== '(auth)';
-    const inAuthGroup = segments[0] === '(auth)';
-    const [topLevel, tabRoute] = segments as string[];
-    const isCorporateTab =
-      tabRoute === 'corporate' ||
-      tabRoute === 'corporate-jobs' ||
-      tabRoute === 'corporate-ads' ||
-      tabRoute === 'corporate-profile';
-    const isSensitiveRoute =
-      topLevel === 'cases' ||
-      topLevel === 'client' ||
-      topLevel === 'documents' ||
-      topLevel === 'dashboard' ||
-      topLevel === 'payments' ||
-      topLevel === 'freelancer' ||
-      (topLevel === '(tabs)' &&
-        (tabRoute === 'dashboard' ||
-          tabRoute === 'cases' ||
-          tabRoute === 'documents' ||
-          tabRoute === 'goals' ||
-          tabRoute === 'life-events' ||
-          tabRoute === 'saved' ||
-          tabRoute === 'workflows' ||
-          tabRoute === 'seller' ||
-          tabRoute === 'profile' ||
-          tabRoute === 'freelancer' ||
-          isCorporateTab));
-    const isAuthenticated = Boolean(accessToken) && !isGuest;
-    const hitsDeferredRoute =
-      SOFT_LAUNCH_DEFERRED_ROUTES.has(topLevel) ||
-      (topLevel === '(tabs)' && SOFT_LAUNCH_DEFERRED_ROUTES.has(tabRoute));
-    const freelancersAllowed =
-      softLaunch.showFreelancers &&
-      (topLevel === 'freelancers' || (topLevel === '(tabs)' && tabRoute === 'freelancers'));
-    const smartMatchAllowed = topLevel === 'smart-match' && softLaunch.showSmartMatch;
-    const deferredSoftLaunchRoute =
-      softLaunch.enabled && hitsDeferredRoute && !freelancersAllowed && !smartMatchAllowed;
-
-    if (!accessToken && !isGuest && isProtectedRoute) {
-      router.replace('/(auth)/login');
+    const target = resolveRouteRedirect({
+      segments,
+      accessToken,
+      isGuest,
+      userRole,
+      isFreelancer,
+      isCorporate,
+      softLaunch: {
+        enabled: softLaunch.enabled,
+        showFreelancers: softLaunch.showFreelancers,
+        showSmartMatch: softLaunch.showSmartMatch,
+      },
+      deferredRoutes: SOFT_LAUNCH_DEFERRED_ROUTES,
+    });
+    if (!target) {
       return;
     }
-    if (isGuest && isSensitiveRoute) {
-      router.replace('/(auth)/login');
-      return;
-    }
-    if (deferredSoftLaunchRoute) {
-      router.replace('/(tabs)/home');
-      return;
-    }
-    if (isAuthenticated && userRole === 'client' && (topLevel === 'freelancer' || tabRoute === 'freelancer')) {
-      router.replace('/(tabs)/dashboard');
-      return;
-    }
-    if (isAuthenticated && !isCorporate && isCorporateTab) {
-      router.replace(isFreelancer ? '/(tabs)/freelancer' : '/(tabs)/dashboard');
-      return;
-    }
-    if (isAuthenticated && isCorporate && (topLevel === 'freelancer' || tabRoute === 'freelancer')) {
-      router.replace('/(tabs)/corporate');
-      return;
-    }
-    if (isAuthenticated && inAuthGroup) {
-      if (isCorporate) {
-        router.replace('/(tabs)/corporate');
-      } else if (isFreelancer) {
-        router.replace('/(tabs)/freelancer');
-      } else {
-        router.replace('/(tabs)/home');
-      }
-      return;
-    }
+    // Defer one frame. Replacing the route in the same commit that focused a tab crashes
+    // Android Fabric ("addViewAt: … The specified child already has a parent"), e.g. a guest
+    // opening siamez://cases from a link or notification (reproduced on an API 36 emulator).
+    const frame = requestAnimationFrame(() => router.replace(target as Href));
+    return () => cancelAnimationFrame(frame);
   }, [
     accessToken,
     isBootstrapping,
@@ -186,6 +137,7 @@ function RootNavigator() {
     segments,
     softLaunch.enabled,
     softLaunch.showFreelancers,
+    softLaunch.showSmartMatch,
     userRole,
   ]);
 
