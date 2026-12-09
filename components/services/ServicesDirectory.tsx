@@ -1,10 +1,13 @@
+import { useRouter } from 'expo-router';
+import { SearchX } from 'lucide-react-native';
 import { Text, View } from 'react-native';
 
 import { getCategoryLabel } from '../../features/services/service-display';
 import { SERVICE_CATEGORY_ORDER } from '../../features/services/services.types';
 import type { ServiceCategoryId, ServiceItem } from '../../features/services/services.types';
 import { t } from '../../lib/i18n/i18n';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { radius, siam, spacing, textStyles } from '../../lib/theme/tokens';
+import { EmptyState } from '../ui/empty-state';
 import { useTheme } from '../../lib/theme/theme';
 import { ServiceListCard } from './ServiceListCard';
 
@@ -23,16 +26,12 @@ function CategorySectionHeader({ categoryId, count }: { categoryId: ServiceCateg
   return (
     <View className="flex-row items-center justify-between" style={{ marginBottom: 2 }}>
       <View className="min-w-0 flex-1 flex-row items-center gap-2">
-        <View style={{ width: 3, height: 14, borderRadius: 999, backgroundColor: siam.yellow.DEFAULT }} />
-        <Text
-          className="text-[13px] font-bold uppercase tracking-wide"
-          numberOfLines={1}
-          style={{ color: colors.foreground, letterSpacing: 0.4 }}
-        >
+        <View style={{ width: 3, height: 14, borderRadius: radius.full, backgroundColor: colors.primary }} />
+        <Text accessibilityRole="header" style={{ ...textStyles.label, color: colors.foreground }}>
           {getCategoryLabel(categoryId)}
         </Text>
       </View>
-      <Text className="text-[11px] font-medium" style={{ color: colors.muted }}>
+      <Text style={{ ...textStyles.caption, color: colors.muted }}>
         {t('services.serviceCount', { count })}
       </Text>
     </View>
@@ -50,17 +49,17 @@ export function ServicesDirectory({
   source = 'services_directory',
 }: ServicesDirectoryProps) {
   const { colors } = useTheme();
+  const router = useRouter();
 
   if (services.length === 0) {
     return (
-      <View className="items-center py-10">
-        <Text className="text-base font-semibold" style={{ color: colors.foreground }}>
-          {t('services.emptyTitle')}
-        </Text>
-        <Text className="mt-2 max-w-[280px] text-center text-sm leading-5" style={{ color: colors.muted }}>
-          {t('services.emptyHint')}
-        </Text>
-      </View>
+      <EmptyState
+        icon={SearchX}
+        label={t('services.emptyTitle')}
+        description={t('services.emptyHint')}
+        actionLabel={t('serviceDetail.contactUs')}
+        onAction={() => router.push('/contact')}
+      />
     );
   }
 
@@ -76,13 +75,13 @@ export function ServicesDirectory({
       {title ? (
         <View style={{ gap: 2 }}>
           <View className="flex-row items-center gap-2">
-            <View style={{ width: 4, height: 16, borderRadius: 999, backgroundColor: siam.yellow.DEFAULT }} />
-            <Text className="text-base font-bold" style={{ color: colors.foreground }}>
+            <View style={{ width: 4, height: 16, borderRadius: radius.full, backgroundColor: siam.yellow.DEFAULT }} />
+            <Text accessibilityRole="header" style={{ ...textStyles.heading, color: colors.foreground }}>
               {title}
             </Text>
           </View>
           {subtitle ? (
-            <Text className="text-xs leading-4" style={{ color: colors.muted }}>
+            <Text style={{ ...textStyles.caption, color: colors.muted }}>
               {subtitle}
             </Text>
           ) : null}
@@ -91,7 +90,7 @@ export function ServicesDirectory({
 
       {grouped ? (
         grouped.map((group) => (
-          <View key={group.categoryId} style={{ gap: 6 }}>
+          <View key={group.categoryId} style={{ gap: spacing.compact }}>
             <CategorySectionHeader categoryId={group.categoryId} count={group.items.length} />
             {group.items.map((service) => (
               <ServiceListCard key={service.slug} service={service} source={source} />
@@ -99,7 +98,7 @@ export function ServicesDirectory({
           </View>
         ))
       ) : (
-        <View style={{ gap: 6 }}>
+        <View style={{ gap: spacing.compact }}>
           {services.map((service) => (
             <ServiceListCard key={service.slug} service={service} source={source} />
           ))}

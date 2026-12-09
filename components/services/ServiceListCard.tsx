@@ -14,22 +14,12 @@ import type { ServiceItem } from '../../features/services/services.types';
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { motion } from '../../lib/theme/motion';
-import { radius, shadows, spacing } from '../../lib/theme/tokens';
+import { accentHues, elevation, iconSize, radius, spacing, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
-import { SERVICE_ICON_SURFACE } from './service-icon-surface';
+import { SERVICE_CATEGORY_HUE, SERVICE_ICON_SURFACE } from './service-icon-surface';
 import { Icon } from '../ui/Icon';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
-
-const CATEGORY_ACCENT: Record<ServiceItem['category'], string> = {
-  'driving-vehicle': '#0645B5',
-  'immigration-legal': '#1559D6',
-  'translation-documents': '#7C3AED',
-  'home-property': '#C026D3',
-  'transport-private-driver': '#0D9488',
-  'events-lifestyle': '#DB2777',
-  'business-services': '#EA580C',
-};
 
 type ServiceListCardProps = {
   service: ServiceItem;
@@ -46,7 +36,7 @@ export function ServiceListCard({ service, source = 'services_directory' }: Serv
   const title = getServiceTitle(service, language);
   const description = getServiceDescription(service, language);
   const tint = SERVICE_ICON_SURFACE[service.category][isDark ? 'dark' : 'light'];
-  const accent = CATEGORY_ACCENT[service.category];
+  const accent = accentHues[SERVICE_CATEGORY_HUE[service.category]];
   const scale = useSharedValue(1);
   const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
@@ -69,48 +59,42 @@ export function ServiceListCard({ service, source = 'services_directory' }: Serv
         {
           flexDirection: 'row',
           alignItems: 'center',
-          gap: 10,
-          paddingVertical: 9,
-          paddingHorizontal: 10,
+          gap: spacing.small - 2,
+          minHeight: touchTarget + spacing.compact,
+          paddingVertical: spacing.compact,
+          paddingHorizontal: spacing.small - 2,
           borderRadius: radius.md,
           backgroundColor: colors.card,
           borderWidth: 1,
           borderColor: colors.border,
-          ...shadows.cardLight,
         },
+        isDark ? null : elevation.raised,
       ]}
     >
       <View
         style={{
-          width: 34,
-          height: 34,
-          borderRadius: 10,
+          width: 36,
+          height: 36,
+          borderRadius: radius.sm - 2,
           alignItems: 'center',
           justifyContent: 'center',
           backgroundColor: tint,
         }}
       >
-        <Icon name={service.icon} size={17} color={accent} accessibilityIgnoresInvertColors />
+        <Icon name={service.icon} size={iconSize.md} color={accent} accessibilityIgnoresInvertColors />
       </View>
 
       <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
-        <Text
-          className="text-[13px] font-bold leading-4"
-          numberOfLines={1}
-          style={{ color: colors.foreground }}
-        >
+        {/* Title wraps (Thai); only the description is clipped. */}
+        <Text style={{ ...textStyles.bodyStrong, color: colors.foreground }}>
           {title}
         </Text>
-        <Text
-          className="text-[11px] leading-[14px]"
-          numberOfLines={1}
-          style={{ color: colors.muted }}
-        >
+        <Text numberOfLines={1} style={{ ...textStyles.caption, color: colors.muted }}>
           {description}
         </Text>
       </View>
 
-      <Icon name="chevron-forward" size={14} color={colors.muted} style={{ marginLeft: spacing.micro }} />
+      <Icon name="chevron-forward" size={iconSize.sm} color={colors.muted} style={{ marginLeft: spacing.micro }} />
     </AnimatedPressable>
   );
 }

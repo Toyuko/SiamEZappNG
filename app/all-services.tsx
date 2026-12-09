@@ -13,7 +13,7 @@ import { SERVICE_CATEGORIES } from '../features/services/services.types';
 import type { ServiceCategoryId } from '../features/services/services.types';
 import { t } from '../lib/i18n/i18n';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
-import { spacing } from '../lib/theme/tokens';
+import { spacing, textStyles } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 import { Icon } from '../components/ui/Icon';
 
@@ -98,8 +98,8 @@ export default function AllServicesScreen() {
           <Icon name="chevron-back" size={22} color={colors.foreground} />
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ fontSize: 22, fontWeight: '700', color: colors.foreground }}>{title}</Text>
-          <Text style={{ fontSize: 13, lineHeight: 18, color: colors.muted }}>{subtitle}</Text>
+          <Text accessibilityRole="header" style={{ ...textStyles.title, color: colors.foreground }}>{title}</Text>
+          <Text style={{ ...textStyles.body, color: colors.muted }}>{subtitle}</Text>
         </View>
       </View>
 

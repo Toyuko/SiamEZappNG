@@ -4,7 +4,7 @@ import { Pressable, ScrollView, Text } from 'react-native';
 import { getServicesByCategory } from '../../features/services/services.data';
 import { SERVICE_CATEGORIES } from '../../features/services/services.types';
 import { t } from '../../lib/i18n/i18n';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { elevation, iconSize, radius, spacing, surfaces, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import type { CategoryFilterId } from './CategoryChips';
 import { Icon, type IconName } from '../ui/Icon';
@@ -52,7 +52,7 @@ const PREFERRED_ORDER: CategoryFilterId[] = [
  * Compact horizontal category chips below the featured carousel.
  */
 export function CategoryTiles({ activeCategory, onSelect }: CategoryTilesProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
 
   const options = useMemo(() => {
     const next: { id: CategoryFilterId; labelKey: string }[] = [];
@@ -86,32 +86,26 @@ export function CategoryTiles({ activeCategory, onSelect }: CategoryTilesProps) 
               onSelect(item.id);
             }}
             accessibilityRole="button"
+            accessibilityLabel={t(item.labelKey)}
             accessibilityState={{ selected }}
             style={({ pressed }) => ({
               opacity: pressed ? 0.88 : 1,
-              height: 38,
-              paddingHorizontal: 14,
-              borderRadius: 19,
+              minHeight: touchTarget,
+              paddingHorizontal: spacing.cardPaddingCompact,
+              borderRadius: radius.full,
               flexDirection: 'row',
               alignItems: 'center',
-              gap: 6,
-              backgroundColor: selected ? siam.yellow.DEFAULT : '#FFFFFF',
-              borderColor: selected ? siam.yellow.dark : colors.border,
-              borderWidth: selected ? 1.5 : 1,
-              shadowColor: '#052A70',
-              shadowOffset: { width: 0, height: 2 },
-              shadowOpacity: selected ? 0.12 : 0.04,
-              shadowRadius: 6,
-              elevation: selected ? 3 : 1,
+              gap: spacing.compact - 2,
+              backgroundColor: selected ? colors.primary : colors.card,
+              borderColor: selected ? colors.primary : colors.border,
+              borderWidth: 1,
+              ...(isDark || !selected ? null : elevation.raised),
             })}
           >
-            <Icon name={icon} size={15} color={selected ? siam.blue.navy : siam.blue.DEFAULT} />
+            <Icon name={icon} size={iconSize.sm} color={selected ? surfaces.white : colors.primary} />
             <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '700',
-                color: selected ? siam.blue.navy : colors.foreground,
-              }}
+              maxFontSizeMultiplier={1.4}
+              style={{ ...textStyles.label, color: selected ? surfaces.white : colors.foreground }}
             >
               {t(item.labelKey)}
             </Text>

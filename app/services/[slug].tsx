@@ -18,7 +18,7 @@ import { trackFunnel } from '../../lib/analytics/funnel';
 import { appConfig } from '../../lib/config';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { spacing } from '../../lib/theme/tokens';
+import { spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { Icon } from '../../components/ui/Icon';
 
@@ -88,7 +88,7 @@ export default function ServiceDetailScreen() {
         <PageHeader
           title={getServiceTitle(service, language)}
           subtitle={getServiceDescription(service, language)}
-          rightSlot={<Icon name={service.icon} size={32} color="#ffffff" accessibilityIgnoresInvertColors />}
+          rightSlot={<Icon name={service.icon} size={32} color={surfaces.white} accessibilityIgnoresInvertColors />}
         />
 
         <TrustStats />

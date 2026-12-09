@@ -6,7 +6,7 @@ import { getCategoryLabel, getServiceDescription, getServiceTitle } from '../../
 import { fuzzySearchServicesWithScores } from '../../features/services/service-search';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius, shadows } from '../../lib/theme/tokens';
+import { iconSize, iconWell, radius, shadows, spacing, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { ServiceSearchModal } from '../search/ServiceSearchModal';
 import { SERVICE_ICON_SURFACE } from './service-icon-surface';
@@ -61,10 +61,10 @@ export function ServiceSearchBar({ value, onChangeText, placeholder, backgroundC
           returnKeyType="search"
           clearButtonMode="while-editing"
           style={{
+            ...textStyles.body,
             flex: 1,
-            fontSize: 16,
             color: colors.foreground,
-            paddingVertical: 10,
+            paddingVertical: spacing.small - 2,
           }}
         />
         <Pressable
@@ -121,12 +121,12 @@ export function ServiceSearchResults({ query }: ServiceSearchResultsProps) {
         isDark ? shadows.cardDarkMedium : shadows.cardMedium,
       ]}
     >
-      <Text style={{ paddingHorizontal: 14, paddingTop: 12, paddingBottom: 4, fontSize: 12, fontWeight: '600', color: colors.muted }}>
+      <Text style={{ ...textStyles.label, paddingHorizontal: spacing.cardPaddingCompact, paddingTop: spacing.small, paddingBottom: spacing.micro, color: colors.muted }}>
         {results.length === 0 ? t('search.emptyTitle') : t('search.resultCount', { count: results.length })}
       </Text>
-      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ padding: 8, gap: 4 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ padding: spacing.compact, gap: spacing.micro }}>
         {results.length === 0 ? (
-          <Text style={{ paddingHorizontal: 8, paddingBottom: 12, fontSize: 14, lineHeight: 20, color: colors.muted }}>
+          <Text style={{ ...textStyles.body, paddingHorizontal: spacing.compact, paddingBottom: spacing.small, color: colors.muted }}>
             {t('search.emptyHint')}
           </Text>
         ) : (
@@ -144,37 +144,38 @@ export function ServiceSearchResults({ query }: ServiceSearchResultsProps) {
                   opacity: pressed ? 0.9 : 1,
                   flexDirection: 'row',
                   alignItems: 'center',
-                  gap: 10,
-                  paddingHorizontal: 8,
-                  paddingVertical: 8,
+                  gap: spacing.small - 2,
+                  minHeight: touchTarget,
+                  paddingHorizontal: spacing.compact,
+                  paddingVertical: spacing.compact,
                   borderRadius: radius.md,
-                  backgroundColor: pressed ? (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(44,84,198,0.06)') : 'transparent',
+                  backgroundColor: pressed ? (isDark ? iconWell.dark : iconWell.light) : 'transparent',
                 })}
               >
                 <View
                   style={{
                     width: 36,
                     height: 36,
-                    borderRadius: 10,
+                    borderRadius: radius.sm - 2,
                     alignItems: 'center',
                     justifyContent: 'center',
                     backgroundColor: tint,
                   }}
                 >
-                  <Icon name={item.icon} size={18} color={colors.primary} />
+                  <Icon name={item.icon} size={iconSize.md} color={colors.primary} />
                 </View>
                 <View style={{ flex: 1, minWidth: 0 }}>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: colors.foreground }} numberOfLines={1}>
+                  <Text style={{ ...textStyles.bodyStrong, color: colors.foreground }}>
                     {title}
                   </Text>
-                  <Text style={{ marginTop: 1, fontSize: 12, lineHeight: 16, color: colors.muted }} numberOfLines={1}>
+                  <Text style={{ ...textStyles.caption, marginTop: 1, color: colors.muted }} numberOfLines={1}>
                     {description}
                   </Text>
-                  <Text style={{ marginTop: 2, fontSize: 11, fontWeight: '600', color: colors.primary }} numberOfLines={1}>
+                  <Text style={{ ...textStyles.caption, fontWeight: '600', marginTop: 2, color: colors.primary }} numberOfLines={1}>
                     {getCategoryLabel(item.category)}
                   </Text>
                 </View>
-                <Icon name="chevron-forward" size={14} color={colors.muted} />
+                <Icon name="chevron-forward" size={iconSize.sm} color={colors.muted} />
               </Pressable>
             );
           })

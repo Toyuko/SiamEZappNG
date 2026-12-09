@@ -8,7 +8,7 @@ import { VOICE_FAB_SCROLL_EXTRA } from '../components/voice/voice-fab-layout';
 import type { ServiceCategoryId } from '../features/services/services.types';
 import { trackFunnel } from '../lib/analytics/funnel';
 import { t } from '../lib/i18n/i18n';
-import { radius, shadows, spacing } from '../lib/theme/tokens';
+import { elevation, iconSize, radius, spacing, textStyles, touchTarget } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 import { Icon } from '../components/ui/Icon';
 
@@ -18,7 +18,7 @@ import { Icon } from '../components/ui/Icon';
  */
 export default function CategoriesScreen() {
   const router = useRouter();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const [query, setQuery] = useState('');
 
   const openCategory = (categoryId: ServiceCategoryId) => {
@@ -57,10 +57,10 @@ export default function CategoriesScreen() {
           <Icon name="chevron-back" size={22} color={colors.foreground} />
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ fontSize: 24, fontWeight: '800', color: colors.foreground }}>
+          <Text accessibilityRole="header" style={{ ...textStyles.title, color: colors.foreground }}>
             {t('services.categoriesPage.title')}
           </Text>
-          <Text style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>
+          <Text style={{ ...textStyles.body, color: colors.muted }}>
             {t('services.categoriesPage.subtitle')}
           </Text>
         </View>
@@ -79,17 +79,17 @@ export default function CategoriesScreen() {
           style={{
             flexDirection: 'row',
             alignItems: 'center',
-            minHeight: 44,
+            minHeight: touchTarget,
             borderRadius: radius.lg,
             borderWidth: 1,
             borderColor: colors.border,
             backgroundColor: colors.card,
-            paddingHorizontal: 12,
-            gap: 8,
-            ...shadows.cardLight,
+            paddingHorizontal: spacing.small,
+            gap: spacing.compact,
+            ...(isDark ? null : elevation.raised),
           }}
         >
-          <Icon name="search" size={18} color={colors.muted} />
+          <Icon name="search" size={iconSize.md} color={colors.muted} />
           <TextInput
             value={query}
             onChangeText={setQuery}
@@ -99,10 +99,10 @@ export default function CategoriesScreen() {
             returnKeyType="search"
             clearButtonMode="while-editing"
             style={{
+              ...textStyles.body,
               flex: 1,
-              fontSize: 15,
               color: colors.foreground,
-              paddingVertical: 10,
+              paddingVertical: spacing.small - 2,
             }}
           />
         </View>

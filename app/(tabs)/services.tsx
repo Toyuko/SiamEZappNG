@@ -16,7 +16,7 @@ import { getActiveServices, getFeaturedServices } from '../../features/services/
 import { SERVICE_CATEGORIES } from '../../features/services/services.types';
 import type { ServiceCategoryId, ServiceItem } from '../../features/services/services.types';
 import { t } from '../../lib/i18n/i18n';
-import { shadows, spacing } from '../../lib/theme/tokens';
+import { elevation, iconSize, radius, spacing, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { Icon } from '../../components/ui/Icon';
 
@@ -39,7 +39,7 @@ function readCategoryParam(value: string | string[] | undefined): CategoryFilter
 
 export default function ServicesScreen() {
   const router = useRouter();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { category: categoryParam } = useLocalSearchParams<{ category?: string | string[] }>();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<CategoryFilterId>(readCategoryParam(categoryParam));
@@ -105,7 +105,7 @@ export default function ServicesScreen() {
             gap: spacing.stackLg,
           }}
         >
-          <View className="flex-row items-center" style={{ gap: 10 }}>
+          <View className="flex-row items-center" style={{ gap: spacing.small - 2 }}>
             <View style={{ flex: 1 }}>
               <ServiceSearchBar
                 value={searchQuery}
@@ -119,21 +119,22 @@ export default function ServicesScreen() {
               onPress={() => router.push('/categories')}
               style={({ pressed }) => ({
                 opacity: pressed ? 0.88 : 1,
-                height: 54,
+                minHeight: 54,
                 minWidth: 96,
-                paddingHorizontal: 12,
-                borderRadius: 18,
+                paddingHorizontal: spacing.small,
+                paddingVertical: spacing.micro,
+                borderRadius: radius.lg,
                 borderWidth: 1,
                 borderColor: colors.border,
                 backgroundColor: colors.card,
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 4,
-                ...shadows.cardLight,
+                gap: spacing.micro,
+                ...(isDark ? null : elevation.raised),
               })}
             >
-              <Icon name="grid-outline" size={18} color={colors.primary} />
-              <Text className="text-[11px] font-semibold" style={{ color: colors.primary }}>
+              <Icon name="grid-outline" size={iconSize.md} color={colors.primary} />
+              <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '600', textAlign: 'center', color: colors.primary }}>
                 {t('services.categoriesButton')}
               </Text>
             </Pressable>

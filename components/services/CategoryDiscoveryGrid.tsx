@@ -1,5 +1,7 @@
+import { useRouter } from 'expo-router';
+import { SearchX } from 'lucide-react-native';
 import { useMemo } from 'react';
-import { Text, useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { getCategoryLabel } from '../../features/services/service-display';
 import { getServicesByCategory } from '../../features/services/services.data';
@@ -7,7 +9,7 @@ import { SERVICE_CATEGORY_ORDER } from '../../features/services/services.types';
 import type { ServiceCategoryId } from '../../features/services/services.types';
 import { t } from '../../lib/i18n/i18n';
 import { spacing } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
+import { EmptyState } from '../ui/empty-state';
 import { CategoryDiscoveryCard } from './CategoryDiscoveryCard';
 
 const GRID_GAP = 12;
@@ -46,7 +48,7 @@ function camelKey(categoryId: ServiceCategoryId): string {
  * 2-column premium category image grid for the Categories screen.
  */
 export function CategoryDiscoveryGrid({ onSelect, query = '' }: CategoryDiscoveryGridProps) {
-  const { colors } = useTheme();
+  const router = useRouter();
   const { width: windowWidth } = useWindowDimensions();
   const contentWidth = Math.max(280, windowWidth - spacing.medium * 2);
   const cardWidth = Math.floor((contentWidth - GRID_GAP) / 2);
@@ -67,14 +69,13 @@ export function CategoryDiscoveryGrid({ onSelect, query = '' }: CategoryDiscover
 
   if (categoryIds.length === 0) {
     return (
-      <View style={{ alignItems: 'center', paddingVertical: 32, gap: 6 }}>
-        <Text style={{ fontSize: 16, fontWeight: '600', color: colors.foreground }}>
-          {t('services.emptyTitle')}
-        </Text>
-        <Text style={{ maxWidth: 280, textAlign: 'center', fontSize: 14, lineHeight: 20, color: colors.muted }}>
-          {t('services.emptyHint')}
-        </Text>
-      </View>
+      <EmptyState
+        icon={SearchX}
+        label={t('services.emptyTitle')}
+        description={t('services.emptyHint')}
+        actionLabel={t('home.viewAllServices')}
+        onAction={() => router.push('/all-services')}
+      />
     );
   }
 

@@ -9,6 +9,7 @@ import {
   SERVICE_ICON_GRADIENT_END,
   SERVICE_ICON_GRADIENT_START,
 } from './service-icon-gradient';
+import { onHero } from '../../lib/theme/tokens';
 import { Icon } from '../ui/Icon';
 
 type ServicePosterHeroProps = {
@@ -33,7 +34,7 @@ export function ServicePosterHero({
   resizeMode = 'cover',
   accessibilityLabel,
   showLoading = false,
-  indicatorColor = '#ffffff',
+  indicatorColor = onHero.text,
 }: ServicePosterHeroProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);

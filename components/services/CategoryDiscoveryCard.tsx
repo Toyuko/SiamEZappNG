@@ -12,7 +12,8 @@ import { getServicesByCategory } from '../../features/services/services.data';
 import type { ServiceCategoryId } from '../../features/services/services.types';
 import { t } from '../../lib/i18n/i18n';
 import { motion } from '../../lib/theme/motion';
-import { radius, shadows } from '../../lib/theme/tokens';
+import { useTheme } from '../../lib/theme/theme';
+import { elevation, iconSize, onHero, radius, spacing, textStyles } from '../../lib/theme/tokens';
 import { Icon } from '../ui/Icon';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -37,6 +38,7 @@ type CategoryDiscoveryCardProps = {
  * Premium image category tile for the dedicated Categories screen.
  */
 export function CategoryDiscoveryCard({ categoryId, width, onPress }: CategoryDiscoveryCardProps) {
+  const { colors, isDark } = useTheme();
   const label = getCategoryLabel(categoryId);
   const description = t(DESCRIPTION_KEYS[categoryId]);
   const serviceCount = getServicesByCategory(categoryId).length;
@@ -61,12 +63,12 @@ export function CategoryDiscoveryCard({ categoryId, width, onPress }: CategoryDi
         {
           width,
           borderRadius: radius.xl,
-          backgroundColor: '#FFFFFF',
+          backgroundColor: colors.card,
           overflow: 'hidden',
           borderWidth: 1,
-          borderColor: 'rgba(5, 42, 112, 0.08)',
-          ...shadows.cardLight,
+          borderColor: colors.border,
         },
+        isDark ? null : elevation.raised,
       ]}
     >
       <View style={{ width, height: mediaHeight, overflow: 'hidden' }}>
@@ -77,48 +79,45 @@ export function CategoryDiscoveryCard({ categoryId, width, onPress }: CategoryDi
           resizeMode="cover"
         />
         <LinearGradient
-          colors={['transparent', 'rgba(6, 43, 120, 0.18)', 'rgba(6, 43, 120, 0.82)']}
+          colors={[...onHero.photoScrim]}
           locations={[0.32, 0.62, 1]}
           style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}
         />
         <View
           style={{
             position: 'absolute',
-            left: 12,
-            right: 12,
-            bottom: 10,
+            left: spacing.small,
+            right: spacing.small,
+            bottom: spacing.small - 2,
             flexDirection: 'row',
             alignItems: 'flex-end',
             justifyContent: 'space-between',
-            gap: 8,
+            gap: spacing.compact,
           }}
         >
-          <Text
-            style={{ flex: 1, fontSize: 14, fontWeight: '800', color: '#FFFFFF', lineHeight: 18 }}
-            numberOfLines={2}
-          >
+          <Text style={{ ...textStyles.bodyStrong, fontWeight: '700', flex: 1, color: onHero.text }}>
             {label}
           </Text>
           <View
             style={{
               width: 26,
               height: 26,
-              borderRadius: 13,
+              borderRadius: radius.full,
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: 'rgba(255,255,255,0.94)',
+              backgroundColor: onHero.controlFill,
             }}
           >
-            <Icon name="arrow-forward" size={14} color="#0647C7" />
+            <Icon name="arrow-forward" size={iconSize.xs} color={colors.primary} />
           </View>
         </View>
       </View>
 
-      <View style={{ paddingHorizontal: 12, paddingTop: 10, paddingBottom: 12, gap: 6 }}>
-        <Text style={{ fontSize: 12, lineHeight: 16, color: '#60789C' }} numberOfLines={2}>
+      <View style={{ paddingHorizontal: spacing.small, paddingTop: spacing.small - 2, paddingBottom: spacing.small, gap: spacing.compact - 2 }}>
+        <Text style={{ ...textStyles.caption, color: colors.muted }} numberOfLines={2}>
           {description}
         </Text>
-        <Text style={{ fontSize: 12, fontWeight: '700', color: '#0647C7' }}>
+        <Text style={{ ...textStyles.caption, fontWeight: '700', color: colors.primary }}>
           {t('services.serviceCount', { count: serviceCount })} →
         </Text>
       </View>

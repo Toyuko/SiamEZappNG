@@ -17,7 +17,7 @@ import { trackFunnel } from '../../lib/analytics/funnel';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { motion } from '../../lib/theme/motion';
-import { accentForeground, radius, shadows, siam, spacing } from '../../lib/theme/tokens';
+import { accentForeground, elevation, iconSize, onHero, radius, siam, spacing, textStyles } from '../../lib/theme/tokens';
 import { Button } from '../ui/Button';
 import { ServicePosterHero } from './ServicePosterHero';
 
@@ -69,10 +69,10 @@ export function FeaturedPromoCard({ service, width, height, isActive = true }: F
         {
           width,
           height,
-          borderRadius: 26,
+          borderRadius: radius.hero,
           overflow: 'hidden',
           backgroundColor: siam.blue.navy,
-          ...shadows.cardMedium,
+          ...elevation.floating,
         },
       ]}
     >
@@ -82,12 +82,12 @@ export function FeaturedPromoCard({ service, width, height, isActive = true }: F
         height={height}
         resizeMode="cover"
         showLoading
-        indicatorColor="#FFFFFF"
+        indicatorColor={onHero.text}
         accessibilityLabel={title}
       />
 
       <LinearGradient
-        colors={['rgba(5,42,112,0.05)', 'rgba(5,42,112,0.35)', 'rgba(5,42,112,0.92)']}
+        colors={[...onHero.photoScrim]}
         locations={[0, 0.45, 1]}
         style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}
         pointerEvents="none"
@@ -109,75 +109,66 @@ export function FeaturedPromoCard({ service, width, height, isActive = true }: F
           <View
             style={{
               backgroundColor: siam.yellow.DEFAULT,
-              paddingHorizontal: 12,
-              paddingVertical: 6,
+              paddingHorizontal: spacing.small,
+              paddingVertical: spacing.micro + 2,
               borderRadius: radius.full,
             }}
           >
-            <Text className="text-[11px] font-bold uppercase" style={{ color: accentForeground, letterSpacing: 0.5 }}>
+            <Text style={{ ...textStyles.overline, color: accentForeground }}>
               {t('services.featuredBadge')}
             </Text>
           </View>
           <View
             style={{
-              backgroundColor: 'rgba(255,255,255,0.18)',
-              paddingHorizontal: 10,
-              paddingVertical: 5,
+              backgroundColor: onHero.chipFill,
+              paddingHorizontal: spacing.small - 2,
+              paddingVertical: spacing.micro,
               borderRadius: radius.full,
             }}
           >
-            <Text className="text-[11px] font-semibold" style={{ color: 'rgba(255,255,255,0.92)' }}>
+            <Text style={{ ...textStyles.caption, fontWeight: '600', color: onHero.textMuted }}>
               {t('services.swipeToExplore')}
             </Text>
           </View>
         </View>
 
-        <View style={{ gap: 10 }}>
-          <Text className="text-[11px] font-semibold uppercase" style={{ color: siam.yellow.DEFAULT, letterSpacing: 0.6 }}>
+        <View style={{ gap: spacing.small - 2 }}>
+          <Text style={{ ...textStyles.overline, color: onHero.highlight }}>
             {t('services.easyFastReliable')}
           </Text>
-          <Text
-            className="text-[28px] font-bold tracking-tight leading-8"
-            numberOfLines={2}
-            style={{ color: '#FFFFFF' }}
-          >
+          <Text accessibilityRole="header" numberOfLines={3} style={{ ...textStyles.display, color: onHero.text }}>
             {title}
           </Text>
-          <Text className="text-[14px] leading-5" numberOfLines={2} style={{ color: 'rgba(255,255,255,0.9)' }}>
+          <Text numberOfLines={2} style={{ ...textStyles.body, color: onHero.textMuted }}>
             {description}
           </Text>
 
-          <View style={{ gap: 8, marginTop: 4 }}>
+          <View style={{ gap: spacing.compact, marginTop: spacing.micro }}>
             <Button
               label={t('cta.bookNow')}
               variant="accent"
               gradient
               minHeight={54}
-              textColor={accentForeground}
               onPress={openBook}
             >
-              <View className="flex-row items-center gap-2">
-                <Calendar size={18} color={accentForeground} strokeWidth={2.4} />
-                <Text className="text-[16px] font-bold" style={{ color: accentForeground }}>
-                  {t('cta.bookNow')}
-                </Text>
-                <ChevronRight size={18} color={accentForeground} strokeWidth={2.4} />
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.compact }}>
+                <Calendar size={iconSize.sm} color={accentForeground} strokeWidth={2.4} />
+                <Text style={{ ...textStyles.bodyStrong, color: accentForeground }}>{t('cta.bookNow')}</Text>
+                <ChevronRight size={iconSize.sm} color={accentForeground} strokeWidth={2.4} />
               </View>
             </Button>
             <Button
               label={t('services.moreInfo')}
               variant="secondary"
               minHeight={48}
-              backgroundColor="rgba(255,255,255,0.14)"
-              borderColor="rgba(255,255,255,0.35)"
-              textColor="#FFFFFF"
+              backgroundColor={onHero.ghostFill}
+              borderColor={onHero.ghostBorder}
+              textColor={onHero.text}
               onPress={openDetails}
             >
-              <View className="flex-row items-center gap-2">
-                <Info size={17} color="#FFFFFF" strokeWidth={2.2} />
-                <Text className="text-[15px] font-semibold" style={{ color: '#FFFFFF' }}>
-                  {t('services.moreInfo')}
-                </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.compact }}>
+                <Info size={iconSize.sm} color={onHero.text} strokeWidth={2.2} />
+                <Text style={{ ...textStyles.bodyStrong, color: onHero.text }}>{t('services.moreInfo')}</Text>
               </View>
             </Button>
           </View>

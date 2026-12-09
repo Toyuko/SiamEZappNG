@@ -251,6 +251,13 @@ export const onHero = {
   /** Secondary (outline) button sitting on the hero. */
   ghostFill: 'rgba(5,42,112,0.45)',
   ghostBorder: 'rgba(255,255,255,0.28)',
+  /** Small translucent pill on the gradient or a photo (e.g. "Swipe to explore"). */
+  chipFill: 'rgba(255,255,255,0.18)',
+  /** Round control on a photo (e.g. the arrow on a category card). */
+  controlFill: 'rgba(255,255,255,0.94)',
+  orbGold: 'rgba(255,212,0,0.16)',
+  /** Bottom-up scrim that keeps white text readable on photos. */
+  photoScrim: ['rgba(5,42,112,0.05)', 'rgba(5,42,112,0.35)', 'rgba(5,42,112,0.92)'] as const,
 } as const;
 
 /**
@@ -275,13 +282,13 @@ export const accentHues = {
 
 export type AccentHue = keyof typeof accentHues;
 
-/** Translucent well behind an accent icon: the hue at 10% opacity. */
-export function accentTint(hue: AccentHue): string {
+/** Translucent well behind an accent icon: the hue at 10% opacity (pass more for dark themes). */
+export function accentTint(hue: AccentHue, alpha = 0.1): string {
   const hex = accentHues[hue];
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
   const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},0.1)`;
+  return `rgba(${r},${g},${b},${alpha})`;
 }
 
 /** Dimmed backdrop behind sheets and modals. */

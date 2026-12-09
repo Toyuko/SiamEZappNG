@@ -53,7 +53,8 @@ export function EmptyState({ label, description, icon: Icon = Inbox, actionLabel
       ) : null}
       {actionLabel && onAction ? (
         <View style={{ alignSelf: 'stretch', marginTop: spacing.stackSm }}>
-          <Button label={actionLabel} variant="accent" gradient onPress={onAction} />
+          {/* Primary, not gold: gold is reserved for the screen's one conversion CTA. */}
+          <Button label={actionLabel} variant="primary" onPress={onAction} />
         </View>
       ) : null}
     </View>

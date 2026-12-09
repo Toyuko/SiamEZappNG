@@ -5,7 +5,7 @@ import { Image, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '../../lib/i18n/i18n';
-import { heroGradient, radius, siam, spacing } from '../../lib/theme/tokens';
+import { heroGradient, iconSize, onHero, radius, spacing, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useAuthStore } from '../../store/auth-store';
 
 const LOGO = require('../../assets/brand/siamez-logo-circle.png');
@@ -46,14 +46,14 @@ export function ServicesPageHeader({ compact = false }: ServicesPageHeaderProps)
           width: 140,
           height: 140,
           borderRadius: 70,
-          backgroundColor: 'rgba(255, 212, 0, 0.16)',
+          backgroundColor: onHero.orbGold,
         }}
       />
 
       <View className="flex-row items-center justify-between" style={{ minHeight: compact ? 40 : 44 }}>
         <View className="flex-row items-center gap-2.5">
           <Image source={LOGO} style={{ width: compact ? 32 : 36, height: compact ? 32 : 36, borderRadius: 18 }} />
-          <Text className="text-xl font-bold" style={{ color: '#FFFFFF' }}>
+          <Text style={{ ...textStyles.heading, fontWeight: '700', color: onHero.text }}>
             SiamEZ
           </Text>
         </View>
@@ -61,47 +61,53 @@ export function ServicesPageHeader({ compact = false }: ServicesPageHeaderProps)
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('home.header.notifications')}
-            hitSlop={8}
             onPress={() => router.push(isMember ? '/(tabs)/cases' : '/contact')}
             style={({ pressed }) => ({
-              width: 40,
-              height: 40,
+              width: touchTarget,
+              height: touchTarget,
               borderRadius: radius.full,
               alignItems: 'center',
               justifyContent: 'center',
               opacity: pressed ? 0.75 : 1,
             })}
           >
-            <Bell size={22} color="#FFFFFF" strokeWidth={1.9} />
+            <Bell size={iconSize.lg} color={onHero.text} strokeWidth={1.9} />
           </Pressable>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('home.header.profile')}
-            hitSlop={8}
             onPress={() => router.push(isMember ? '/profile' : '/(tabs)/account')}
             style={({ pressed }) => ({
-              width: 40,
-              height: 40,
+              width: touchTarget,
+              height: touchTarget,
               borderRadius: radius.full,
               alignItems: 'center',
               justifyContent: 'center',
               opacity: pressed ? 0.75 : 1,
             })}
           >
-            <UserRound size={22} color={siam.yellow.DEFAULT} strokeWidth={1.9} />
+            <UserRound size={iconSize.lg} color={onHero.highlight} strokeWidth={1.9} />
           </Pressable>
         </View>
       </View>
 
       <Text
-        className={`font-bold tracking-tight ${compact ? 'mt-2 text-[22px]' : 'mt-4 text-[28px]'}`}
-        style={{ color: '#FFFFFF' }}
+        accessibilityRole="header"
+        style={{
+          ...(compact ? textStyles.title : textStyles.display),
+          marginTop: compact ? spacing.compact : spacing.standard,
+          color: onHero.text,
+        }}
       >
         {t('services.title')}
       </Text>
       <Text
-        className={`leading-5 ${compact ? 'mt-0.5 text-[13px]' : 'mt-1.5 text-[15px]'}`}
-        style={{ color: 'rgba(255,255,255,0.88)' }}
+        style={{
+          ...(compact ? textStyles.label : textStyles.body),
+          fontWeight: '400',
+          marginTop: compact ? 2 : spacing.compact - 2,
+          color: onHero.textMuted,
+        }}
       >
         {t('services.subtitle')}
       </Text>
