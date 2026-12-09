@@ -237,6 +237,53 @@ export const deviceFrame = {
   island: '#000000',
 } as const;
 
+/**
+ * Foreground and decoration on the brand hero gradient. The hero is dark blue in every
+ * theme, so these do not follow light / dark.
+ */
+export const onHero = {
+  text: surfaces.white,
+  textMuted: 'rgba(255,255,255,0.92)',
+  /** The "EZ" in the headline and the eyebrow badge. */
+  highlight: siam.yellow.DEFAULT,
+  orbLight: 'rgba(21,89,214,0.35)',
+  orbDeep: 'rgba(5,42,112,0.55)',
+  /** Secondary (outline) button sitting on the hero. */
+  ghostFill: 'rgba(5,42,112,0.45)',
+  ghostBorder: 'rgba(255,255,255,0.28)',
+} as const;
+
+/**
+ * Accent hues that tell service categories apart: the icon colour and its tinted well
+ * (`accentTint`). Decoration only: never for body text, CTAs or status.
+ */
+export const accentHues = {
+  royal: '#0645B5',
+  blue: '#1559D6',
+  indigo: '#2563EB',
+  sky: '#0284C7',
+  cyan: '#0891B2',
+  teal: '#0D9488',
+  emerald: '#059669',
+  green: '#16A34A',
+  orange: '#EA580C',
+  rose: '#E11D48',
+  pink: '#DB2777',
+  fuchsia: '#C026D3',
+  violet: '#7C3AED',
+} as const;
+
+export type AccentHue = keyof typeof accentHues;
+
+/** Translucent well behind an accent icon: the hue at 10% opacity. */
+export function accentTint(hue: AccentHue): string {
+  const hex = accentHues[hue];
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r},${g},${b},0.1)`;
+}
+
 /** Dimmed backdrop behind sheets and modals. */
 export const scrim = 'rgba(5,15,40,0.45)';
 

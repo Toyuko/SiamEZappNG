@@ -17,6 +17,7 @@ import { useAuthStore } from '../../store/auth-store';
 import { CaseCard } from '../cases/CaseCard';
 import { Button } from '../ui/Button';
 import { EmptyState } from '../ui/empty-state';
+import { ErrorState } from '../ui/error-state';
 import { Section } from '../ui/Section';
 import { SkeletonCard } from '../ui/Skeleton';
 import { HomeHeader } from './HomeHeader';
@@ -147,6 +148,8 @@ export function MemberHomeContent() {
       >
         {casesQuery.isLoading ? (
           <SkeletonCard lines={3} />
+        ) : casesQuery.isError && !casesQuery.data ? (
+          <ErrorState inline onRetry={() => void casesQuery.refetch()} />
         ) : spotlight.length > 0 ? (
           <>
             {spotlight.map((item) => (

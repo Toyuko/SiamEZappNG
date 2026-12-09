@@ -1,10 +1,10 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import { Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { t } from '../../lib/i18n/i18n';
-import { accentForeground, heroGradient, radius, shadows, siam, spacing } from '../../lib/theme/tokens';
+import { useTheme } from '../../lib/theme/theme';
+import { elevation, radius, spacing, textStyles } from '../../lib/theme/tokens';
 import { Button } from '../ui/Button';
 import { FadeInView } from '../ui/FadeInView';
 
@@ -13,50 +13,35 @@ type BookingPromoBannerProps = {
 };
 
 /**
- * Secondary conversion / track banner — blue card with gold CTA.
+ * Secondary promo / track card further down a screen. Deliberately a plain card with a
+ * blue button: the screen's hero owns the gradient and the one gold CTA.
  */
 export function BookingPromoBanner({ variant = 'promo' }: BookingPromoBannerProps) {
   const router = useRouter();
+  const { colors, isDark } = useTheme();
   const isTrack = variant === 'track';
 
   return (
     <FadeInView delay={120} distance={14}>
-      <LinearGradient
-        colors={[...heroGradient.colors]}
-        start={heroGradient.start}
-        end={heroGradient.end}
-        style={{
-          borderRadius: radius.xl,
-          padding: spacing.cardPadding,
-          overflow: 'hidden',
-          ...shadows.cardMedium,
-        }}
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: colors.card, borderColor: colors.border },
+          isDark ? null : elevation.raised,
+        ]}
       >
-        <View
-          pointerEvents="none"
-          style={{
-            position: 'absolute',
-            right: -24,
-            top: -20,
-            width: 100,
-            height: 100,
-            borderRadius: 50,
-            backgroundColor: 'rgba(255, 211, 47, 0.14)',
-          }}
-        />
-        <Text className="text-lg font-bold tracking-tight" style={{ color: '#FFFFFF' }}>
+        <View pointerEvents="none" style={[styles.accentBar, { backgroundColor: colors.primary }]} />
+        <Text accessibilityRole="header" style={[textStyles.heading, { color: colors.foreground }]}>
           {isTrack ? t('home.trackBanner.title') : t('home.promoBanner.title')}
         </Text>
-        <Text className="mt-1.5 text-sm leading-5" style={{ color: 'rgba(255,255,255,0.88)' }}>
+        <Text style={[textStyles.body, styles.subtitle, { color: colors.muted }]}>
           {isTrack ? t('home.trackBanner.subtitle') : t('home.promoBanner.subtitle')}
         </Text>
-        <View className="mt-4">
+        <View style={styles.action}>
           <Button
             label={isTrack ? t('home.trackBanner.cta') : t('home.promoBanner.cta')}
-            variant="accent"
-            gradient
-            minHeight={52}
-            textColor={accentForeground}
+            variant="primary"
+            size="md"
             onPress={() => {
               if (isTrack) {
                 trackFunnel('support_contacted', { source: 'home_track_banner' });
@@ -68,19 +53,30 @@ export function BookingPromoBanner({ variant = 'promo' }: BookingPromoBannerProp
             }}
           />
         </View>
-        <View
-          pointerEvents="none"
-          style={{
-            position: 'absolute',
-            left: 16,
-            bottom: 0,
-            width: 48,
-            height: 4,
-            borderRadius: 2,
-            backgroundColor: siam.yellow.DEFAULT,
-          }}
-        />
-      </LinearGradient>
+      </View>
     </FadeInView>
   );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    padding: spacing.cardPadding,
+    paddingLeft: spacing.cardPadding + spacing.micro,
+    overflow: 'hidden',
+  },
+  accentBar: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: spacing.micro,
+  },
+  subtitle: {
+    marginTop: spacing.micro,
+  },
+  action: {
+    marginTop: spacing.standard,
+  },
+});

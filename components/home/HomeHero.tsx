@@ -1,12 +1,24 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Calendar, ChevronRight } from 'lucide-react-native';
-import { Image, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
-import { accentForeground, heroGradient, radius, shadows, siam, spacing } from '../../lib/theme/tokens';
+import {
+  accentForeground,
+  elevation,
+  heroGradient,
+  iconSize,
+  onHero,
+  radius,
+  spacing,
+  textStyles,
+} from '../../lib/theme/tokens';
 import { Button } from '../ui/Button';
 import { FadeInView } from '../ui/FadeInView';
 
 const LOGO = require('../../assets/brand/siamez-logo-circle.png');
+const LOGO_SIZE = 44;
+/** Taller than `Button size="lg"` so the one conversion CTA stands out. */
+const CTA_HEIGHT = 54;
 
 type HomeHeroProps = {
   badge?: string;
@@ -19,7 +31,7 @@ type HomeHeroProps = {
 };
 
 /**
- * Conversion hero — matches screenshot: deep blue card, yellow Book CTA, white secondary.
+ * The home screen's single hero: brand gradient, the one gold Book CTA, an outline secondary.
  */
 export function HomeHero({
   badge,
@@ -39,86 +51,37 @@ export function HomeHero({
         colors={[...heroGradient.colors]}
         start={heroGradient.start}
         end={heroGradient.end}
-        style={{
-          borderRadius: radius.hero,
-          paddingHorizontal: spacing.cardPadding,
-          paddingTop: spacing.cardPadding,
-          paddingBottom: spacing.cardPadding + 4,
-          overflow: 'hidden',
-          ...shadows.cardMedium,
-        }}
+        style={[styles.card, elevation.floating]}
       >
-        {/* Soft lighter-blue orb — screenshot decorative circle */}
-        <View
-          pointerEvents="none"
-          style={{
-            position: 'absolute',
-            right: -48,
-            top: -40,
-            width: 180,
-            height: 180,
-            borderRadius: 90,
-            backgroundColor: 'rgba(21, 89, 214, 0.35)',
-          }}
-        />
-        <View
-          pointerEvents="none"
-          style={{
-            position: 'absolute',
-            left: -36,
-            bottom: -56,
-            width: 160,
-            height: 100,
-            borderTopLeftRadius: 80,
-            borderTopRightRadius: 80,
-            backgroundColor: 'rgba(5, 42, 112, 0.55)',
-          }}
-        />
+        {/* Decorative orbs */}
+        <View pointerEvents="none" style={[styles.orbTop, { backgroundColor: onHero.orbLight }]} />
+        <View pointerEvents="none" style={[styles.orbBottom, { backgroundColor: onHero.orbDeep }]} />
 
-        <View className="flex-row items-center gap-3">
-          <Image source={LOGO} style={{ width: 44, height: 44, borderRadius: 22 }} />
-          <View className="min-w-0 flex-1">
-            {badge ? (
-              <Text
-                className="text-[11px] font-semibold uppercase"
-                style={{ color: siam.yellow.DEFAULT, letterSpacing: 0.8 }}
-              >
-                {badge}
-              </Text>
-            ) : null}
-            {hasEzSplit ? (
-              <Text className="text-[28px] font-bold tracking-tight leading-8" style={{ color: '#FFFFFF' }}>
-                {titleParts[0]}{' '}
-                <Text style={{ color: siam.yellow.DEFAULT }}>EZ</Text>
-                {titleParts.slice(1).join(' EZ')}
-              </Text>
-            ) : (
-              <Text className="text-[28px] font-bold tracking-tight leading-8" style={{ color: '#FFFFFF' }}>
-                {title}
-              </Text>
-            )}
+        <View style={styles.titleRow}>
+          <Image source={LOGO} style={styles.logo} accessible={false} />
+          <View style={styles.titleText}>
+            {badge ? <Text style={[textStyles.overline, { color: onHero.highlight }]}>{badge}</Text> : null}
+            <Text accessibilityRole="header" style={[textStyles.display, { color: onHero.text }]}>
+              {hasEzSplit ? (
+                <>
+                  {titleParts[0]} <Text style={{ color: onHero.highlight }}>EZ</Text>
+                  {titleParts.slice(1).join(' EZ')}
+                </>
+              ) : (
+                title
+              )}
+            </Text>
           </View>
         </View>
 
-        <Text className="mt-3 text-[14px] leading-5" style={{ color: 'rgba(255,255,255,0.92)' }}>
-          {subtitle}
-        </Text>
+        <Text style={[textStyles.body, styles.subtitle, { color: onHero.textMuted }]}>{subtitle}</Text>
 
-        <View className="mt-4 gap-2.5">
-          <Button
-            label={primaryLabel}
-            variant="accent"
-            gradient
-            minHeight={54}
-            textColor={accentForeground}
-            onPress={onPrimaryPress}
-          >
-            <View className="flex-row items-center gap-2">
-              <Calendar size={18} color={accentForeground} strokeWidth={2.4} />
-              <Text className="text-[16px] font-semibold" style={{ color: accentForeground }}>
-                {primaryLabel}
-              </Text>
-              <ChevronRight size={18} color={accentForeground} strokeWidth={2.4} />
+        <View style={styles.actions}>
+          <Button label={primaryLabel} variant="accent" gradient minHeight={CTA_HEIGHT} onPress={onPrimaryPress}>
+            <View style={styles.ctaContent}>
+              <Calendar size={iconSize.sm} color={accentForeground} strokeWidth={2.4} />
+              <Text style={[textStyles.bodyStrong, styles.ctaLabel, { color: accentForeground }]}>{primaryLabel}</Text>
+              <ChevronRight size={iconSize.sm} color={accentForeground} strokeWidth={2.4} />
             </View>
           </Button>
           {secondaryLabel && onSecondaryPress ? (
@@ -126,9 +89,9 @@ export function HomeHero({
               label={secondaryLabel}
               variant="secondary"
               onPress={onSecondaryPress}
-              backgroundColor="rgba(5, 42, 112, 0.45)"
-              borderColor="rgba(255,255,255,0.28)"
-              textColor="#FFFFFF"
+              backgroundColor={onHero.ghostFill}
+              borderColor={onHero.ghostBorder}
+              textColor={onHero.text}
             />
           ) : null}
         </View>
@@ -136,3 +99,61 @@ export function HomeHero({
     </FadeInView>
   );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    borderRadius: radius.hero,
+    paddingHorizontal: spacing.cardPadding,
+    paddingTop: spacing.cardPadding,
+    paddingBottom: spacing.medium,
+    overflow: 'hidden',
+  },
+  orbTop: {
+    position: 'absolute',
+    right: -48,
+    top: -40,
+    width: 180,
+    height: 180,
+    borderRadius: 90,
+  },
+  orbBottom: {
+    position: 'absolute',
+    left: -36,
+    bottom: -56,
+    width: 160,
+    height: 100,
+    borderTopLeftRadius: 80,
+    borderTopRightRadius: 80,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.small,
+  },
+  logo: {
+    width: LOGO_SIZE,
+    height: LOGO_SIZE,
+    borderRadius: LOGO_SIZE / 2,
+  },
+  titleText: {
+    flex: 1,
+    minWidth: 0,
+  },
+  subtitle: {
+    marginTop: spacing.small,
+  },
+  actions: {
+    marginTop: spacing.standard,
+    gap: spacing.small - 2,
+  },
+  ctaContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.compact,
+  },
+  ctaLabel: {
+    flexShrink: 1,
+    textAlign: 'center',
+  },
+});

@@ -5,7 +5,7 @@ import { Pressable, Text, View } from 'react-native';
 import { isChatwootEnabled, openSupportChat } from '../../features/support';
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { t } from '../../lib/i18n/i18n';
-import { iconSize, radius, siam, spacing, textStyles } from '../../lib/theme/tokens';
+import { iconSize, iconWell, radius, siam, spacing, surfaces, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type Action = {
@@ -64,6 +64,7 @@ export function QuickActions({ attentionCount = 0 }: { attentionCount?: number }
             alignItems: 'center',
             gap: spacing.stackSm,
             paddingVertical: spacing.stackMd,
+            paddingHorizontal: spacing.micro,
             borderRadius: radius.lg,
             backgroundColor: colors.card,
             borderWidth: 1,
@@ -73,12 +74,13 @@ export function QuickActions({ attentionCount = 0 }: { attentionCount?: number }
         >
           <View
             style={{
-              width: 44,
-              height: 44,
+              width: touchTarget,
+              height: touchTarget,
               borderRadius: radius.md,
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: accent ? siam.yellow.DEFAULT : isDark ? 'rgba(21,89,214,0.2)' : siam.blue.tint,
+              // Book is the screen's one conversion action, so its well is the gold.
+              backgroundColor: accent ? siam.yellow.DEFAULT : isDark ? iconWell.dark : iconWell.light,
             }}
           >
             <Icon size={iconSize.md} color={accent ? siam.blue.navy : colors.primary} strokeWidth={2.2} />
@@ -88,10 +90,10 @@ export function QuickActions({ attentionCount = 0 }: { attentionCount?: number }
                   position: 'absolute',
                   top: -4,
                   right: -6,
-                  minWidth: 18,
-                  height: 18,
-                  paddingHorizontal: 4,
-                  borderRadius: 9,
+                  minWidth: 20,
+                  height: 20,
+                  paddingHorizontal: spacing.micro,
+                  borderRadius: radius.full,
                   alignItems: 'center',
                   justifyContent: 'center',
                   backgroundColor: colors.danger,
@@ -99,11 +101,13 @@ export function QuickActions({ attentionCount = 0 }: { attentionCount?: number }
                   borderColor: colors.card,
                 }}
               >
-                <Text style={{ fontSize: 10, fontWeight: '700', color: '#FFFFFF' }}>{badge > 9 ? '9+' : badge}</Text>
+                <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '700', color: surfaces.white }}>
+                  {badge > 9 ? '9+' : badge}
+                </Text>
               </View>
             ) : null}
           </View>
-          <Text numberOfLines={1} style={{ ...textStyles.label, fontSize: 12, color: colors.foreground }}>
+          <Text numberOfLines={2} style={{ ...textStyles.label, textAlign: 'center', color: colors.foreground }}>
             {label}
           </Text>
         </Pressable>
