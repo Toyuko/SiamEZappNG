@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { radius } from '../../lib/theme/tokens';
+import { radius, surfaces, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { selectionHaptic } from '../../lib/haptics';
 
@@ -114,7 +114,7 @@ export function SelectField({ label, placeholder, value, onChange, options, erro
                       setOpen(false);
                     }}
                   >
-                    <Text style={{ color: active ? '#ffffff' : colors.foreground, fontSize: 16 }}>
+                    <Text style={{ ...textStyles.body, color: active ? surfaces.white : colors.foreground }}>
                       {item.label}
                     </Text>
                   </Pressable>

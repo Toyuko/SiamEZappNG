@@ -3,7 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import type { ReactNode } from 'react';
 import { ChevronLeft } from 'lucide-react-native';
 
-import { accentForeground, heroGradient, radius, siam, spacing } from '../../lib/theme/tokens';
+import { accentForeground, heroGradient, iconSize, onHero, radius, siam, spacing, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { Button } from './Button';
 
 export type PageHeaderCta = {
@@ -73,15 +73,15 @@ export function PageHeader({ title, subtitle, badge, onBack, backLabel, rightSlo
             flexDirection: 'row',
             alignItems: 'center',
             alignSelf: 'flex-start',
-            minHeight: 48,
-            minWidth: 48,
+            minHeight: touchTarget,
+            minWidth: touchTarget,
             marginBottom: spacing.stackSm,
             gap: 4,
           }}
         >
-          <ChevronLeft size={22} color="#ffffff" strokeWidth={2.5} />
+          <ChevronLeft size={iconSize.lg} color={onHero.text} strokeWidth={2.5} />
           {backLabel ? (
-            <Text className="text-sm font-semibold" style={{ color: 'rgba(255,255,255,0.95)' }}>
+            <Text style={{ ...textStyles.label, color: onHero.text }}>
               {backLabel}
             </Text>
           ) : null}
@@ -99,17 +99,17 @@ export function PageHeader({ title, subtitle, badge, onBack, backLabel, rightSlo
             marginBottom: spacing.stackMd,
           }}
         >
-          <Text style={{ color: accentForeground, fontSize: 13, fontWeight: '700' }}>{badge}</Text>
+          <Text style={{ ...textStyles.label, fontWeight: '700', color: accentForeground }}>{badge}</Text>
         </View>
       ) : null}
 
       <View className="flex-row items-start justify-between gap-3">
         <View className="min-w-0 flex-1">
-          <Text className="text-3xl font-bold tracking-tight" style={{ color: '#ffffff' }}>
+          <Text style={{ ...textStyles.display, color: onHero.text }}>
             {title}
           </Text>
           {typeof subtitle === 'string' ? (
-            <Text className="mt-2 text-sm leading-5" style={{ color: 'rgba(255,255,255,0.88)' }}>
+            <Text style={{ ...textStyles.body, marginTop: spacing.compact, color: onHero.textMuted }}>
               {subtitle}
             </Text>
           ) : (
@@ -127,9 +127,9 @@ export function PageHeader({ title, subtitle, badge, onBack, backLabel, rightSlo
               variant={primaryCta.variant === 'secondary' ? 'secondary' : 'accent'}
               gradient={primaryCta.variant !== 'secondary'}
               onPress={primaryCta.onPress}
-              textColor={primaryCta.variant === 'secondary' ? '#FFFFFF' : accentForeground}
-              backgroundColor={primaryCta.variant === 'secondary' ? 'rgba(255,255,255,0.12)' : undefined}
-              borderColor={primaryCta.variant === 'secondary' ? 'rgba(255,255,255,0.35)' : undefined}
+              textColor={primaryCta.variant === 'secondary' ? onHero.text : accentForeground}
+              backgroundColor={primaryCta.variant === 'secondary' ? onHero.ghostFill : undefined}
+              borderColor={primaryCta.variant === 'secondary' ? onHero.ghostBorder : undefined}
             />
           ) : null}
           {secondaryCta ? (
@@ -137,9 +137,9 @@ export function PageHeader({ title, subtitle, badge, onBack, backLabel, rightSlo
               label={secondaryCta.label}
               variant="secondary"
               onPress={secondaryCta.onPress}
-              backgroundColor="rgba(255,255,255,0.12)"
-              borderColor="rgba(255,255,255,0.35)"
-              textColor="#FFFFFF"
+              backgroundColor={onHero.ghostFill}
+              borderColor={onHero.ghostBorder}
+              textColor={onHero.text}
             />
           ) : null}
         </View>

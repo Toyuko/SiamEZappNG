@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Text, View } from 'react-native';
 
-import { heroGradient, radius, shadows, spacing } from '../../lib/theme/tokens';
+import { heroGradient, onHero, radius, shadows, spacing, textStyles } from '../../lib/theme/tokens';
 
 type BrandHeaderProps = {
   title: string;
@@ -34,14 +34,14 @@ export function BrandHeader({ title, subtitle }: BrandHeaderProps) {
           width: 110,
           height: 110,
           borderRadius: 55,
-          backgroundColor: 'rgba(21, 89, 214, 0.35)',
+          backgroundColor: onHero.orbLight,
         }}
       />
-      <Text className="text-2xl font-bold tracking-tight" style={{ color: '#FFFFFF' }}>
+      <Text style={{ ...textStyles.title, color: onHero.text }}>
         {title}
       </Text>
       {subtitle ? (
-        <Text className="mt-1.5 text-sm leading-5" style={{ color: 'rgba(255,255,255,0.88)' }}>
+        <Text style={{ ...textStyles.body, marginTop: spacing.micro, color: onHero.textMuted }}>
           {subtitle}
         </Text>
       ) : null}

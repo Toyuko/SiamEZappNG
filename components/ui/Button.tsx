@@ -15,6 +15,7 @@ import {
   goldGradient,
   radius,
   siam,
+  surfaces,
   textStyles,
 } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
@@ -102,7 +103,7 @@ export function Button({
           : colors.card;
   const defaultTextColor =
     variant === 'primary'
-      ? '#ffffff'
+      ? surfaces.white
       : variant === 'accent'
         ? accentForeground
         : variant === 'danger'

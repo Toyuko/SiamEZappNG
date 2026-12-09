@@ -2,7 +2,7 @@ import { Pressable, View } from 'react-native';
 import { Monitor, Moon, MoonStar, Sun, type LucideIcon } from 'lucide-react-native';
 
 import { t } from '../../lib/i18n/i18n';
-import { radius } from '../../lib/theme/tokens';
+import { iconSize, radius, surfaces } from '../../lib/theme/tokens';
 import { useTheme, type ThemeMode } from '../../lib/theme/theme';
 import { useThemeStore } from '../../lib/theme/useThemeStore';
 import { selectionHaptic } from '../../lib/haptics';
@@ -67,7 +67,7 @@ export function ThemePicker() {
               backgroundColor: selected ? colors.primary : pressed ? `${colors.primary}14` : 'transparent',
             })}
           >
-            <OptionIcon size={17} color={selected ? '#ffffff' : colors.muted} strokeWidth={2} />
+            <OptionIcon size={iconSize.md} color={selected ? surfaces.white : colors.muted} strokeWidth={2} />
           </Pressable>
         );
       })}

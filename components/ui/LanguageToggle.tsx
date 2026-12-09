@@ -3,7 +3,7 @@ import { Languages } from 'lucide-react-native';
 
 import type { AppLanguage } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius } from '../../lib/theme/tokens';
+import { radius, surfaces, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { selectionHaptic } from '../../lib/haptics';
 
@@ -56,9 +56,9 @@ export function LanguageToggle() {
           >
             <Text
               style={{
-                fontSize: 13,
+                ...textStyles.label,
                 fontWeight: '700',
-                color: selected ? '#ffffff' : colors.muted,
+                color: selected ? surfaces.white : colors.muted,
               }}
             >
               {label}
