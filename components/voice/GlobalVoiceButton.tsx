@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 import { useVoiceFabLayout } from '../../hooks/use-voice-fab-layout';
 import { t } from '../../lib/i18n/i18n';
 import { motion } from '../../lib/theme/motion';
-import { shadows, siam } from '../../lib/theme/tokens';
+import { iconSize, shadows, siam, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useVoiceFirst } from './VoiceFirstProvider';
 import { VOICE_FAB_RIGHT_INSET, VOICE_FAB_SIZE } from './voice-fab-layout';
@@ -50,7 +50,7 @@ export function GlobalVoiceButton() {
               shadowColor: siam.blue.dark,
             }}
           >
-            <Icon name="mic" size={28} color="#ffffff" accessibilityIgnoresInvertColors />
+            <Icon name="mic" size={iconSize.xl} color={surfaces.white} accessibilityIgnoresInvertColors />
           </View>
         )}
       </Pressable>

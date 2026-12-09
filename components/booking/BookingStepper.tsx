@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { t } from '../../lib/i18n/i18n';
-import { accentForeground, radius, siam, spacing } from '../../lib/theme/tokens';
+import { iconWell, radius, spacing, surfaces, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type BookingStepperProps = {
@@ -15,61 +15,70 @@ const STEPS = [
   { id: 3, labelKey: 'book.steps.confirm' },
 ] as const;
 
+const DOT_SIZE = 26;
+
 /**
- * Capsule progress indicator — yellow active step, compact for the booking header.
+ * Capsule progress indicator for the booking header. Completed and current steps are brand
+ * blue; gold stays reserved for the wizard's Continue / Confirm button.
  */
 export function BookingStepper({ step }: BookingStepperProps) {
   const { colors, isDark } = useTheme();
+  const current = STEPS[step - 1];
+  const idle = isDark ? colors.border : iconWell.light;
 
   return (
     <View
+      accessibilityRole="progressbar"
+      accessibilityLabel={t('book.stepOf', { step, label: t(current.labelKey) })}
+      accessibilityValue={{ min: 1, max: STEPS.length, now: step }}
       style={{
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: spacing.compact,
-        backgroundColor: isDark ? colors.card : '#FFFFFF',
+        backgroundColor: colors.card,
         borderRadius: radius.full,
-        paddingHorizontal: 12,
-        paddingVertical: 10,
+        paddingHorizontal: spacing.small,
+        paddingVertical: spacing.small - 2,
         borderWidth: 1,
-        borderColor: isDark ? colors.border : 'rgba(255,255,255,0.65)',
+        borderColor: colors.border,
       }}
     >
       {STEPS.map((item, index) => {
         const active = item.id === step;
         const done = item.id < step;
+        const reached = active || done;
         const showLine = index < STEPS.length - 1;
 
         return (
-          <View key={item.id} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
+          <View
+            key={item.id}
+            importantForAccessibility="no-hide-descendants"
+            accessibilityElementsHidden
+            style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.compact - 2, flexShrink: 1 }}>
               <View
                 style={{
-                  width: 26,
-                  height: 26,
-                  borderRadius: 13,
+                  width: DOT_SIZE,
+                  height: DOT_SIZE,
+                  borderRadius: DOT_SIZE / 2,
                   alignItems: 'center',
                   justifyContent: 'center',
-                  backgroundColor: active || done ? siam.yellow.DEFAULT : isDark ? colors.border : '#E8EEF9',
+                  backgroundColor: reached ? colors.primary : idle,
                 }}
               >
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: '700',
-                    color: active || done ? accentForeground : colors.muted,
-                  }}
-                >
+                <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '700', color: reached ? surfaces.white : colors.muted }}>
                   {item.id}
                 </Text>
               </View>
               <Text
                 numberOfLines={1}
+                maxFontSizeMultiplier={1.4}
                 style={{
-                  fontSize: 12,
+                  ...textStyles.caption,
                   fontWeight: active ? '700' : '600',
-                  color: active ? accentForeground : done ? siam.blue.navy : colors.muted,
+                  color: reached ? colors.foreground : colors.muted,
                   flexShrink: 1,
                 }}
               >
@@ -81,9 +90,9 @@ export function BookingStepper({ step }: BookingStepperProps) {
                 style={{
                   flex: 1,
                   height: 3,
-                  marginHorizontal: 6,
-                  borderRadius: 2,
-                  backgroundColor: done || active ? siam.yellow.DEFAULT : isDark ? colors.border : '#E8EEF9',
+                  marginHorizontal: spacing.compact - 2,
+                  borderRadius: radius.full,
+                  backgroundColor: done ? colors.primary : idle,
                 }}
               />
             ) : null}

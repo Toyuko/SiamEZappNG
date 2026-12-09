@@ -17,27 +17,30 @@ import { trackFunnel } from '../../lib/analytics/funnel';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { motion } from '../../lib/theme/motion';
-import { radius, shadows, siam, spacing } from '../../lib/theme/tokens';
+import { accentHues, elevation, iconSize, iconWell, radius, siam, spacing, surfaces, textStyles, touchTarget, type AccentHue } from '../../lib/theme/tokens';
+import { EmptyState } from '../ui/empty-state';
+import { SearchX } from 'lucide-react-native';
 import { useTheme } from '../../lib/theme/theme';
 import { Icon } from '../ui/Icon';
 import { selectionHaptic } from '../../lib/haptics';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
-const SERVICE_ACCENTS: Record<string, string> = {
-  'marriage-registration': '#E11D48',
-  'translation-services': '#7C3AED',
-  'basic-translation-fixed-price': '#7C3AED',
-  'driver-license': '#EA580C',
-  'police-clearance': '#0647C7',
-  'visa-services': '#0284C7',
-  'construction-handyman': '#16A34A',
-  'real-estate-services': '#DB2777',
-  'car-motorbike-finding-selling': '#0D9488',
-  'vehicle-registration': '#7C3AED',
-  'transportation-services': '#0891B2',
-  'private-driver-service': '#2563EB',
-  'event-planning-venue-services': '#C026D3',
+/** Per-service icon tile hue; services not listed use the brand blue. */
+const SERVICE_HUES: Record<string, AccentHue> = {
+  'marriage-registration': 'rose',
+  'translation-services': 'violet',
+  'basic-translation-fixed-price': 'violet',
+  'driver-license': 'orange',
+  'police-clearance': 'royal',
+  'visa-services': 'sky',
+  'construction-handyman': 'green',
+  'real-estate-services': 'pink',
+  'car-motorbike-finding-selling': 'teal',
+  'vehicle-registration': 'violet',
+  'transportation-services': 'cyan',
+  'private-driver-service': 'indigo',
+  'event-planning-venue-services': 'fuchsia',
 };
 
 type BookingServicePickerProps = {
@@ -56,7 +59,8 @@ function ServicePickCard({
   const language = useLanguageStore((s) => s.language);
   const title = getServiceTitle(service, language);
   const description = getServiceDescription(service, language);
-  const accent = SERVICE_ACCENTS[service.slug] ?? siam.blue.DEFAULT;
+  const hue = SERVICE_HUES[service.slug];
+  const accent = hue ? accentHues[hue] : siam.blue.DEFAULT;
   const posterUrl = getServicePosterImageUrl(service.slug);
   const [posterFailed, setPosterFailed] = useState(false);
   const scale = useSharedValue(1);
@@ -82,16 +86,15 @@ function ServicePickCard({
         {
           flexDirection: 'row',
           alignItems: 'center',
-          gap: 12,
+          gap: spacing.small,
           minHeight: 88,
-          paddingVertical: 12,
-          paddingHorizontal: 12,
+          padding: spacing.small,
           borderRadius: radius.xl,
           borderWidth: 1,
           borderColor: colors.border,
-          backgroundColor: isDark ? colors.card : '#FFFFFF',
-          ...shadows.cardLight,
+          backgroundColor: colors.card,
         },
+        isDark ? null : elevation.raised,
       ]}
     >
       <View
@@ -104,14 +107,15 @@ function ServicePickCard({
           backgroundColor: accent,
         }}
       >
-        <Icon name={service.icon} size={22} color="#FFFFFF" />
+        <Icon name={service.icon} size={iconSize.lg} color={surfaces.white} />
       </View>
 
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text className="text-[16px] font-bold" numberOfLines={1} style={{ color: colors.foreground }}>
+        {/* Title wraps (Thai); only the description is clipped. */}
+        <Text style={{ ...textStyles.bodyStrong, color: colors.foreground }}>
           {title}
         </Text>
-        <Text className="mt-1 text-sm leading-5" numberOfLines={2} style={{ color: colors.muted }}>
+        <Text numberOfLines={2} style={{ ...textStyles.caption, marginTop: spacing.micro, color: colors.muted }}>
           {description}
         </Text>
       </View>
@@ -119,7 +123,8 @@ function ServicePickCard({
       {!posterFailed ? (
         <Image
           source={{ uri: posterUrl }}
-          style={{ width: 56, height: 56, borderRadius: radius.md, backgroundColor: siam.blue.tint }}
+          style={{ width: 56, height: 56, borderRadius: radius.md, backgroundColor: isDark ? iconWell.dark : iconWell.light }}
+          accessible={false}
           onError={() => setPosterFailed(true)}
         />
       ) : null}
@@ -128,13 +133,13 @@ function ServicePickCard({
         style={{
           width: 34,
           height: 34,
-          borderRadius: 17,
+          borderRadius: radius.full,
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : siam.blue.tint,
+          backgroundColor: isDark ? iconWell.dark : iconWell.light,
         }}
       >
-        <Icon name="chevron-forward" size={18} color={siam.blue.DEFAULT} />
+        <Icon name="chevron-forward" size={iconSize.md} color={colors.primary} />
       </View>
     </AnimatedPressable>
   );
@@ -170,12 +175,12 @@ export function BookingServicePicker({ services, onSelect }: BookingServicePicke
     <View style={{ gap: spacing.stackMd }}>
       <View className="flex-row items-center justify-between gap-3">
         <View className="min-w-0 flex-1 flex-row items-center gap-2.5">
-          <View style={{ width: 4, height: 20, borderRadius: 999, backgroundColor: siam.yellow.DEFAULT }} />
+          <View style={{ width: 4, height: 20, borderRadius: radius.full, backgroundColor: siam.yellow.DEFAULT }} />
           <View className="min-w-0 flex-1">
-            <Text className="text-xl font-bold" style={{ color: colors.foreground }}>
+            <Text accessibilityRole="header" style={{ ...textStyles.title, color: colors.foreground }}>
               {t('book.selectServiceTitle')}
             </Text>
-            <Text className="mt-0.5 text-sm" style={{ color: colors.muted }}>
+            <Text style={{ ...textStyles.body, marginTop: 2, color: colors.muted }}>
               {t('book.chooseServiceHint')}
             </Text>
           </View>
@@ -187,46 +192,51 @@ export function BookingServicePicker({ services, onSelect }: BookingServicePicke
           flexDirection: 'row',
           alignItems: 'center',
           minHeight: 48,
-          borderRadius: 16,
+          borderRadius: radius.lg,
           borderWidth: 1,
           borderColor: colors.border,
           backgroundColor: colors.card,
-          paddingHorizontal: 12,
-          gap: 8,
+          paddingHorizontal: spacing.small,
+          gap: spacing.compact,
         }}
       >
-        <Icon name="search" size={18} color={colors.muted} />
+        <Icon name="search" size={iconSize.md} color={colors.muted} />
         <TextInput
           value={query}
           onChangeText={setQuery}
           placeholder={t('services.searchPlaceholder')}
           placeholderTextColor={colors.muted}
           accessibilityLabel={t('services.searchPlaceholder')}
-          style={{ flex: 1, fontSize: 15, color: colors.foreground, paddingVertical: 10 }}
+          style={{ ...textStyles.body, flex: 1, color: colors.foreground, paddingVertical: spacing.small - 2 }}
         />
       </View>
 
-      <View style={{ gap: 10 }}>
+      <View style={{ gap: spacing.small - 2 }}>
         {filtered.map((service) => (
           <ServicePickCard key={service.slug} service={service} onSelect={onSelect} />
         ))}
         {filtered.length === 0 ? (
-          <Text className="py-6 text-center text-sm" style={{ color: colors.muted }}>
-            {t('services.noResults')}
-          </Text>
+          <EmptyState
+            icon={SearchX}
+            label={t('services.noResults')}
+            actionLabel={t('book.notSureAsk')}
+            onAction={() => router.push('/contact')}
+          />
         ) : null}
       </View>
 
       <Pressable
         accessibilityRole="link"
+        accessibilityLabel={t('book.notSureAsk')}
         onPress={() => router.push('/contact')}
         style={({ pressed }) => ({
           alignItems: 'center',
-          paddingVertical: 10,
+          justifyContent: 'center',
+          minHeight: touchTarget,
           opacity: pressed ? 0.75 : 1,
         })}
       >
-        <Text className="text-sm font-semibold" style={{ color: siam.blue.DEFAULT }}>
+        <Text style={{ ...textStyles.bodyStrong, color: colors.primary }}>
           {t('book.notSureAsk')}
         </Text>
       </Pressable>

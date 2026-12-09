@@ -5,6 +5,7 @@ import {
   ActivityIndicator,
   Alert,
   BackHandler,
+  AccessibilityInfo,
   Keyboard,
   KeyboardAvoidingView,
   Linking,
@@ -26,7 +27,7 @@ import { Card } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 import { Section } from '../../components/ui/Section';
 import { SelectField } from '../../components/ui/SelectField';
-import { radius, shadows, siam } from '../../lib/theme/tokens';
+import { elevation, iconSize, iconWell, radius, siam } from '../../lib/theme/tokens';
 import {
   getBookingFieldsForSlug,
   getServiceStartingPriceLine,
@@ -65,7 +66,7 @@ type BookingDraft = {
 
 export default function BookScreen() {
   const router = useRouter();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const language = useLanguageStore((s) => s.language);
   const tabBarHeight = useTabBarHeight();
   const { service, serviceSlug } = useLocalSearchParams<{ service?: string; serviceSlug?: string }>();
@@ -237,6 +238,7 @@ export default function BookScreen() {
     setErrors(nextErrors);
     const ok = Object.keys(nextErrors).length === 0;
     if (!ok) {
+      AccessibilityInfo.announceForAccessibility(Object.values(nextErrors)[0]);
       requestAnimationFrame(() => scrollRef.current?.scrollToEnd({ animated: true }));
     }
     return ok;
@@ -253,6 +255,7 @@ export default function BookScreen() {
     setErrors(nextErrors);
     const ok = Object.keys(nextErrors).length === 0;
     if (!ok) {
+      AccessibilityInfo.announceForAccessibility(Object.values(nextErrors)[0]);
       requestAnimationFrame(() => scrollRef.current?.scrollToEnd({ animated: true }));
     }
     return ok;
@@ -501,7 +504,7 @@ export default function BookScreen() {
                 marginTop: 16,
                 padding: 12,
                 borderRadius: radius.lg,
-                backgroundColor: siam.blue.tint,
+                backgroundColor: isDark ? iconWell.dark : iconWell.light,
                 alignItems: 'center',
               }}
             >
@@ -561,7 +564,7 @@ export default function BookScreen() {
         <Section title={t('book.clientDetails')}>
           <Card shadow="medium">
             <View className="flex-row items-start gap-2.5">
-              <View style={{ width: 4, height: 44, borderRadius: 999, backgroundColor: siam.yellow.DEFAULT }} />
+              <View style={{ width: 4, height: 44, borderRadius: radius.full, backgroundColor: siam.yellow.DEFAULT }} />
               <View className="min-w-0 flex-1">
                 <Text className="text-xs font-semibold uppercase tracking-wide" style={{ color: colors.mutedText }}>
                   {t('book.service')}
@@ -569,7 +572,7 @@ export default function BookScreen() {
                 <Text className="mt-1 text-lg font-bold" style={{ color: colors.foreground }}>
                   {getServiceTitle(selectedService, language)}
                 </Text>
-                <Text className="mt-2 text-base font-semibold" style={{ color: siam.blue.DEFAULT }}>
+                <Text className="mt-2 text-base font-semibold" style={{ color: colors.primary }}>
                   {startingPriceLine}
                 </Text>
                 <Text className="mt-1 text-xs" style={{ color: colors.mutedText }}>
@@ -668,10 +671,10 @@ export default function BookScreen() {
                   borderRadius: radius.md,
                   alignItems: 'center',
                   justifyContent: 'center',
-                  backgroundColor: siam.blue.tint,
+                  backgroundColor: isDark ? iconWell.dark : iconWell.light,
                 }}
               >
-                <Icon name="document-text-outline" size={20} color={siam.blue.DEFAULT} />
+                <Icon name="document-text-outline" size={iconSize.md} color={colors.primary} />
               </View>
               <View className="min-w-0 flex-1">
                 <Text className="font-semibold" style={{ color: colors.foreground }}>
@@ -708,10 +711,10 @@ export default function BookScreen() {
               <View
                 accessibilityRole="progressbar"
                 className="mt-3 flex-row items-center"
-                style={{ gap: 10, padding: 10, borderRadius: radius.md, backgroundColor: siam.blue.tint }}
+                style={{ gap: 10, padding: 10, borderRadius: radius.md, backgroundColor: isDark ? iconWell.dark : iconWell.light }}
               >
-                <ActivityIndicator color={siam.blue.DEFAULT} />
-                <Text numberOfLines={1} className="flex-1 text-sm" style={{ color: siam.blue.navy }}>
+                <ActivityIndicator color={colors.primary} />
+                <Text numberOfLines={1} className="flex-1 text-sm" style={{ color: colors.foreground }}>
                   {t('documents.uploading', { name: capture.uploadingName ?? '' })}
                 </Text>
               </View>
@@ -728,7 +731,7 @@ export default function BookScreen() {
                       paddingVertical: 8,
                       paddingHorizontal: 10,
                       borderRadius: radius.md,
-                      backgroundColor: siam.blue.tint,
+                      backgroundColor: isDark ? iconWell.dark : iconWell.light,
                     }}
                   >
                     <Icon name="checkmark-circle" size={18} color={colors.success} />
@@ -753,7 +756,7 @@ export default function BookScreen() {
           <Text className="text-lg font-bold" style={{ color: colors.foreground }}>
             {getServiceTitle(selectedService, language)}
           </Text>
-          <Text className="mt-2 text-base font-semibold" style={{ color: siam.blue.DEFAULT }}>
+          <Text className="mt-2 text-base font-semibold" style={{ color: colors.primary }}>
             {startingPriceLine}
           </Text>
 
@@ -881,7 +884,7 @@ export default function BookScreen() {
                 borderTopWidth: 1,
                 borderTopColor: colors.border,
                 backgroundColor: colors.card,
-                ...shadows.cardLight,
+                ...elevation.floating,
               }}
             >
               <View className="flex-row gap-2">

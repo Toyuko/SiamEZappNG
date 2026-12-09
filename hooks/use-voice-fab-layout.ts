@@ -18,6 +18,11 @@ function isVoiceFabHidden(segments: string[]): boolean {
     return true;
   }
 
+  // Service detail has a sticky "Book this service" bar the FAB would cover.
+  if (top === 'services' && second === '[slug]') {
+    return true;
+  }
+
   if (top === 'client' && (second === 'chat' || second === 'tracking')) {
     return true;
   }
