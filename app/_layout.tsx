@@ -35,6 +35,7 @@ import { rootStackScreenOptions } from '../lib/navigation/stack-options';
 import { SOFT_LAUNCH_DEFERRED_ROUTES } from '../lib/soft-launch';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
 import { installDefaultFont } from '../lib/theme/install-default-font';
+import { installPressableStyleFix } from '../lib/ui/install-pressable-style-fix';
 import { useTheme } from '../lib/theme/theme';
 import { useAuthStore } from '../store/auth-store';
 
@@ -46,6 +47,8 @@ enableScreens(true);
 
 // Apply Geist as the default font on native (web uses global.css).
 installDefaultFont();
+// Pressable style functions on native — see lib/ui/install-pressable-style-fix.tsx.
+installPressableStyleFix();
 
 function RootNavigator() {
   const router = useRouter();
