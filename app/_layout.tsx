@@ -1,7 +1,7 @@
 import 'react-native-gesture-handler';
 import '../global.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Platform, View } from 'react-native';
+import { View } from 'react-native';
 import { useFonts } from 'expo-font';
 import { Stack, useRouter, useSegments, type Href } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -30,9 +30,11 @@ import { useLanguageStore } from '../lib/i18n/useLanguageStore';
 import { installDefaultFont } from '../lib/theme/install-default-font';
 import { useAuthStore } from '../store/auth-store';
 
-// Work around Android Fabric mount race in some navigation transitions.
-// Keep native screens enabled on iOS for memory and transition performance.
-enableScreens(Platform.OS !== 'android');
+// Native screens on every platform (the library default, stated explicitly). Android had them
+// off to dodge a Fabric "addViewAt … already has a parent" crash on SDK 55. On SDK 58
+// (RN 0.88, react-native-screens 4.31) that crash no longer reproduces on an API 36 emulator,
+// with or without the one-frame redirect deferral below (tested 2026-12-09).
+enableScreens(true);
 
 // Apply Geist as the default font on native (web uses global.css).
 installDefaultFont();
@@ -122,9 +124,9 @@ function RootNavigator() {
     if (!target) {
       return;
     }
-    // Defer one frame. Replacing the route in the same commit that focused a tab crashes
-    // Android Fabric ("addViewAt: … The specified child already has a parent"), e.g. a guest
-    // opening siamez://cases from a link or notification (reproduced on an API 36 emulator).
+    // Defer one frame. On SDK 55, replacing the route in the same commit that focused a tab
+    // crashed Android Fabric ("addViewAt: … The specified child already has a parent"), e.g. a
+    // guest opening siamez://cases. No longer reproducible on SDK 58; kept as a cheap safeguard.
     const frame = requestAnimationFrame(() => router.replace(target as Href));
     return () => cancelAnimationFrame(frame);
   }, [
