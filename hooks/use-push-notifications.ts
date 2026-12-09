@@ -5,7 +5,9 @@ import { useRouter } from 'expo-router';
 
 import { getNotifications } from '../lib/notifications/load-notifications';
 import {
+  ensureNotificationChannels,
   getNotificationJobId,
+  isTestNotification,
   registerPushTokenWithBackend,
 } from '../services/notificationService';
 import { playNotificationSound } from '../lib/audio/play-notification-sound';
@@ -27,6 +29,16 @@ export function usePushNotifications() {
   const accessToken = useAuthStore((state) => state.accessToken);
   const isGuest = useAuthStore((state) => state.isGuest);
   const userRole = useAuthStore((state) => state.userRole);
+
+  // Create the Android channels at launch, signed in or not, so every notification
+  // (including local ones on emulators and dev builds) plays the EZ trumpet.
+  useEffect(() => {
+    ensureNotificationChannels().catch((error: unknown) => {
+      if (typeof __DEV__ !== 'undefined' && __DEV__) {
+        console.warn('[push] Failed to create notification channels', error);
+      }
+    });
+  }, []);
 
   useEffect(() => {
     if (!accessToken || isGuest) {
@@ -59,6 +71,9 @@ export function usePushNotifications() {
         const raw = response.notification.request.content.data;
         const data =
           raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : undefined;
+        if (isTestNotification(data)) {
+          return; // the Profile test notification has nothing to open
+        }
         const jobId = getNotificationJobId(data);
         if (jobId) {
           navigateToJobChat(

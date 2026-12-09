@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
-import { Alert, Linking, ScrollView, Text, View } from 'react-native';
+import { Alert, Linking, Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '../components/ui/Button';
@@ -9,6 +9,7 @@ import { LanguageToggle } from '../components/ui/LanguageToggle';
 import { MenuRow } from '../components/ui/MenuRow';
 import { PageHeader } from '../components/ui/PageHeader';
 import { ThemePicker } from '../components/ui/ThemePicker';
+import { useToast } from '../components/ui/Toast';
 import { VOICE_FAB_SCROLL_EXTRA } from '../components/voice/voice-fab-layout';
 import { publicFreelancerDirectoryHref } from '../features/freelancer/public-directory-route';
 import { isChatwootEnabled, openSupportChat } from '../features/support';
@@ -19,6 +20,7 @@ import { appConfig } from '../lib/config';
 import { t } from '../lib/i18n/i18n';
 import { elevation, radius, siam, spacing, textStyles } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
+import { sendTestNotification } from '../services/notificationService';
 import { useAuthStore } from '../store/auth-store';
 
 const WHATSAPP_URL = 'https://wa.me/66643438768';
@@ -71,6 +73,8 @@ export default function ProfileScreen() {
   const softLaunch = useSoftLaunch();
   const { colors, isDark } = useTheme();
   const [loggingOut, setLoggingOut] = useState(false);
+  const [sendingTest, setSendingTest] = useState(false);
+  const toast = useToast();
   const webBase = appConfig.webBaseUrl.replace(/\/+$/, '');
   const appVersion = Constants.expoConfig?.version ?? '';
 
@@ -110,6 +114,37 @@ export default function ProfileScreen() {
         onPress: () => void openExternal(WHATSAPP_URL, t('profile.contactSupport')),
       },
     ]);
+  };
+
+  const handleTestNotification = async () => {
+    if (sendingTest) {
+      return;
+    }
+    setSendingTest(true);
+    try {
+      const id = await sendTestNotification();
+      if (id) {
+        toast.show({ message: t('notifications.testScheduled'), tone: 'info' });
+      } else if (Platform.OS === 'web') {
+        // Alert.alert is a no-op on react-native-web, so explain with a toast.
+        toast.show({ message: t('notifications.unsupportedWeb'), tone: 'error' });
+      } else {
+        Alert.alert(t('notifications.blockedTitle'), t('notifications.blockedMessage'), [
+          { text: t('common.cancel'), style: 'cancel' },
+          {
+            text: t('notifications.openSettings'),
+            onPress: () => void Linking.openSettings().catch(() => undefined),
+          },
+        ]);
+      }
+    } catch (error) {
+      if (__DEV__) {
+        console.warn('[push] Test notification failed', error);
+      }
+      toast.show({ message: t('notifications.testFailed'), tone: 'error' });
+    } finally {
+      setSendingTest(false);
+    }
   };
 
   const handleLogout = () => {
@@ -228,6 +263,14 @@ export default function ProfileScreen() {
                 title={t('profile.notifications')}
                 subtitle={t('profile.notificationsHint')}
                 onPress={() => void Linking.openSettings().catch(() => undefined)}
+              />
+              <Divider />
+              <MenuRow
+                icon="volume-high-outline"
+                title={t('notifications.sendTest')}
+                subtitle={t('notifications.sendTestHint')}
+                showChevron={false}
+                onPress={() => void handleTestNotification()}
               />
             </Group>
 

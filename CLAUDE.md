@@ -48,3 +48,5 @@ Part of the **SiamEZ platform**: this Expo app is the mobile client; the website
   SiamEZwebNG **`origin/main`**. Before reading backend code, make sure the sibling checkout is up to date with
   `origin/main` (on 2026-12-08 the local copy was 266 commits behind and lacked these routes).
 - When changing a request/response shape, update both repos and note it in both CLAUDE.md files.
+- Expo push payloads must carry `"sound": "ez_trumpet.wav"` and `"channelId": "ez-alerts"` (added 2026-12-09;
+  see README "Push notifications"). Constants live in `lib/notifications/sounds.ts`.

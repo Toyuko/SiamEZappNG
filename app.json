@@ -190,6 +190,7 @@
           "icon": "./assets/android-icon-monochrome.png",
           "color": "#0645B5",
           "sounds": [
+            "./assets/sounds/ez_trumpet.wav",
             "./assets/sounds/ez_notification.wav"
           ]
         }

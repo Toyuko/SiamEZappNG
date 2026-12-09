@@ -1255,7 +1255,18 @@
     "submitFailed": "We could not save your review. Please try again."
   },
   "notifications": {
-    "channelName": "SiamEZ alerts"
+    "channelName": "SiamEZ alerts",
+    "legacyChannelName": "SiamEZ alerts (older)",
+    "testTitle": "SiamEZ 🐘",
+    "testBody": "Did you hear the elephant? That's the SiamEZ alert sound.",
+    "sendTest": "Send test notification",
+    "sendTestHint": "Arrives in 2 seconds with the SiamEZ elephant sound",
+    "testScheduled": "Test notification on its way — lock your phone or leave the app to see the banner.",
+    "blockedTitle": "Notifications are off",
+    "blockedMessage": "Allow notifications for SiamEZ in your device settings to get alerts.",
+    "openSettings": "Open settings",
+    "unsupportedWeb": "Notifications are not supported in the web version. Use the SiamEZ app.",
+    "testFailed": "We could not send the test notification. Please try again."
   },
   "chat": {
     "loading": "Loading conversation…",

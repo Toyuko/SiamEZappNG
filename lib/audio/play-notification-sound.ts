@@ -1,9 +1,9 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 
-/** Filename bundled via `expo-notifications` `sounds` and Android channel config. */
-export const EZ_NOTIFICATION_SOUND = 'ez_notification.wav';
+export { EZ_NOTIFICATION_SOUND } from '../notifications/sounds';
 
-const soundSource = require('../../assets/sounds/ez_notification.wav');
+// Same file the `ez-alerts` channel plays, so in-app cues and pushes sound alike.
+const soundSource = require('../../assets/sounds/ez_trumpet.wav');
 
 let player: AudioPlayer | null = null;
 let audioModeReady = false;
@@ -21,7 +21,7 @@ async function ensureAudioMode() {
 }
 
 /**
- * Plays the short "EZ!" notification cue. Best-effort — never throws.
+ * Plays the short "EZ" elephant trumpet cue. Best-effort — never throws.
  * Safe to call from toast / push receive handlers on any platform.
  */
 export function playNotificationSound() {

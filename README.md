@@ -42,6 +42,24 @@ Production endpoints use the `/api/...` prefix, for example:
 - `GET /api/client/dashboard/overview`, `GET /api/client/cases`
 - `POST /api/users/push-token`, document upload routes under `/api/...`
 
+## Push notifications (EZ elephant sound)
+
+Every SiamEZ notification plays the "EZ" elephant trumpet, `assets/sounds/ez_trumpet.wav`
+(synthesised by `scripts/generate-ez-trumpet.mjs`, so it is ours to ship). On Android it
+plays through the `ez-alerts` channel, which the app creates at launch.
+
+**Backend contract** (SiamEZwebNG): every Expo push message must include
+
+```json
+{ "sound": "ez_trumpet.wav", "channelId": "ez-alerts" }
+```
+
+Android fixes a channel's sound when the channel is created, so without `channelId`
+the push lands on the old `default` channel (older cue) or the system default sound, and
+without `sound` iOS plays the system default. Custom sounds do not play in Expo Go: test
+on a dev build (`npx expo run:android` / `run:ios`) with Profile → Notifications →
+"Send test notification", then leave the app before it fires (about 2 s).
+
 ## Booking
 
 The **Book** tab uses the same booking system as the website: it submits to

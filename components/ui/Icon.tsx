@@ -47,6 +47,7 @@ import {
   Trash2,
   UserRound,
   Users,
+  Volume2,
   Wifi,
   Wrench,
   X,
@@ -124,6 +125,7 @@ const LUCIDE_ICONS = {
   'sparkles-outline': Sparkles,
   'speedometer-outline': Gauge,
   'trash-outline': Trash2,
+  'volume-high-outline': Volume2,
   wifi: Wifi,
 } as const satisfies Record<string, LucideIcon>;
 
