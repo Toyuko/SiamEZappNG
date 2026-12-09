@@ -4,22 +4,22 @@ import { type ReactNode, useState } from 'react';
 import { Alert, Linking, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '../../components/ui/Button';
-import { LanguageToggle } from '../../components/ui/LanguageToggle';
-import { MenuRow } from '../../components/ui/MenuRow';
-import { PageHeader } from '../../components/ui/PageHeader';
-import { ThemePicker } from '../../components/ui/ThemePicker';
-import { VOICE_FAB_SCROLL_EXTRA } from '../../components/voice/voice-fab-layout';
-import { publicFreelancerDirectoryHref } from '../../features/freelancer/public-directory-route';
-import { isChatwootEnabled, openSupportChat } from '../../features/support';
-import { useAuth } from '../../hooks/use-auth';
-import { useSoftLaunch } from '../../hooks/use-soft-launch';
-import { isCorporateRole } from '../../lib/auth/role';
-import { appConfig } from '../../lib/config';
-import { t } from '../../lib/i18n/i18n';
-import { elevation, radius, siam, spacing, textStyles } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
-import { useAuthStore } from '../../store/auth-store';
+import { Button } from '../components/ui/Button';
+import { LanguageToggle } from '../components/ui/LanguageToggle';
+import { MenuRow } from '../components/ui/MenuRow';
+import { PageHeader } from '../components/ui/PageHeader';
+import { ThemePicker } from '../components/ui/ThemePicker';
+import { VOICE_FAB_SCROLL_EXTRA } from '../components/voice/voice-fab-layout';
+import { publicFreelancerDirectoryHref } from '../features/freelancer/public-directory-route';
+import { isChatwootEnabled, openSupportChat } from '../features/support';
+import { useAuth } from '../hooks/use-auth';
+import { useSoftLaunch } from '../hooks/use-soft-launch';
+import { isCorporateRole } from '../lib/auth/role';
+import { appConfig } from '../lib/config';
+import { t } from '../lib/i18n/i18n';
+import { elevation, radius, siam, spacing, textStyles } from '../lib/theme/tokens';
+import { useTheme } from '../lib/theme/theme';
+import { useAuthStore } from '../store/auth-store';
 
 const WHATSAPP_URL = 'https://wa.me/66643438768';
 
@@ -94,7 +94,7 @@ export default function ProfileScreen() {
       void openSupportChat({ source: 'profile', service: 'general' });
       return;
     }
-    router.push('/(tabs)/contact');
+    router.push('/contact');
   };
 
   const handleDeleteAccount = () => {
@@ -213,7 +213,7 @@ export default function ProfileScreen() {
             <Group title={t('profile.groupActivity')}>
               <MenuRow icon="briefcase-outline" title={t('cases.title')} subtitle={t('profile.casesHint')} onPress={() => router.push('/(tabs)/cases')} />
               <Divider />
-              <MenuRow icon="document-text-outline" title={t('documents.title')} subtitle={t('profile.documentsHint')} onPress={() => router.push('/(tabs)/documents')} />
+              <MenuRow icon="document-text-outline" title={t('documents.title')} subtitle={t('profile.documentsHint')} onPress={() => router.push('/documents')} />
               <Divider />
               <MenuRow icon="calendar-outline" title={t('home.bookService')} subtitle={t('book.selectServiceSubtitle')} onPress={() => router.push('/(tabs)/book')} />
             </Group>
@@ -268,7 +268,7 @@ export default function ProfileScreen() {
               ) : null}
               <MenuRow icon="logo-whatsapp" title={t('profile.whatsapp')} onPress={() => void openExternal(WHATSAPP_URL, 'WhatsApp')} />
               <Divider />
-              <MenuRow icon="mail-outline" title={t('profile.contactSupport')} onPress={() => router.push('/(tabs)/contact')} />
+              <MenuRow icon="mail-outline" title={t('profile.contactSupport')} onPress={() => router.push('/contact')} />
               <Divider />
               <MenuRow
                 icon="shield-checkmark-outline"

@@ -21,7 +21,7 @@ export function HomeHeader({ attentionCount = 0 }: { attentionCount?: number }) 
 
   const openProfile = () => {
     if (isMember) {
-      router.push('/(tabs)/profile');
+      router.push('/profile');
       return;
     }
     router.push('/(tabs)/account');
@@ -32,7 +32,7 @@ export function HomeHeader({ attentionCount = 0 }: { attentionCount?: number }) 
       router.push('/(tabs)/cases');
       return;
     }
-    router.push('/(tabs)/contact');
+    router.push('/contact');
   };
 
   return (

@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { radius } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { selectionHaptic } from '../../lib/haptics';
 
 export type SelectOption = { value: string; label: string };
 
@@ -108,6 +109,7 @@ export function SelectField({ label, placeholder, value, onChange, options, erro
                     accessibilityLabel={item.label}
                     accessibilityState={{ selected: active }}
                     onPress={() => {
+                      selectionHaptic();
                       onChange(item.value);
                       setOpen(false);
                     }}

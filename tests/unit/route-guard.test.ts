@@ -24,8 +24,12 @@ describe('resolveRouteRedirect', () => {
   });
 
   it('sends guests to login from member-only tabs (the deep-link crash path)', () => {
-    for (const tab of ['cases', 'documents', 'profile', 'dashboard', 'corporate']) {
+    for (const tab of ['cases', 'corporate']) {
       expect(guest(['(tabs)', tab])).toBe('/(auth)/login');
+    }
+    // Moved out of (tabs) in Phase 3; still member-only.
+    for (const route of ['documents', 'profile', 'dashboard', 'goals', 'saved', 'seller']) {
+      expect(guest([route])).toBe('/(auth)/login');
     }
     expect(guest(['cases', '[id]'])).toBe('/(auth)/login');
   });
@@ -37,14 +41,14 @@ describe('resolveRouteRedirect', () => {
   });
 
   it('hides soft-launch deferred routes but allows the freelancer directory', () => {
-    expect(member(['(tabs)', 'goals'])).toBe('/(tabs)/home');
-    expect(member(['(tabs)', 'freelancers'])).toBeNull();
-    expect(member(['(tabs)', 'goals'], { softLaunch: { ...base.softLaunch, enabled: false } })).toBeNull();
+    expect(member(['goals'])).toBe('/(tabs)/home');
+    expect(member(['freelancers'])).toBeNull();
+    expect(member(['goals'], { softLaunch: { ...base.softLaunch, enabled: false } })).toBeNull();
   });
 
   it('keeps members out of the wrong role portals', () => {
-    expect(member(['(tabs)', 'freelancer'])).toBe('/(tabs)/dashboard');
-    expect(member(['(tabs)', 'corporate'])).toBe('/(tabs)/dashboard');
+    expect(member(['(tabs)', 'freelancer'])).toBe('/dashboard');
+    expect(member(['(tabs)', 'corporate'])).toBe('/dashboard');
     expect(member(['(tabs)', 'corporate'], { userRole: 'freelancer', isFreelancer: true })).toBe(
       '/(tabs)/freelancer',
     );
@@ -57,6 +61,17 @@ describe('resolveRouteRedirect', () => {
     expect(member(['(auth)', 'login'])).toBe('/(tabs)/home');
     expect(member(['(auth)', 'login'], { isFreelancer: true })).toBe('/(tabs)/freelancer');
     expect(member(['(auth)', 'login'], { isCorporate: true })).toBe('/(tabs)/corporate');
+  });
+
+  it('sends users who open a tab outside their bar to its equivalent', () => {
+    const freelancer = { userRole: 'freelancer', isFreelancer: true };
+    const corporate = { userRole: 'corporate', isCorporate: true };
+    expect(member(['(tabs)', 'services'], freelancer)).toBe('/all-services');
+    expect(member(['(tabs)', 'account'])).toBe('/profile');
+    expect(member(['(tabs)', 'home'], corporate)).toBe('/(tabs)/corporate');
+    expect(member(['(tabs)', 'more'], corporate)).toBe('/(tabs)/corporate');
+    expect(guest(['(tabs)', 'account'])).toBeNull();
+    expect(member(['(tabs)', 'services'])).toBeNull();
   });
 
   it('leaves members on their own routes', () => {

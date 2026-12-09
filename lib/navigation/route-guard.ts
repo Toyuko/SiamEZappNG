@@ -1,3 +1,5 @@
+import { isTabRoute, offBarTabRedirect, tabAudience } from './tab-config';
+
 /**
  * Pure route-guard decision for the root navigator (`app/_layout.tsx`).
  *
@@ -22,20 +24,24 @@ export type RouteGuardInput = {
   deferredRoutes: ReadonlySet<string>;
 };
 
-/** Routes a guest may not open; they are sent to login. */
-const SENSITIVE_TOP_LEVEL = new Set(['cases', 'client', 'documents', 'dashboard', 'payments', 'freelancer']);
-
-const SENSITIVE_TABS = new Set([
-  'dashboard',
+/**
+ * Routes a guest may not open; they are sent to login. Matched both as a top-level route
+ * (`/documents`) and as a tab (`/(tabs)/cases`): since Phase 3 only real tabs live under
+ * `(tabs)`, and the rest are root stack screens.
+ */
+const SENSITIVE_ROUTES = new Set([
   'cases',
+  'client',
   'documents',
+  'dashboard',
+  'payments',
+  'freelancer',
   'goals',
   'life-events',
   'saved',
   'workflows',
   'seller',
   'profile',
-  'freelancer',
 ]);
 
 const CORPORATE_TABS = new Set(['corporate', 'corporate-jobs', 'corporate-ads', 'corporate-profile']);
@@ -50,7 +56,7 @@ export function resolveRouteRedirect(input: RouteGuardInput): string | null {
   // Matches the second segment under any top-level route, as the original inline guard did.
   const isCorporateTab = CORPORATE_TABS.has(tabRoute);
   const isSensitiveRoute =
-    SENSITIVE_TOP_LEVEL.has(topLevel) || (inTabs && (SENSITIVE_TABS.has(tabRoute) || isCorporateTab));
+    SENSITIVE_ROUTES.has(topLevel) || (inTabs && (SENSITIVE_ROUTES.has(tabRoute) || isCorporateTab));
   const isAuthenticated = Boolean(accessToken) && !isGuest;
   const hitsDeferredRoute = deferredRoutes.has(topLevel) || (inTabs && deferredRoutes.has(tabRoute));
   const freelancersAllowed =
@@ -68,13 +74,18 @@ export function resolveRouteRedirect(input: RouteGuardInput): string | null {
     return '/(tabs)/home';
   }
   if (isAuthenticated && userRole === 'client' && isFreelancerRoute) {
-    return '/(tabs)/dashboard';
+    return '/dashboard';
   }
   if (isAuthenticated && !isCorporate && isCorporateTab) {
-    return isFreelancer ? '/(tabs)/freelancer' : '/(tabs)/dashboard';
+    return isFreelancer ? '/(tabs)/freelancer' : '/dashboard';
   }
   if (isAuthenticated && isCorporate && isFreelancerRoute) {
     return '/(tabs)/corporate';
+  }
+  if (inTabs && isTabRoute(tabRoute)) {
+    // A tab outside this audience's bar is not registered with the native tab navigator.
+    const offBar = offBarTabRedirect(tabAudience({ isGuest, isCorporate, isFreelancer }), tabRoute);
+    if (offBar) return offBar;
   }
   if (isAuthenticated && inAuthGroup) {
     if (isCorporate) return '/(tabs)/corporate';

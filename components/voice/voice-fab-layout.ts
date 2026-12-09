@@ -1,12 +1,21 @@
+import { isLiquidGlassAvailable } from 'expo-glass-effect';
+import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { spacing } from '../../lib/theme/tokens';
 
 /**
- * Tab bar content height excluding system bottom inset.
- * Must match the base height in `app/(tabs)/_layout.tsx` (before `insets.bottom`).
+ * Tab bar height excluding the bottom safe-area inset, per platform:
+ * - iOS: UITabBar is 49 pt; the iOS 26 Liquid Glass bar floats and is taller (62 pt, not yet
+ *   measured on a device — see the Phase 3 checkpoint).
+ * - Android: Material 3 bottom navigation is 80 dp.
+ * - Web: the JS tab bar in `app/(tabs)/_layout.web.tsx`, which sets this height itself.
  */
-export const VOICE_FAB_TAB_BAR_HEIGHT = 78;
+export const VOICE_FAB_TAB_BAR_HEIGHT: number = Platform.select({
+  ios: Platform.OS === 'ios' && isLiquidGlassAvailable() ? 62 : 49,
+  android: 80,
+  default: 78,
+});
 
 /** Inner bottom padding inside the tab bar (before safe-area inset). */
 export const TAB_BAR_PADDING_BOTTOM = 12;
@@ -27,7 +36,7 @@ export const VOICE_FAB_RIGHT_INSET = spacing.screenPaddingX;
 export const VOICE_FAB_SCROLL_EXTRA = VOICE_FAB_SIZE + VOICE_FAB_MARGIN_ABOVE_TAB + 8;
 
 /**
- * Full height of the tab bar set in `app/(tabs)/_layout.tsx`, including the bottom safe-area inset.
+ * Full height of the tab bar, including the bottom safe-area inset.
  * Replaces `useBottomTabBarHeight` from `@react-navigation/bottom-tabs`, which expo-router no longer
  * depends on as of Expo SDK 56.
  */

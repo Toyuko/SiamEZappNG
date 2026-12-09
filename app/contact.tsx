@@ -3,18 +3,18 @@ import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
-import { VOICE_FAB_SCROLL_EXTRA } from '../../components/voice/voice-fab-layout';
-import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
-import { FadeInView } from '../../components/ui/FadeInView';
-import { Input } from '../../components/ui/Input';
-import { PageHeader } from '../../components/ui/PageHeader';
-import { Section } from '../../components/ui/Section';
-import { SupportChatButton, isChatwootEnabled } from '../../features/support';
-import { t } from '../../lib/i18n/i18n';
-import { radius, spacing } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
-import { Icon, type IconName } from '../../components/ui/Icon';
+import { VOICE_FAB_SCROLL_EXTRA } from '../components/voice/voice-fab-layout';
+import { Button } from '../components/ui/Button';
+import { Card } from '../components/ui/Card';
+import { FadeInView } from '../components/ui/FadeInView';
+import { Input } from '../components/ui/Input';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Section } from '../components/ui/Section';
+import { SupportChatButton, isChatwootEnabled } from '../features/support';
+import { t } from '../lib/i18n/i18n';
+import { radius, spacing } from '../lib/theme/tokens';
+import { useTheme } from '../lib/theme/theme';
+import { Icon, type IconName } from '../components/ui/Icon';
 
 type ContactRowProps = {
   icon: IconName;

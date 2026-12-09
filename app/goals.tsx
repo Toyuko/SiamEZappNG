@@ -2,20 +2,20 @@ import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
-import { ErrorState } from '../../components/ui/error-state';
-import { Input } from '../../components/ui/Input';
-import { LoadingState } from '../../components/ui/loading-state';
-import { PageHeader } from '../../components/ui/PageHeader';
+import { Button } from '../components/ui/Button';
+import { Card } from '../components/ui/Card';
+import { ErrorState } from '../components/ui/error-state';
+import { Input } from '../components/ui/Input';
+import { LoadingState } from '../components/ui/loading-state';
+import { PageHeader } from '../components/ui/PageHeader';
 import {
   useCreateGoal,
   useDeleteGoal,
   useGoals,
   useUpdateGoalStatus,
-} from '../../hooks/use-goals';
-import { spacing } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
+} from '../hooks/use-goals';
+import { spacing } from '../lib/theme/tokens';
+import { useTheme } from '../lib/theme/theme';
 
 export default function GoalsScreen() {
   const { colors } = useTheme();

@@ -22,7 +22,7 @@ describe('publicFreelancerDirectoryHref', () => {
         isFreelancer: false,
         isCorporate: false,
       }),
-    ).toBe('/(tabs)/freelancers');
+    ).toBe('/freelancers');
   });
 
   it('keeps the stack screen for freelancer and company accounts', () => {

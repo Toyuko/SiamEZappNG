@@ -48,7 +48,7 @@ export default function FreelancerScreen() {
     }
     // Only redirect confirmed clients — avoid racing bootstrap before role is hydrated.
     if (userRole === 'client') {
-      router.replace('/(tabs)/dashboard');
+      router.replace('/dashboard');
     }
   }, [accessToken, isGuest, router, userRole]);
 

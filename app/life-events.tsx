@@ -3,23 +3,23 @@ import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
-import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
-import { ErrorState } from '../../components/ui/error-state';
-import { LoadingState } from '../../components/ui/loading-state';
-import { PageHeader } from '../../components/ui/PageHeader';
-import { Section } from '../../components/ui/Section';
+import { Button } from '../components/ui/Button';
+import { Card } from '../components/ui/Card';
+import { ErrorState } from '../components/ui/error-state';
+import { LoadingState } from '../components/ui/loading-state';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Section } from '../components/ui/Section';
 import {
   useLifeEventRuns,
   useLifeEventsCatalog,
   useStartLifeEvent,
   useUpdateLifeEventRunStatus,
   useUpdateLifeEventStep,
-} from '../../hooks/use-life-events';
-import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { spacing } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
-import type { LifeEventRun } from '../../features/life-events/life-events.types';
+} from '../hooks/use-life-events';
+import { useLanguageStore } from '../lib/i18n/useLanguageStore';
+import { spacing } from '../lib/theme/tokens';
+import { useTheme } from '../lib/theme/theme';
+import type { LifeEventRun } from '../features/life-events/life-events.types';
 
 function progressPercent(run: LifeEventRun) {
   const total = run.lifeEvent.steps.length || 1;
@@ -236,7 +236,7 @@ export default function LifeEventsScreen() {
         <Button
           label="View goals"
           variant="secondary"
-          onPress={() => router.push('/(tabs)/goals')}
+          onPress={() => router.push('/goals')}
         />
       </ScrollView>
     </SafeAreaView>

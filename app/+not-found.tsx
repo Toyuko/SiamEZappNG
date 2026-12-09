@@ -43,7 +43,7 @@ export default function NotFoundScreen() {
               <Button
                 label={t('tabs.contact')}
                 variant="secondary"
-                onPress={() => router.replace('/(tabs)/contact')}
+                onPress={() => router.replace('/contact')}
               />
             </View>
           </Card>

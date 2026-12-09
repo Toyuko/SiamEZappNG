@@ -5,6 +5,7 @@ import type { AppLanguage } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { radius } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { selectionHaptic } from '../../lib/haptics';
 
 const LANGS: { code: AppLanguage; label: string }[] = [
   { code: 'en', label: 'EN' },
@@ -37,7 +38,10 @@ export function LanguageToggle() {
         return (
           <Pressable
             key={code}
-            onPress={() => setLanguage(code)}
+            onPress={() => {
+              selectionHaptic();
+              setLanguage(code);
+            }}
             accessibilityRole="button"
             accessibilityState={{ selected }}
             style={{

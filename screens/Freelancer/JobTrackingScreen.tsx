@@ -56,7 +56,7 @@ export function JobTrackingScreen({ jobId }: JobTrackingScreenProps) {
       return;
     }
     if (userRole === 'client') {
-      router.replace('/(tabs)/dashboard');
+      router.replace('/dashboard');
     }
   }, [accessToken, isGuest, router, userRole]);
 

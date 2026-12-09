@@ -2,26 +2,26 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
-import { Card } from '../../components/ui/Card';
-import { ErrorState } from '../../components/ui/error-state';
-import { LoadingState } from '../../components/ui/loading-state';
-import { MetricCard } from '../../components/ui/metric-card';
-import { PageHeader } from '../../components/ui/PageHeader';
-import { Section } from '../../components/ui/Section';
-import { TrustStats } from '../../components/ui/TrustStats';
-import { useCases } from '../../hooks/use-cases';
-import { useDashboard } from '../../hooks/use-dashboard';
-import { useGoals } from '../../hooks/use-goals';
-import { useLifeEventRuns } from '../../hooks/use-life-events';
-import { useMarketplaceEngagement } from '../../hooks/use-marketplace-engagement';
-import { useRecommendations } from '../../hooks/use-recommendations';
-import { publicFreelancerDirectoryHref } from '../../features/freelancer/public-directory-route';
-import { useSoftLaunch } from '../../hooks/use-soft-launch';
-import { isCorporateRole } from '../../lib/auth/role';
-import { useAuthStore } from '../../store/auth-store';
-import { t } from '../../lib/i18n/i18n';
-import { spacing } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
+import { Card } from '../components/ui/Card';
+import { ErrorState } from '../components/ui/error-state';
+import { LoadingState } from '../components/ui/loading-state';
+import { MetricCard } from '../components/ui/metric-card';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Section } from '../components/ui/Section';
+import { TrustStats } from '../components/ui/TrustStats';
+import { useCases } from '../hooks/use-cases';
+import { useDashboard } from '../hooks/use-dashboard';
+import { useGoals } from '../hooks/use-goals';
+import { useLifeEventRuns } from '../hooks/use-life-events';
+import { useMarketplaceEngagement } from '../hooks/use-marketplace-engagement';
+import { useRecommendations } from '../hooks/use-recommendations';
+import { publicFreelancerDirectoryHref } from '../features/freelancer/public-directory-route';
+import { useSoftLaunch } from '../hooks/use-soft-launch';
+import { isCorporateRole } from '../lib/auth/role';
+import { useAuthStore } from '../store/auth-store';
+import { t } from '../lib/i18n/i18n';
+import { spacing } from '../lib/theme/tokens';
+import { useTheme } from '../lib/theme/theme';
 
 function toArray<T>(value: unknown): T[] {
   if (Array.isArray(value)) {
@@ -94,7 +94,7 @@ export default function DashboardScreen() {
           subtitle={softLaunch.enabled ? t('dashboard.softLaunchSubtitle') : t('dashboard.fullSubtitle')}
           primaryCta={
             softLaunch.enabled
-              ? { label: t('dashboard.askSiamez'), onPress: () => router.push('/(tabs)/concierge') }
+              ? { label: t('dashboard.askSiamez'), onPress: () => router.push('/concierge') }
               : { label: t('cta.bookNow'), onPress: () => router.push('/(tabs)/book') }
           }
         />
@@ -121,7 +121,7 @@ export default function DashboardScreen() {
           <Card>
             <View className="gap-2">
               {[
-                { label: t('dashboard.askSiamez'), path: '/(tabs)/concierge' as const, meta: 'Concierge', softLaunch: true },
+                { label: t('dashboard.askSiamez'), path: '/concierge' as const, meta: 'Concierge', softLaunch: true },
                 {
                   label: t('freelancer.publicProfile.directory.title'),
                   path: freelancersHref,
@@ -129,40 +129,40 @@ export default function DashboardScreen() {
                   softLaunch: true,
                   requiresFreelancers: true,
                 },
-                { label: 'Search', path: '/(tabs)/search' as const, meta: 'Unified', softLaunch: true },
+                { label: 'Search', path: '/search' as const, meta: 'Unified', softLaunch: true },
                 {
                   label: 'Goals',
-                  path: '/(tabs)/goals' as const,
+                  path: '/goals' as const,
                   meta: `${activeGoals} active`,
                   softLaunch: false,
                 },
                 {
                   label: 'Life Events',
-                  path: '/(tabs)/life-events' as const,
+                  path: '/life-events' as const,
                   meta: `${activeLifeEvents} in progress`,
                   softLaunch: false,
                 },
                 {
                   label: 'Workflows',
-                  path: '/(tabs)/workflows' as const,
+                  path: '/workflows' as const,
                   meta: 'Templates & runs',
                   softLaunch: false,
                 },
                 {
                   label: 'Saved & Compare',
-                  path: '/(tabs)/saved' as const,
+                  path: '/saved' as const,
                   meta: `${savedCount} saved`,
                   softLaunch: false,
                 },
                 {
                   label: 'Seller hub',
-                  path: '/(tabs)/seller' as const,
+                  path: '/seller' as const,
                   meta: 'Views & enquiries',
                   softLaunch: true,
                 },
                 {
                   label: t('documents.title'),
-                  path: '/(tabs)/documents' as const,
+                  path: '/documents' as const,
                   meta: 'Files & uploads',
                   softLaunch: true,
                 },

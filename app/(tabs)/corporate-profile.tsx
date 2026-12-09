@@ -32,7 +32,7 @@ export default function CorporateProfileTabScreen() {
       return;
     }
     if (userRole && !isCorporate) {
-      router.replace(userRole === 'freelancer' ? '/(tabs)/freelancer' : '/(tabs)/dashboard');
+      router.replace(userRole === 'freelancer' ? '/(tabs)/freelancer' : '/dashboard');
     }
   }, [accessToken, isCorporate, isGuest, router, userRole]);
 
@@ -93,7 +93,7 @@ export default function CorporateProfileTabScreen() {
           </Pressable>
           <View className="my-2 h-px" style={{ backgroundColor: colors.border }} />
           <Pressable
-            onPress={() => router.push('/(tabs)/profile')}
+            onPress={() => router.push('/profile')}
             className="flex-row items-center justify-between py-2"
           >
             <View className="flex-row items-center gap-2">

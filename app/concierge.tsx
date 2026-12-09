@@ -9,20 +9,20 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { useTabBarHeight } from '../../components/voice/voice-fab-layout';
+import { useTabBarHeight } from '../components/voice/voice-fab-layout';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
-import { PageHeader } from '../../components/ui/PageHeader';
+import { PageHeader } from '../components/ui/PageHeader';
 import {
   sendConciergeMessage,
   type ConciergeDeepLink,
   type ConciergeHistoryItem,
   type ConciergeServiceRecommendation,
-} from '../../features/concierge/concierge.api';
-import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { spacing } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
+} from '../features/concierge/concierge.api';
+import { useLanguageStore } from '../lib/i18n/useLanguageStore';
+import { spacing } from '../lib/theme/tokens';
+import { useTheme } from '../lib/theme/theme';
 
 type ChatBubble = {
   id: string;
@@ -65,7 +65,7 @@ function openDeepLink(router: ReturnType<typeof useRouter>, href: string) {
     return;
   }
   if (path.includes('life-event') || path.includes('goals')) {
-    router.push('/(tabs)/life-events');
+    router.push('/life-events');
     return;
   }
   router.push('/(tabs)/services');

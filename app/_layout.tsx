@@ -31,9 +31,11 @@ import { useAutoUpdate } from '../hooks/useAutoUpdate';
 import { trackFunnel } from '../lib/analytics/funnel';
 import { isCorporateRole } from '../lib/auth/role';
 import { resolveRouteRedirect } from '../lib/navigation/route-guard';
+import { rootStackScreenOptions } from '../lib/navigation/stack-options';
 import { SOFT_LAUNCH_DEFERRED_ROUTES } from '../lib/soft-launch';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
 import { installDefaultFont } from '../lib/theme/install-default-font';
+import { useTheme } from '../lib/theme/theme';
 import { useAuthStore } from '../store/auth-store';
 
 // Native screens on every platform (the library default, stated explicitly). Android had them
@@ -50,6 +52,8 @@ function RootNavigator() {
   const segments = useSegments();
   const softLaunch = useSoftLaunch();
   const language = useLanguageStore((state) => state.language);
+  const { colors } = useTheme();
+  const stackOptions = useMemo(() => rootStackScreenOptions(colors, language), [colors, language]);
   const { bootstrapSession } = useAuth();
   const accessToken = useAuthStore((state) => state.accessToken);
   const isGuest = useAuthStore((state) => state.isGuest);
@@ -167,7 +171,7 @@ function RootNavigator() {
           Keying the navigator remounts screens in the new language; React Navigation
           keeps navigation state in the container, so the user stays on the same route.
         */}
-        <Stack key={language} screenOptions={{ headerShown: false }} />
+        <Stack key={language} screenOptions={stackOptions} />
         {!launchComplete ? (
           <LaunchAnimation ready={isReady} variant={launchVariant} onComplete={handleLaunchComplete} />
         ) : null}

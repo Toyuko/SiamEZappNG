@@ -3,19 +3,19 @@ import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
-import { ErrorState } from '../../components/ui/error-state';
-import { LoadingState } from '../../components/ui/loading-state';
-import { MetricCard } from '../../components/ui/metric-card';
-import { PageHeader } from '../../components/ui/PageHeader';
-import { Section } from '../../components/ui/Section';
+import { Button } from '../components/ui/Button';
+import { Card } from '../components/ui/Card';
+import { ErrorState } from '../components/ui/error-state';
+import { LoadingState } from '../components/ui/loading-state';
+import { MetricCard } from '../components/ui/metric-card';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Section } from '../components/ui/Section';
 import {
   fetchSellerAnalytics,
   fetchSellerEnquiries,
-} from '../../features/seller/seller.api';
-import { spacing } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
+} from '../features/seller/seller.api';
+import { spacing } from '../lib/theme/tokens';
+import { useTheme } from '../lib/theme/theme';
 
 export default function SellerScreen() {
   const router = useRouter();
@@ -77,13 +77,13 @@ export default function SellerScreen() {
 
         <View className="flex-row gap-2">
           <View className="flex-1">
-            <Button label="Manage vehicles" variant="secondary" onPress={() => router.push('/(tabs)/sales')} />
+            <Button label="Manage vehicles" variant="secondary" onPress={() => router.push('/sales')} />
           </View>
           <View className="flex-1">
             <Button
               label="Manage properties"
               variant="secondary"
-              onPress={() => router.push('/(tabs)/real-estate')}
+              onPress={() => router.push('/real-estate')}
             />
           </View>
         </View>

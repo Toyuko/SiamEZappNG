@@ -3,19 +3,19 @@ import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
-import { Card } from '../../components/ui/Card';
-import { ErrorState } from '../../components/ui/error-state';
-import { LoadingState } from '../../components/ui/loading-state';
-import { PageHeader } from '../../components/ui/PageHeader';
-import { Section } from '../../components/ui/Section';
+import { Card } from '../components/ui/Card';
+import { ErrorState } from '../components/ui/error-state';
+import { LoadingState } from '../components/ui/loading-state';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Section } from '../components/ui/Section';
 import {
   deleteSavedSearch,
   fetchSavedSearches,
-} from '../../features/marketplace/saved-searches.api';
-import type { HubListingCard } from '../../features/marketplace/marketplace.types';
-import { useMarketplaceEngagement } from '../../hooks/use-marketplace-engagement';
-import { spacing } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
+} from '../features/marketplace/saved-searches.api';
+import type { HubListingCard } from '../features/marketplace/marketplace.types';
+import { useMarketplaceEngagement } from '../hooks/use-marketplace-engagement';
+import { spacing } from '../lib/theme/tokens';
+import { useTheme } from '../lib/theme/theme';
 
 function formatMoney(amount: number, currency = 'THB') {
   return new Intl.NumberFormat('en-US', {

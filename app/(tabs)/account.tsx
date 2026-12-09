@@ -87,7 +87,7 @@ export default function GuestAccountScreen() {
               <MenuRow
                 icon="people-outline"
                 title={t('freelancer.publicProfile.directory.title')}
-                onPress={() => router.push('/(tabs)/freelancers')}
+                onPress={() => router.push('/freelancers')}
               />
             </>
           ) : null}
@@ -95,7 +95,7 @@ export default function GuestAccountScreen() {
           <MenuRow
             icon="mail-outline"
             title={t('tabs.contact')}
-            onPress={() => router.push('/(tabs)/contact')}
+            onPress={() => router.push('/contact')}
           />
         </Card>
       </ScrollView>

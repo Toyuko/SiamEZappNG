@@ -36,7 +36,7 @@ export function QuickActions({ attentionCount = 0 }: { attentionCount?: number }
       },
     },
     { key: 'cases', label: t('home.quick.cases'), icon: Briefcase, badge: attentionCount, onPress: go('/(tabs)/cases') },
-    { key: 'documents', label: t('home.quick.documents'), icon: FileText, onPress: go('/(tabs)/documents') },
+    { key: 'documents', label: t('home.quick.documents'), icon: FileText, onPress: go('/documents') },
     {
       key: 'support',
       label: t('home.quick.support'),
@@ -45,7 +45,7 @@ export function QuickActions({ attentionCount = 0 }: { attentionCount?: number }
         if (isChatwootEnabled()) {
           void openSupportChat({ source: 'profile', service: 'general' });
         } else {
-          router.push('/(tabs)/contact');
+          router.push('/contact');
         }
       },
     },

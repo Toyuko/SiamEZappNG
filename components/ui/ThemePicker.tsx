@@ -5,6 +5,7 @@ import { t } from '../../lib/i18n/i18n';
 import { radius } from '../../lib/theme/tokens';
 import { useTheme, type ThemeMode } from '../../lib/theme/theme';
 import { useThemeStore } from '../../lib/theme/useThemeStore';
+import { selectionHaptic } from '../../lib/haptics';
 
 type ThemeOption = {
   mode: ThemeMode;
@@ -49,7 +50,10 @@ export function ThemePicker() {
         return (
           <Pressable
             key={option.mode}
-            onPress={() => setTheme(option.mode)}
+            onPress={() => {
+              selectionHaptic();
+              setTheme(option.mode);
+            }}
             accessibilityRole="button"
             accessibilityState={{ selected }}
             accessibilityLabel={t(option.labelKey)}

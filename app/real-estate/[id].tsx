@@ -295,7 +295,7 @@ export default function RealEstateDetailScreen() {
                 label="Start viewing workflow"
                 variant="secondary"
                 size="md"
-                onPress={() => router.push('/(tabs)/workflows')}
+                onPress={() => router.push('/workflows')}
               />
             </View>
 

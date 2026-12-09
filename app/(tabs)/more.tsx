@@ -19,15 +19,15 @@ type MoreLink = {
   subtitle: string;
   icon: Parameters<typeof MenuRow>[0]['icon'];
   path:
-    | '/(tabs)/concierge'
-    | '/(tabs)/sales'
-    | '/(tabs)/real-estate'
-    | '/(tabs)/search'
+    | '/concierge'
+    | '/sales'
+    | '/real-estate'
+    | '/search'
     | '/(tabs)/book'
-    | '/(tabs)/contact'
-    | '/(tabs)/documents'
-    | '/(tabs)/dashboard'
-    | '/(tabs)/profile'
+    | '/contact'
+    | '/documents'
+    | '/dashboard'
+    | '/profile'
     | '/freelancers'
     | '/smart-match';
   softLaunch?: boolean;
@@ -39,7 +39,7 @@ const MORE_LINKS: MoreLink[] = [
     title: 'Ask SiamEZ',
     subtitle: 'Get help finding the right service',
     icon: 'chatbubbles-outline',
-    path: '/(tabs)/concierge',
+    path: '/concierge',
   },
   {
     title: 'Book a Service',
@@ -51,13 +51,13 @@ const MORE_LINKS: MoreLink[] = [
     title: 'Vehicles',
     subtitle: 'Cars and motorcycles for sale',
     icon: 'car-outline',
-    path: '/(tabs)/sales',
+    path: '/sales',
   },
   {
     title: 'Property',
     subtitle: 'Homes, condos, and rentals',
     icon: 'home-outline',
-    path: '/(tabs)/real-estate',
+    path: '/real-estate',
   },
   {
     title: 'Freelancers',
@@ -69,20 +69,20 @@ const MORE_LINKS: MoreLink[] = [
     title: 'Search',
     subtitle: 'Services, vehicles, and property',
     icon: 'search-outline',
-    path: '/(tabs)/search',
+    path: '/search',
   },
   {
     title: 'Documents',
     subtitle: 'Upload and manage case files',
     icon: 'document-text-outline',
-    path: '/(tabs)/documents',
+    path: '/documents',
     memberOnly: true,
   },
   {
     title: 'Dashboard',
     subtitle: 'Overview of your account',
     icon: 'speedometer-outline',
-    path: '/(tabs)/dashboard',
+    path: '/dashboard',
     memberOnly: true,
   },
   {
@@ -96,13 +96,13 @@ const MORE_LINKS: MoreLink[] = [
     title: 'Contact',
     subtitle: 'Reach our support team',
     icon: 'mail-outline',
-    path: '/(tabs)/contact',
+    path: '/contact',
   },
   {
     title: 'Profile',
     subtitle: 'Preferences and account settings',
     icon: 'person-outline',
-    path: '/(tabs)/profile',
+    path: '/profile',
     memberOnly: true,
   },
 ];

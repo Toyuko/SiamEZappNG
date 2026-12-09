@@ -200,7 +200,7 @@ export function CorporateJobManagerScreen() {
       return;
     }
     if (userRole && !isCorporate) {
-      router.replace(userRole === 'freelancer' ? '/(tabs)/freelancer' : '/(tabs)/dashboard');
+      router.replace(userRole === 'freelancer' ? '/(tabs)/freelancer' : '/dashboard');
     }
   }, [accessToken, isCorporate, isGuest, router, userRole]);
 

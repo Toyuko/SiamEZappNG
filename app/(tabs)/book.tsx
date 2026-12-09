@@ -431,7 +431,7 @@ export default function BookScreen() {
             {t('book.chatWhatsApp')}
           </Text>
         </Pressable>
-        <Pressable onPress={() => router.push('/(tabs)/contact')} accessibilityRole="link">
+        <Pressable onPress={() => router.push('/contact')} accessibilityRole="link">
           <Text className="text-sm font-semibold underline" style={{ color: colors.primary }}>
             {t('book.contactTeam')}
           </Text>

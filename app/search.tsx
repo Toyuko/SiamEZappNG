@@ -4,14 +4,14 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
-import { Card } from '../../components/ui/Card';
-import { Input } from '../../components/ui/Input';
-import { PageHeader } from '../../components/ui/PageHeader';
-import { Section } from '../../components/ui/Section';
-import { fetchUnifiedSearch } from '../../features/search/unified-search.api';
-import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { spacing } from '../../lib/theme/tokens';
-import { useTheme } from '../../lib/theme/theme';
+import { Card } from '../components/ui/Card';
+import { Input } from '../components/ui/Input';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Section } from '../components/ui/Section';
+import { fetchUnifiedSearch } from '../features/search/unified-search.api';
+import { useLanguageStore } from '../lib/i18n/useLanguageStore';
+import { spacing } from '../lib/theme/tokens';
+import { useTheme } from '../lib/theme/theme';
 
 function openHref(router: ReturnType<typeof useRouter>, href?: string, id?: string) {
   if (!href && !id) return;

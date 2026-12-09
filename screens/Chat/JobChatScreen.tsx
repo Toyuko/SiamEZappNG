@@ -148,7 +148,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
       return;
     }
     if (role === 'freelancer' && userRole === 'client') {
-      router.replace('/(tabs)/dashboard');
+      router.replace('/dashboard');
       return;
     }
     if (role === 'client' && userRole === 'freelancer') {

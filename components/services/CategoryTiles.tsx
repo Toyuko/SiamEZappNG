@@ -8,6 +8,7 @@ import { siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import type { CategoryFilterId } from './CategoryChips';
 import { Icon, type IconName } from '../ui/Icon';
+import { selectionHaptic } from '../../lib/haptics';
 
 type CategoryTilesProps = {
   activeCategory: CategoryFilterId;
@@ -80,7 +81,10 @@ export function CategoryTiles({ activeCategory, onSelect }: CategoryTilesProps) 
         return (
           <Pressable
             key={item.id}
-            onPress={() => onSelect(item.id)}
+            onPress={() => {
+              selectionHaptic();
+              onSelect(item.id);
+            }}
             accessibilityRole="button"
             accessibilityState={{ selected }}
             style={({ pressed }) => ({

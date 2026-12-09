@@ -8,8 +8,8 @@ export function publicFreelancerDirectoryHref(input: {
   showFreelancers: boolean;
   isFreelancer: boolean;
   isCorporate: boolean;
-}): '/(tabs)/freelancers' | '/freelancers' {
+}): '/freelancers' | '/freelancers' {
   const tabVisible =
     !input.softLaunchEnabled && input.showFreelancers && !input.isFreelancer && !input.isCorporate;
-  return tabVisible ? '/(tabs)/freelancers' : '/freelancers';
+  return tabVisible ? '/freelancers' : '/freelancers';
 }

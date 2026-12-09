@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native';
 
 import { useVoiceFabLayout } from '../../hooks/use-voice-fab-layout';
 import { t } from '../../lib/i18n/i18n';
+import { motion } from '../../lib/theme/motion';
 import { shadows, siam } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useVoiceFirst } from './VoiceFirstProvider';
@@ -31,24 +32,27 @@ export function GlobalVoiceButton() {
         zIndex: 100,
       }}
     >
-      <Pressable
-        onPress={openSheet}
-        accessibilityRole="button"
-        accessibilityLabel={t('voice.openAssistant')}
-        style={({ pressed }) => ({
-          width: VOICE_FAB_SIZE,
-          height: VOICE_FAB_SIZE,
-          borderRadius: VOICE_FAB_SIZE / 2,
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: colors.primary,
-          opacity: pressed ? 0.9 : 1,
-          transform: [{ scale: pressed ? 0.94 : 1 }],
-          ...shadows.cardMedium,
-          shadowColor: siam.blue.dark,
-        })}
-      >
-        <Icon name="mic" size={28} color="#ffffff" accessibilityIgnoresInvertColors />
+      <Pressable onPress={openSheet} accessibilityRole="button" accessibilityLabel={t('voice.openAssistant')}>
+        {/* Pressed state via the children function: on Android, NativeWind's Pressable
+            interop drops `style` functions, which left only a bare white icon. */}
+        {({ pressed }) => (
+          <View
+            style={{
+              width: VOICE_FAB_SIZE,
+              height: VOICE_FAB_SIZE,
+              borderRadius: VOICE_FAB_SIZE / 2,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: colors.primary,
+              opacity: pressed ? 0.9 : 1,
+              transform: [{ scale: pressed ? motion.buttonPressScale : 1 }],
+              ...shadows.cardMedium,
+              shadowColor: siam.blue.dark,
+            }}
+          >
+            <Icon name="mic" size={28} color="#ffffff" accessibilityIgnoresInvertColors />
+          </View>
+        )}
       </Pressable>
     </View>
   );

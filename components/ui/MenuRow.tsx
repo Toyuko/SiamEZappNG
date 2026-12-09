@@ -45,17 +45,24 @@ export function MenuRow({
       accessibilityHint={accessibilityHint}
       onPress={onPress}
       disabled={!onPress}
-      style={({ pressed }) => [styles.row, { opacity: pressed ? PRESSED_OPACITY : 1 }]}
     >
-      <View style={[styles.well, { backgroundColor: isDark ? iconWell.dark : iconWell.light }]}>
-        <Icon name={icon} size={iconSize.md} color={tone} />
-      </View>
-      <View style={styles.text}>
-        <Text style={[textStyles.bodyStrong, { color: danger ? colors.danger : colors.foreground }]}>{title}</Text>
-        {subtitle ? <Text style={[textStyles.caption, styles.subtitle, { color: colors.muted }]}>{subtitle}</Text> : null}
-      </View>
-      {rightSlot}
-      {showChevron && onPress ? <Icon name="chevron-forward" size={iconSize.md} color={colors.muted} /> : null}
+      {/* Pressed state via the children function, not a `style` function: on Android,
+          NativeWind's Pressable interop drops style functions (seen on SDK 58, 2026-12-09). */}
+      {({ pressed }) => (
+        <View style={[styles.row, { opacity: pressed ? PRESSED_OPACITY : 1 }]}>
+          <View style={[styles.well, { backgroundColor: isDark ? iconWell.dark : iconWell.light }]}>
+            <Icon name={icon} size={iconSize.md} color={tone} />
+          </View>
+          <View style={styles.text}>
+            <Text style={[textStyles.bodyStrong, { color: danger ? colors.danger : colors.foreground }]}>{title}</Text>
+            {subtitle ? (
+              <Text style={[textStyles.caption, styles.subtitle, { color: colors.muted }]}>{subtitle}</Text>
+            ) : null}
+          </View>
+          {rightSlot}
+          {showChevron && onPress ? <Icon name="chevron-forward" size={iconSize.md} color={colors.muted} /> : null}
+        </View>
+      )}
     </Pressable>
   );
 }

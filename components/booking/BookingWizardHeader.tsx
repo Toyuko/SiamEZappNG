@@ -70,7 +70,7 @@ export function BookingWizardHeader({
             accessibilityRole="button"
             accessibilityLabel={t('home.header.notifications')}
             hitSlop={8}
-            onPress={() => router.push(isMember ? '/(tabs)/cases' : '/(tabs)/contact')}
+            onPress={() => router.push(isMember ? '/(tabs)/cases' : '/contact')}
             style={({ pressed }) => ({
               width: 40,
               height: 40,
@@ -86,7 +86,7 @@ export function BookingWizardHeader({
             accessibilityRole="button"
             accessibilityLabel={t('home.header.profile')}
             hitSlop={8}
-            onPress={() => router.push(isMember ? '/(tabs)/profile' : '/(tabs)/account')}
+            onPress={() => router.push(isMember ? '/profile' : '/(tabs)/account')}
             style={({ pressed }) => ({
               width: 40,
               height: 40,

@@ -20,6 +20,7 @@ import { motion } from '../../lib/theme/motion';
 import { radius, shadows, siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { Icon } from '../ui/Icon';
+import { selectionHaptic } from '../../lib/haptics';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -67,6 +68,7 @@ function ServicePickCard({
       accessibilityLabel={title}
       onPress={() => {
         trackFunnel('booking_started', { slug: service.slug, source: 'book_picker' });
+        selectionHaptic();
         onSelect(service.slug);
       }}
       onPressIn={() => {
@@ -217,7 +219,7 @@ export function BookingServicePicker({ services, onSelect }: BookingServicePicke
 
       <Pressable
         accessibilityRole="link"
-        onPress={() => router.push('/(tabs)/contact')}
+        onPress={() => router.push('/contact')}
         style={({ pressed }) => ({
           alignItems: 'center',
           paddingVertical: 10,

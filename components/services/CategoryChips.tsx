@@ -6,6 +6,7 @@ import { t } from '../../lib/i18n/i18n';
 import { radius, siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { Icon, type IconName } from '../ui/Icon';
+import { selectionHaptic } from '../../lib/haptics';
 
 export type CategoryFilterId = ServiceCategoryId | 'all';
 
@@ -45,7 +46,10 @@ export function CategoryChips({ activeCategory, onSelect }: CategoryChipsProps) 
         return (
           <Pressable
             key={item.id}
-            onPress={() => onSelect(item.id)}
+            onPress={() => {
+              selectionHaptic();
+              onSelect(item.id);
+            }}
             accessibilityRole="button"
             accessibilityState={{ selected }}
             style={({ pressed }) => ({

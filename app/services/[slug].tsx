@@ -250,11 +250,11 @@ export default function ServiceDetailScreen() {
           <Button
             label={t('realEstate.browseInventory')}
             variant="secondary"
-            onPress={() => router.push('/(tabs)/real-estate')}
+            onPress={() => router.push('/real-estate')}
           />
         ) : null}
         {service.slug === 'car-motorbike-finding-selling' ? (
-          <Button label={t('sales.title')} variant="secondary" onPress={() => router.push('/(tabs)/sales')} />
+          <Button label={t('sales.title')} variant="secondary" onPress={() => router.push('/sales')} />
         ) : null}
         <Button label={t('serviceDetail.contactUs')} variant="secondary" onPress={() => void openContact()} />
         <Button label={t('serviceDetail.viewWebsite')} variant="secondary" onPress={() => void openWebsiteService()} />
