@@ -1,25 +1,36 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { radius, siam } from '../../lib/theme/tokens';
+import { iconSize, iconWell, radius, spacing, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { Icon, type IconName } from './Icon';
 
 type MenuRowProps = {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   title: string;
   subtitle?: string;
   onPress?: () => void;
+  /** Describes the result of pressing when the title alone does not. */
+  accessibilityHint?: string;
   rightSlot?: ReactNode;
   showChevron?: boolean;
   danger?: boolean;
 };
 
+/** Pressed-state opacity for list rows. */
+const PRESSED_OPACITY = 0.75;
+
+/**
+ * The shared list row (settings, menus, account links): icon well, title, optional
+ * subtitle, and a chevron when pressable. Titles and subtitles wrap rather than truncate,
+ * so Thai and large font scales never clip.
+ */
 export function MenuRow({
   icon,
   title,
   subtitle,
   onPress,
+  accessibilityHint,
   rightSlot,
   showChevron = true,
   danger = false,
@@ -30,33 +41,40 @@ export function MenuRow({
   return (
     <Pressable
       accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityLabel={title}
+      accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
+      accessibilityHint={accessibilityHint}
       onPress={onPress}
       disabled={!onPress}
-      className="flex-row items-center gap-3 py-3.5"
-      style={({ pressed }) => ({ opacity: pressed ? 0.75 : 1 })}
+      style={({ pressed }) => [styles.row, { opacity: pressed ? PRESSED_OPACITY : 1 }]}
     >
-      <View
-        className="h-10 w-10 items-center justify-center"
-        style={{
-          borderRadius: radius.md,
-          backgroundColor: isDark ? 'rgba(21,89,214,0.2)' : siam.blue.tint,
-        }}
-      >
-        <Ionicons name={icon} size={18} color={tone} />
+      <View style={[styles.well, { backgroundColor: isDark ? iconWell.dark : iconWell.light }]}>
+        <Icon name={icon} size={iconSize.md} color={tone} />
       </View>
-      <View className="min-w-0 flex-1">
-        <Text className="text-base font-semibold" style={{ color: danger ? colors.danger : colors.foreground }}>
-          {title}
-        </Text>
-        {subtitle ? (
-          <Text className="mt-0.5 text-xs leading-4" style={{ color: colors.muted }}>
-            {subtitle}
-          </Text>
-        ) : null}
+      <View style={styles.text}>
+        <Text style={[textStyles.bodyStrong, { color: danger ? colors.danger : colors.foreground }]}>{title}</Text>
+        {subtitle ? <Text style={[textStyles.caption, styles.subtitle, { color: colors.muted }]}>{subtitle}</Text> : null}
       </View>
       {rightSlot}
-      {showChevron && onPress ? <Ionicons name="chevron-forward" size={18} color={colors.muted} /> : null}
+      {showChevron && onPress ? <Icon name="chevron-forward" size={iconSize.md} color={colors.muted} /> : null}
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.small,
+    minHeight: touchTarget,
+    paddingVertical: spacing.small,
+  },
+  well: {
+    width: touchTarget - spacing.micro,
+    height: touchTarget - spacing.micro,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  text: { flex: 1, minWidth: 0 },
+  subtitle: { marginTop: spacing.micro / 2 },
+});

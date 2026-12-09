@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
@@ -11,6 +10,7 @@ import { trackFunnel } from '../lib/analytics/funnel';
 import { t } from '../lib/i18n/i18n';
 import { radius, shadows, spacing } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
+import { Icon } from '../components/ui/Icon';
 
 /**
  * Dedicated Categories browser — opened from the Services landing Categories button.
@@ -54,7 +54,7 @@ export default function CategoriesScreen() {
             opacity: pressed ? 0.88 : 1,
           })}
         >
-          <Ionicons name="chevron-back" size={22} color={colors.foreground} />
+          <Icon name="chevron-back" size={22} color={colors.foreground} />
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={{ fontSize: 24, fontWeight: '800', color: colors.foreground }}>
@@ -89,7 +89,7 @@ export default function CategoriesScreen() {
             ...shadows.cardLight,
           }}
         >
-          <Ionicons name="search" size={18} color={colors.muted} />
+          <Icon name="search" size={18} color={colors.muted} />
           <TextInput
             value={query}
             onChangeText={setQuery}

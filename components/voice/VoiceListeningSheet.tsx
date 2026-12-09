@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import { useCallback } from 'react';
 import {
@@ -22,6 +21,7 @@ import { radius, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useVoiceFirst } from './VoiceFirstProvider';
 import { VoiceWaveform } from './VoiceWaveform';
+import { Icon } from '../ui/Icon';
 
 export function VoiceListeningSheet() {
   const { colors, isDark } = useTheme();
@@ -83,7 +83,7 @@ export function VoiceListeningSheet() {
             className="h-11 w-11 items-center justify-center rounded-xl"
             style={{ backgroundColor: tint }}
           >
-            <Ionicons name={service.icon} size={22} color={colors.primary} />
+            <Icon name={service.icon} size={22} color={colors.primary} />
           </View>
           <View className="min-w-0 flex-1">
             <Text className="text-base font-semibold" style={{ color: colors.foreground }} numberOfLines={1}>
@@ -93,7 +93,7 @@ export function VoiceListeningSheet() {
               {description}
             </Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+          <Icon name="chevron-forward" size={18} color={colors.muted} />
         </Pressable>
       );
     },
@@ -161,7 +161,7 @@ export function VoiceListeningSheet() {
                 accessibilityLabel={t('voice.close')}
                 style={{ minHeight: 40, minWidth: 40, alignItems: 'center', justifyContent: 'center' }}
               >
-                <Ionicons name="close" size={24} color={colors.muted} />
+                <Icon name="close" size={24} color={colors.muted} />
               </Pressable>
             </View>
 
@@ -175,7 +175,7 @@ export function VoiceListeningSheet() {
                 {showProcessing ? (
                   <ActivityIndicator size="large" color={colors.primary} />
                 ) : (
-                  <Ionicons name="mic" size={36} color={colors.primary} />
+                  <Icon name="mic" size={36} color={colors.primary} />
                 )}
               </View>
               <VoiceWaveform active={showWaveform && !showProcessing} />

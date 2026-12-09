@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, Pressable, ScrollView, Text, View } from 'react-native';
@@ -19,6 +18,7 @@ import type { ServiceCategoryId, ServiceItem } from '../../features/services/ser
 import { t } from '../../lib/i18n/i18n';
 import { shadows, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { Icon } from '../../components/ui/Icon';
 
 function getFeaturedPool(): ServiceItem[] {
   const list = getFeaturedServices();
@@ -132,7 +132,7 @@ export default function ServicesScreen() {
                 ...shadows.cardLight,
               })}
             >
-              <Ionicons name="grid-outline" size={18} color={colors.primary} />
+              <Icon name="grid-outline" size={18} color={colors.primary} />
               <Text className="text-[11px] font-semibold" style={{ color: colors.primary }}>
                 {t('services.categoriesButton')}
               </Text>

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 import Animated, {
@@ -18,6 +17,7 @@ import { motion } from '../../lib/theme/motion';
 import { radius, shadows, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { SERVICE_ICON_SURFACE } from './service-icon-surface';
+import { Icon } from '../ui/Icon';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -90,7 +90,7 @@ export function ServiceListCard({ service, source = 'services_directory' }: Serv
           backgroundColor: tint,
         }}
       >
-        <Ionicons name={service.icon} size={17} color={accent} accessibilityIgnoresInvertColors />
+        <Icon name={service.icon} size={17} color={accent} accessibilityIgnoresInvertColors />
       </View>
 
       <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
@@ -110,7 +110,7 @@ export function ServiceListCard({ service, source = 'services_directory' }: Serv
         </Text>
       </View>
 
-      <Ionicons name="chevron-forward" size={14} color={colors.muted} style={{ marginLeft: spacing.micro }} />
+      <Icon name="chevron-forward" size={14} color={colors.muted} style={{ marginLeft: spacing.micro }} />
     </AnimatedPressable>
   );
 }

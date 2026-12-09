@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, Text } from 'react-native';
 
@@ -8,13 +7,14 @@ import { t } from '../../lib/i18n/i18n';
 import { siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import type { CategoryFilterId } from './CategoryChips';
+import { Icon, type IconName } from '../ui/Icon';
 
 type CategoryTilesProps = {
   activeCategory: CategoryFilterId;
   onSelect: (category: CategoryFilterId) => void;
 };
 
-const CATEGORY_ICONS: Partial<Record<CategoryFilterId, keyof typeof Ionicons.glyphMap>> = {
+const CATEGORY_ICONS: Partial<Record<CategoryFilterId, IconName>> = {
   all: 'apps-outline',
   'immigration-legal': 'airplane-outline',
   'driving-vehicle': 'car-outline',
@@ -101,7 +101,7 @@ export function CategoryTiles({ activeCategory, onSelect }: CategoryTilesProps) 
               elevation: selected ? 3 : 1,
             })}
           >
-            <Ionicons name={icon} size={15} color={selected ? siam.blue.navy : siam.blue.DEFAULT} />
+            <Icon name={icon} size={15} color={selected ? siam.blue.navy : siam.blue.DEFAULT} />
             <Text
               style={{
                 fontSize: 12,

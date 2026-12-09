@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image, Pressable, Text, View } from 'react-native';
 import Animated, {
@@ -14,6 +13,7 @@ import type { ServiceCategoryId } from '../../features/services/services.types';
 import { t } from '../../lib/i18n/i18n';
 import { motion } from '../../lib/theme/motion';
 import { radius, shadows } from '../../lib/theme/tokens';
+import { Icon } from '../ui/Icon';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -109,7 +109,7 @@ export function CategoryDiscoveryCard({ categoryId, width, onPress }: CategoryDi
               backgroundColor: 'rgba(255,255,255,0.94)',
             }}
           >
-            <Ionicons name="arrow-forward" size={14} color="#0647C7" />
+            <Icon name="arrow-forward" size={14} color="#0647C7" />
           </View>
         </View>
       </View>

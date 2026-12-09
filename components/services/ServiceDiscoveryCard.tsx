@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
@@ -11,6 +10,7 @@ import { trackFunnel } from '../../lib/analytics/funnel';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { radius, shadows } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { Icon } from '../ui/Icon';
 
 const CATEGORY_ACCENT: Record<ServiceItem['category'], string> = {
   'driving-vehicle': '#0645B5',
@@ -71,7 +71,7 @@ export function ServiceDiscoveryCard({ service, source, width }: ServiceDiscover
           marginBottom: 10,
         }}
       >
-        <Ionicons name={service.icon} size={20} color={accent} />
+        <Icon name={service.icon} size={20} color={accent} />
       </View>
 
       <Text

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Keyboard, Pressable, ScrollView, Text, TextInput, View, type TextInputInstance } from 'react-native';
@@ -11,6 +10,7 @@ import { radius, shadows } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { ServiceSearchModal } from '../search/ServiceSearchModal';
 import { SERVICE_ICON_SURFACE } from './service-icon-surface';
+import { Icon } from '../ui/Icon';
 
 type ServiceSearchBarProps = {
   value: string;
@@ -50,7 +50,7 @@ export function ServiceSearchBar({ value, onChangeText, placeholder, backgroundC
           ...shadows.cardLight,
         }}
       >
-        <Ionicons name="search" size={20} color={colors.muted} />
+        <Icon name="search" size={20} color={colors.muted} />
         <TextInput
           ref={inputRef}
           value={value}
@@ -74,7 +74,7 @@ export function ServiceSearchBar({ value, onChangeText, placeholder, backgroundC
           hitSlop={8}
           style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
         >
-          <Ionicons name="mic-outline" size={22} color={colors.primary} />
+          <Icon name="mic-outline" size={22} color={colors.primary} />
         </Pressable>
       </View>
       <ServiceSearchModal visible={modalOpen} onClose={() => setModalOpen(false)} initialQuery={value} />
@@ -161,7 +161,7 @@ export function ServiceSearchResults({ query }: ServiceSearchResultsProps) {
                     backgroundColor: tint,
                   }}
                 >
-                  <Ionicons name={item.icon} size={18} color={colors.primary} />
+                  <Icon name={item.icon} size={18} color={colors.primary} />
                 </View>
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={{ fontSize: 14, fontWeight: '700', color: colors.foreground }} numberOfLines={1}>
@@ -174,7 +174,7 @@ export function ServiceSearchResults({ query }: ServiceSearchResultsProps) {
                     {getCategoryLabel(item.category)}
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" size={14} color={colors.muted} />
+                <Icon name="chevron-forward" size={14} color={colors.muted} />
               </Pressable>
             );
           })

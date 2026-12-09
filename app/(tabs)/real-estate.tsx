@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
@@ -31,6 +30,7 @@ import { t } from '../../lib/i18n/i18n';
 import { radius, siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
+import { Icon } from '../../components/ui/Icon';
 
 type FilterSectionKey = 'listingType' | 'propertyType' | 'sellerKind' | 'more';
 
@@ -68,7 +68,7 @@ function FilterSection({
             </Text>
           ) : null}
         </View>
-        <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={18} color={colors.muted} />
+        <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={18} color={colors.muted} />
       </Pressable>
       {expanded ? children : null}
     </View>
@@ -811,7 +811,7 @@ export default function RealEstateScreen() {
 
         <Card compact>
           <View className="flex-row items-center gap-2">
-            <Ionicons name="home-outline" size={16} color={colors.primary} />
+            <Icon name="home-outline" size={16} color={colors.primary} />
             <Text className="flex-1 text-sm" style={{ color: colors.muted }}>
               {t('realEstate.serviceTeaser')}
             </Text>

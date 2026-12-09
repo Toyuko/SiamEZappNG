@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -15,9 +14,10 @@ import { SupportChatButton, isChatwootEnabled } from '../../features/support';
 import { t } from '../../lib/i18n/i18n';
 import { radius, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { Icon, type IconName } from '../../components/ui/Icon';
 
 type ContactRowProps = {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   label: string;
   value: string;
   onPress: () => void;
@@ -36,7 +36,7 @@ function ContactRow({ icon, label, value, onPress }: ContactRowProps) {
         className="h-10 w-10 items-center justify-center rounded-xl"
         style={{ backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border }}
       >
-        <Ionicons name={icon} size={19} color={colors.primary} />
+        <Icon name={icon} size={19} color={colors.primary} />
       </View>
       <View className="min-w-0 flex-1">
         <Text className="text-xs" style={{ color: colors.muted }}>
@@ -46,7 +46,7 @@ function ContactRow({ icon, label, value, onPress }: ContactRowProps) {
           {value}
         </Text>
       </View>
-      <Ionicons name="chevron-forward" size={16} color={colors.muted} />
+      <Icon name="chevron-forward" size={16} color={colors.muted} />
     </Pressable>
   );
 }
@@ -196,7 +196,7 @@ export default function ContactScreen() {
                       style={{ backgroundColor: colors.primary }}
                       onPress={() => void openSocialUrl(item.url)}
                     >
-                      <Ionicons name={item.icon} size={22} color="#ffffff" />
+                      <Icon name={item.icon} size={22} color="#ffffff" />
                     </Pressable>
                   ))}
                 </View>

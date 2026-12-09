@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useFonts } from 'expo-font';
 import { Stack, useRouter, useSegments, type Href } from 'expo-router';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { enableScreens } from 'react-native-screens';
 
 import {
@@ -13,6 +13,12 @@ import {
   Geist_600SemiBold,
   Geist_700Bold,
 } from '@expo-google-fonts/geist';
+import {
+  IBMPlexSansThai_400Regular,
+  IBMPlexSansThai_500Medium,
+  IBMPlexSansThai_600SemiBold,
+  IBMPlexSansThai_700Bold,
+} from '@expo-google-fonts/ibm-plex-sans-thai';
 
 import { AppProviders } from '../components/providers/app-providers';
 import { VoiceFirstProvider } from '../components/voice/VoiceFirstProvider';
@@ -52,11 +58,21 @@ function RootNavigator() {
   const apiRole = useAuthStore((state) => state.user?.role);
   const isFreelancer = userRole === 'freelancer' || apiRole === 'freelancer';
   const isCorporate = isCorporateRole(userRole, apiRole);
-  // Non-blocking: Geist applies as soon as it loads (web also wires it via CSS).
-  useFonts({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold });
+  // Non-blocking: Geist and IBM Plex Sans Thai apply as soon as they load (web also wires
+  // them via CSS). The active language picks the family; see lib/theme/install-default-font.ts.
+  useFonts({
+    Geist_400Regular,
+    Geist_500Medium,
+    Geist_600SemiBold,
+    Geist_700Bold,
+    IBMPlexSansThai_400Regular,
+    IBMPlexSansThai_500Medium,
+    IBMPlexSansThai_600SemiBold,
+    IBMPlexSansThai_700Bold,
+  });
+  // Ionicons is only used for brand logos (components/ui/Icon.tsx); every other icon is Lucide SVG.
   const [fontsLoaded, fontError] = useFonts({
     ...Ionicons.font,
-    ...MaterialCommunityIcons.font,
   });
   const isE2E = process.env.EXPO_PUBLIC_E2E === 'true';
   const { checkForUpdate } = useAutoUpdate();

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
@@ -16,6 +15,7 @@ import { t } from '../lib/i18n/i18n';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
 import { spacing } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
+import { Icon } from '../components/ui/Icon';
 
 function isServiceCategoryId(value: string): value is ServiceCategoryId {
   return SERVICE_CATEGORIES.some((item) => item.id === value);
@@ -95,7 +95,7 @@ export default function AllServicesScreen() {
             opacity: pressed ? 0.88 : 1,
           })}
         >
-          <Ionicons name="chevron-back" size={22} color={colors.foreground} />
+          <Icon name="chevron-back" size={22} color={colors.foreground} />
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={{ fontSize: 22, fontWeight: '700', color: colors.foreground }}>{title}</Text>

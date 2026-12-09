@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, Text, View } from 'react-native';
 
 import { Button } from '../../components/ui/Button';
@@ -7,6 +6,7 @@ import { useTheme } from '../../lib/theme/theme';
 import { isChatwootEnabled } from './config';
 import { openSupportChat } from './open-support-chat';
 import type { OpenSupportChatOptions } from './types';
+import { Icon } from '../../components/ui/Icon';
 
 type SupportChatButtonProps = {
   context: OpenSupportChatOptions;
@@ -47,7 +47,7 @@ export function SupportChatButton({
           className="h-9 w-9 items-center justify-center rounded-xl"
           style={{ backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border }}
         >
-          <Ionicons name="chatbubbles-outline" size={18} color={colors.primary} />
+          <Icon name="chatbubbles-outline" size={18} color={colors.primary} />
         </View>
         <View className="flex-1">
           <Text className="text-base font-semibold" style={{ color: colors.foreground }}>
@@ -59,7 +59,7 @@ export function SupportChatButton({
             </Text>
           ) : null}
         </View>
-        <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        <Icon name="chevron-forward" size={18} color={colors.muted} />
       </Pressable>
     );
   }

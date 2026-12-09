@@ -1,3 +1,7 @@
+// Colours come from lib/theme/tokens.ts, the single source of truth (see the siamez-ui skill).
+// Tailwind loads this config through jiti, which compiles the TypeScript tokens file on require.
+const { accentForeground, siam, surfaces } = require('./lib/theme/tokens');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   presets: [require('nativewind/preset')],
@@ -5,30 +9,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: '#F3F7FF',
-        foreground: '#102A5E',
-        muted: '#60789C',
-        border: '#DCE6F8',
-        card: '#ffffff',
+        background: surfaces.background,
+        foreground: surfaces.textPrimary,
+        muted: surfaces.textSecondary,
+        border: surfaces.border,
+        card: surfaces.card,
+        'accent-foreground': accentForeground,
         siam: {
-          blue: {
-            DEFAULT: '#0647C7',
-            light: '#1457D9',
-            dark: '#06358E',
-            bright: '#1457D9',
-            navy: '#062B78',
-            tint: '#EEF4FF',
-          },
-          yellow: {
-            DEFAULT: '#FFD500',
-            light: '#FFDF32',
-            dark: '#F0BF00',
-          },
-          gray: {
-            DEFAULT: '#60789C',
-            light: '#A5B5CC',
-            dark: '#102A5E',
-          },
+          blue: { ...siam.blue },
+          yellow: { ...siam.yellow },
+          gray: { ...siam.gray },
         },
       },
     },

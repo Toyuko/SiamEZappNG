@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image, Pressable, Text, useWindowDimensions, View } from 'react-native';
 
@@ -7,6 +6,7 @@ import { DEFAULT_MOCK_AD, type MockAdConfig } from '../../features/ads/mock-ads'
 import { t } from '../../lib/i18n/i18n';
 import { radius, siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { Icon } from './Icon';
 
 type MockAdPanelProps = {
   height: number;
@@ -80,7 +80,7 @@ function GradientAdPanel({ ad, colors }: { ad: MockAdConfig; colors: ReturnType<
             justifyContent: 'center',
           }}
         >
-          <Ionicons name={ad.icon!} size={18} color="#ffffff" />
+          <Icon name={ad.icon!} size={18} color="#ffffff" />
         </View>
       </View>
 

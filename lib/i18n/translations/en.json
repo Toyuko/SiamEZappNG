@@ -9,7 +9,9 @@
     "unknownUser": "Unknown user",
     "offlineBanner": "You’re offline. Some actions may not work until you’re back online.",
     "pageNotFoundTitle": "Page not found",
-    "pageNotFoundBody": "This link isn’t available in the app. Browse services or contact us for help."
+    "pageNotFoundBody": "This link isn’t available in the app. Browse services or contact us for help.",
+    "close": "Close",
+    "dismissNotification": "Dismiss notification"
   },
   "cta": {
     "getStarted": "Get Started",

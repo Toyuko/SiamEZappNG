@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
 
 import { useVoiceFabLayout } from '../../hooks/use-voice-fab-layout';
@@ -7,6 +6,7 @@ import { shadows, siam } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useVoiceFirst } from './VoiceFirstProvider';
 import { VOICE_FAB_RIGHT_INSET, VOICE_FAB_SIZE } from './voice-fab-layout';
+import { Icon } from '../ui/Icon';
 
 /**
  * Global voice FAB — bottom-right, opens VoiceListeningSheet.
@@ -48,7 +48,7 @@ export function GlobalVoiceButton() {
           shadowColor: siam.blue.dark,
         })}
       >
-        <Ionicons name="mic" size={28} color="#ffffff" accessibilityIgnoresInvertColors />
+        <Icon name="mic" size={28} color="#ffffff" accessibilityIgnoresInvertColors />
       </Pressable>
     </View>
   );

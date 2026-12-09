@@ -12,6 +12,13 @@ export const motion = {
   serviceCardStagger: 50,
   bookingStep: 200,
   success: 520,
+  /** List entrance and per-item stagger (aliases of the service-card timings). */
+  listEntrance: 280,
+  listStagger: 50,
+  /** The only animation allowed when Reduce Motion is on: a short fade. */
+  reducedMotionFade: 150,
+  /** How long a toast stays on screen before it dismisses itself. */
+  toastVisible: 4000,
   pressScale: 0.97,
   buttonPressScale: 0.96,
 } as const;

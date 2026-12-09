@@ -197,6 +197,28 @@ export const statusColors = {
 
 export type StatusTone = keyof typeof statusColors;
 
+/**
+ * Translucent fills for glass chrome where real-time blur is not used (Android by default,
+ * and the web fallback). Keyed by resolved theme. See `components/ui/GlassSurface.tsx`.
+ */
+export const glassFill = {
+  light: 'rgba(255,255,255,0.92)',
+  dark: 'rgba(22,22,25,0.92)',
+  night: 'rgba(20,29,51,0.92)',
+} as const;
+
+/** Soft brand well behind a row or card icon. */
+export const iconWell = {
+  light: siam.blue.tint,
+  dark: 'rgba(21,89,214,0.2)',
+} as const;
+
+/** Dimmed backdrop behind sheets and modals. */
+export const scrim = 'rgba(5,15,40,0.45)';
+
+/** Height of the drag-handle pill at the top of a sheet. */
+export const sheetHandle = { width: 40, height: 5 } as const;
+
 /** Brand aliases matching the 2.0 brief (blue / navy / gold). */
 export const brand = {
   blue: siam.blue.DEFAULT,

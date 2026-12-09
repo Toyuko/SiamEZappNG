@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
@@ -30,6 +29,7 @@ import { useSoftLaunch } from '../../hooks/use-soft-launch';
 import { ApiError } from '../../lib/api';
 import { t } from '../../lib/i18n/i18n';
 import { radius, spacing } from '../../lib/theme/tokens';
+import { Icon } from '../../components/ui/Icon';
 
 const CARD_SHADOW = {
   shadowColor: '#0f172a',
@@ -184,7 +184,7 @@ export default function LoginScreen() {
                     hitSlop={10}
                     onPress={() => setShowPassword((prev) => !prev)}
                   >
-                    <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={22} color={colors.muted} />
+                    <Icon name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={22} color={colors.muted} />
                   </Pressable>
                 }
               />

@@ -4,6 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
 import { OfflineBanner } from '../network/OfflineBanner';
+import { ToastProvider } from '../ui/Toast';
 import { AppErrorBoundary } from './AppErrorBoundary';
 import { usePushNotifications } from '../../hooks/use-push-notifications';
 import { setI18nLanguage } from '../../lib/i18n/i18n';
@@ -34,9 +35,11 @@ export function AppProviders({ children }: PropsWithChildren) {
     <SafeAreaProvider>
       <AppErrorBoundary>
         <QueryClientProvider client={queryClient}>
-          <AppEnvironment />
-          <OfflineBanner />
-          {children}
+          <ToastProvider>
+            <AppEnvironment />
+            <OfflineBanner />
+            {children}
+          </ToastProvider>
         </QueryClientProvider>
       </AppErrorBoundary>
     </SafeAreaProvider>

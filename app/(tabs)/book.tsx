@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTabBarHeight } from '../../components/voice/voice-fab-layout';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -48,6 +47,7 @@ import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
+import { Icon } from '../../components/ui/Icon';
 
 const WHATSAPP_BOOKING_URL = 'https://wa.me/66643438768';
 
@@ -487,7 +487,7 @@ export default function BookScreen() {
               marginBottom: 12,
             }}
           >
-            <Ionicons name="checkmark" size={32} color={colors.success} />
+            <Icon name="checkmark" size={32} color={colors.success} />
           </View>
           <Text className="text-center text-xl font-bold" style={{ color: colors.foreground }}>
             {t('book.bookingSubmitted')}
@@ -671,7 +671,7 @@ export default function BookScreen() {
                   backgroundColor: siam.blue.tint,
                 }}
               >
-                <Ionicons name="document-text-outline" size={20} color={siam.blue.DEFAULT} />
+                <Icon name="document-text-outline" size={20} color={siam.blue.DEFAULT} />
               </View>
               <View className="min-w-0 flex-1">
                 <Text className="font-semibold" style={{ color: colors.foreground }}>
@@ -731,7 +731,7 @@ export default function BookScreen() {
                       backgroundColor: siam.blue.tint,
                     }}
                   >
-                    <Ionicons name="checkmark-circle" size={18} color={colors.success} />
+                    <Icon name="checkmark-circle" size={18} color={colors.success} />
                     <Text className="flex-1 text-sm" style={{ color: colors.foreground }}>
                       {doc.name}
                     </Text>
@@ -854,7 +854,7 @@ export default function BookScreen() {
                 borderColor: colors.border,
               }}
             >
-              <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
+              <Icon name="information-circle-outline" size={18} color={colors.primary} />
               <Text className="flex-1 text-sm leading-5" style={{ color: colors.muted }}>
                 {t(`book.help.step${step}`)}
               </Text>

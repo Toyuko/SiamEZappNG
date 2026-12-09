@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Image, Pressable, Text, TextInput, View } from 'react-native';
@@ -20,6 +19,7 @@ import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { motion } from '../../lib/theme/motion';
 import { radius, shadows, siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { Icon } from '../ui/Icon';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -102,7 +102,7 @@ function ServicePickCard({
           backgroundColor: accent,
         }}
       >
-        <Ionicons name={service.icon} size={22} color="#FFFFFF" />
+        <Icon name={service.icon} size={22} color="#FFFFFF" />
       </View>
 
       <View style={{ flex: 1, minWidth: 0 }}>
@@ -132,7 +132,7 @@ function ServicePickCard({
           backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : siam.blue.tint,
         }}
       >
-        <Ionicons name="chevron-forward" size={18} color={siam.blue.DEFAULT} />
+        <Icon name="chevron-forward" size={18} color={siam.blue.DEFAULT} />
       </View>
     </AnimatedPressable>
   );
@@ -193,7 +193,7 @@ export function BookingServicePicker({ services, onSelect }: BookingServicePicke
           gap: 8,
         }}
       >
-        <Ionicons name="search" size={18} color={colors.muted} />
+        <Icon name="search" size={18} color={colors.muted} />
         <TextInput
           value={query}
           onChangeText={setQuery}

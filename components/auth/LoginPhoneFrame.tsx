@@ -1,9 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../../lib/theme/theme';
+import { Icon } from '../ui/Icon';
 
 const FRAME_BG = '#111827';
 const STATUS_TIME = '3:05';
@@ -43,9 +43,9 @@ export function LoginPhoneFrame({ children }: LoginPhoneFrameProps) {
             <Text style={[styles.statusTime, { color: colors.foreground }]}>{STATUS_TIME}</Text>
             <View style={[styles.dynamicIsland, { backgroundColor: isDark ? '#000000' : '#000000' }]} />
             <View style={styles.statusIcons}>
-              <Ionicons name="cellular" size={16} color={colors.foreground} />
-              <Ionicons name="wifi" size={16} color={colors.foreground} />
-              <Ionicons name="battery-full" size={18} color={colors.foreground} />
+              <Icon name="cellular" size={16} color={colors.foreground} />
+              <Icon name="wifi" size={16} color={colors.foreground} />
+              <Icon name="battery-full" size={18} color={colors.foreground} />
             </View>
           </View>
         ) : null}

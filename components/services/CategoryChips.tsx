@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { SERVICE_CATEGORIES } from '../../features/services/services.types';
@@ -6,6 +5,7 @@ import type { ServiceCategoryId } from '../../features/services/services.types';
 import { t } from '../../lib/i18n/i18n';
 import { radius, siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { Icon, type IconName } from '../ui/Icon';
 
 export type CategoryFilterId = ServiceCategoryId | 'all';
 
@@ -14,7 +14,7 @@ type CategoryChipsProps = {
   onSelect: (category: CategoryFilterId) => void;
 };
 
-const CATEGORY_ICONS: Partial<Record<CategoryFilterId, keyof typeof Ionicons.glyphMap>> = {
+const CATEGORY_ICONS: Partial<Record<CategoryFilterId, IconName>> = {
   all: 'apps-outline',
   'immigration-legal': 'airplane-outline',
   'driving-vehicle': 'car-outline',
@@ -62,7 +62,7 @@ export function CategoryChips({ activeCategory, onSelect }: CategoryChipsProps) 
               borderWidth: 1,
             })}
           >
-            <Ionicons name={icon} size={15} color={selected ? siam.blue.navy : colors.primary} />
+            <Icon name={icon} size={15} color={selected ? siam.blue.navy : colors.primary} />
             <Text
               className="text-xs font-semibold"
               style={{ color: selected ? siam.blue.navy : colors.foreground }}

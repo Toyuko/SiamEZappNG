@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, Image, StyleSheet, View, type ImageResizeMode, type StyleProp, type ViewStyle } from 'react-native';
 
@@ -10,6 +9,7 @@ import {
   SERVICE_ICON_GRADIENT_END,
   SERVICE_ICON_GRADIENT_START,
 } from './service-icon-gradient';
+import { Icon } from '../ui/Icon';
 
 type ServicePosterHeroProps = {
   service: ServiceItem;
@@ -64,7 +64,7 @@ export function ServicePosterHero({
           style,
         ]}
       >
-        <Ionicons
+        <Icon
           name={service.icon}
           size={resolvedIconSize}
           color={gradient.foreground}

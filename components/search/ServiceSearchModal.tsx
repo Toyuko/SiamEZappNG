@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useRef } from 'react';
 import {
   ActivityIndicator,
@@ -24,6 +23,7 @@ import type { ServiceItem } from '../../features/services/services.data';
 import { getCategoryLabel, getServiceDescription, getServiceTitle } from '../../features/services/service-display';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { SERVICE_ICON_SURFACE } from '../services/service-icon-surface';
+import { Icon } from '../ui/Icon';
 
 type ServiceSearchModalProps = {
   visible: boolean;
@@ -101,7 +101,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
             className="h-12 w-12 items-center justify-center rounded-xl"
             style={{ backgroundColor: tint }}
           >
-            <Ionicons name={item.icon} size={24} color={colors.primary} accessibilityIgnoresInvertColors />
+            <Icon name={item.icon} size={24} color={colors.primary} accessibilityIgnoresInvertColors />
           </View>
           <View className="min-w-0 flex-1">
             <Text className="text-base font-semibold leading-5" style={{ color: colors.foreground }} numberOfLines={1}>
@@ -114,7 +114,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
               {getCategoryLabel(item.category)}
             </Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+          <Icon name="chevron-forward" size={18} color={colors.muted} />
         </Pressable>
       );
     },
@@ -129,7 +129,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
         className="mb-4 h-14 w-14 items-center justify-center rounded-2xl"
         style={{ backgroundColor: isDark ? 'rgba(91, 118, 224, 0.2)' : 'rgba(44, 84, 198, 0.1)' }}
       >
-        <Ionicons name="search-outline" size={28} color={colors.primary} />
+        <Icon name="search-outline" size={28} color={colors.primary} />
       </View>
       <Text className="text-center text-lg font-bold" style={{ color: colors.foreground }}>
         {t('search.emptyTitle')}
@@ -171,7 +171,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
                   justifyContent: 'center',
                 }}
               >
-                <Ionicons name="arrow-back" size={24} color={colors.foreground} />
+                <Icon name="arrow-back" size={24} color={colors.foreground} />
               </Pressable>
               <Text className="flex-1 text-lg font-bold" style={{ color: colors.foreground }}>
                 {t('search.title')}
@@ -188,7 +188,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
               }}
             >
               <View className="pl-3.5">
-                <Ionicons name="search" size={20} color={colors.muted} />
+                <Icon name="search" size={20} color={colors.muted} />
               </View>
               <TextInput
                 ref={inputRef}
@@ -219,7 +219,7 @@ export function ServiceSearchModal({ visible, onClose, initialQuery = '' }: Serv
                 {isListening ? (
                   <ActivityIndicator size="small" color={colors.primary} />
                 ) : (
-                  <Ionicons name="mic-outline" size={22} color={colors.primary} />
+                  <Icon name="mic-outline" size={22} color={colors.primary} />
                 )}
               </Pressable>
             </View>

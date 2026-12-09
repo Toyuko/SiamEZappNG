@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
@@ -25,6 +24,7 @@ import { t } from '../../lib/i18n/i18n';
 import { radius, siam, spacing } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
+import { Icon } from '../../components/ui/Icon';
 
 type FormState = {
   title: string;
@@ -305,7 +305,7 @@ export default function SalesScreen() {
                           backgroundColor: 'rgba(15,23,42,0.55)',
                         }}
                       >
-                        <Ionicons name={listing.category === 'motorcycle' ? 'bicycle' : 'car-sport'} size={13} color="#ffffff" />
+                        <Icon name={listing.category === 'motorcycle' ? 'bicycle' : 'car-sport'} size={13} color="#ffffff" />
                         <Text className="text-[10px] font-semibold" style={{ color: '#ffffff' }}>
                           {t(listing.category === 'motorcycle' ? 'sales.categoryMotorcycles' : 'sales.categoryCars')}
                         </Text>
