@@ -29,7 +29,7 @@ import { useDocumentCapture } from '../../hooks/use-document-capture';
 import { formatDisplayDate } from '../../lib/datetime/format';
 import { t, type AppLanguage } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { elevation, iconSize, radius, siam, spacing, statusColors, textStyles } from '../../lib/theme/tokens';
+import { elevation, iconSize, iconWell, radius, siam, spacing, statusColors, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
@@ -261,7 +261,7 @@ export default function CaseDetailScreen() {
                     gap: spacing.stackMd,
                     padding: spacing.stackMd,
                     borderRadius: radius.md,
-                    backgroundColor: isDark ? 'rgba(21,89,214,0.18)' : siam.blue.tint,
+                    backgroundColor: isDark ? iconWell.dark : iconWell.light,
                   }}
                 >
                   <ActivityIndicator color={colors.primary} />

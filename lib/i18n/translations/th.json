@@ -1236,7 +1236,8 @@
     "liveLabel": "สด",
     "liveConnected": "เชื่อมต่ออัปเดตแบบเรียลไทม์แล้ว",
     "newMessageToast": "ข้อความใหม่จาก %{name}",
-    "leaveReview": "ให้คะแนนและรีวิว"
+    "leaveReview": "ให้คะแนนและรีวิว",
+    "remark": "หมายเหตุ"
   },
   "review": {
     "sheetTitle": "ให้คะแนนประสบการณ์ของคุณ",

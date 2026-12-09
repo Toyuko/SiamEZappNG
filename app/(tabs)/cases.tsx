@@ -16,7 +16,7 @@ import { useCases } from '../../hooks/use-cases';
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius, siam, spacing, textStyles } from '../../lib/theme/tokens';
+import { radius, spacing, surfaces, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type TabId = 'active' | 'completed';
@@ -77,14 +77,14 @@ export default function CasesScreen() {
               onPress={() => setTab(item.id)}
               style={{
                 flex: 1,
-                minHeight: 40,
+                minHeight: touchTarget,
                 justifyContent: 'center',
                 borderRadius: radius.full,
                 alignItems: 'center',
-                backgroundColor: selected ? siam.blue.DEFAULT : 'transparent',
+                backgroundColor: selected ? colors.primary : 'transparent',
               }}
             >
-              <Text style={{ ...textStyles.label, color: selected ? '#FFFFFF' : colors.muted }}>{item.label}</Text>
+              <Text style={{ ...textStyles.label, color: selected ? surfaces.white : colors.muted }}>{item.label}</Text>
             </Pressable>
           );
         })}

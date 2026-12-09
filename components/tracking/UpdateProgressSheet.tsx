@@ -29,7 +29,7 @@ import {
 } from '../../services/trackingApi';
 import { Button } from '../ui/Button';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius, spacing } from '../../lib/theme/tokens';
+import { radius, scrim, spacing, statusColors } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { t } from '../../lib/i18n/i18n';
 
@@ -58,7 +58,7 @@ export function UpdateProgressSheet({
   onClose,
   onSaved,
 }: UpdateProgressSheetProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const language = useLanguageStore((state) => state.language);
   const [status, setStatus] = useState<TrackingStatus>(currentStatus ?? steps[0]?.key ?? 'DOCUMENTS_PENDING');
   const [notes, setNotes] = useState(currentNotes ?? '');
@@ -346,7 +346,7 @@ export function UpdateProgressSheet({
             </View>
 
             {message ? (
-              <Text className="text-sm" style={{ color: message === t('tracking.updateSaved') ? colors.success : '#d97706' }}>
+              <Text className="text-sm" style={{ color: message === t('tracking.updateSaved') ? colors.success : isDark ? statusColors.error.fgDark : statusColors.error.fg }}>
                 {message}
               </Text>
             ) : null}
@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     justifyContent: 'flex-end',
-    backgroundColor: 'rgba(0,0,0,0.45)',
+    backgroundColor: scrim,
   },
   sheet: {
     maxHeight: '88%',

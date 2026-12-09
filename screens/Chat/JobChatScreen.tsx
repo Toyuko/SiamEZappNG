@@ -20,7 +20,7 @@ import { getFreelancerJobById } from '../../features/freelancer/freelancer.api';
 import { toGiftedChatMessage, toGiftedChatMessages } from '../../lib/chat/message-mapper';
 import { t } from '../../lib/i18n/i18n';
 import { prepareTrackingImage } from '../../lib/uploads/tracking-image';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { elevation, iconSize, onHero, radius, spacing, statusColors, surfaces, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import {
   fetchJobChatHistory,
@@ -333,10 +333,10 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
       },
       composer: { color: colors.foreground },
       send: { color: colors.primary },
-      bubbleLeft: { backgroundColor: isDark ? '#1e293b' : '#f3f4f6' },
-      bubbleRight: { backgroundColor: siam.blue.DEFAULT },
+      bubbleLeft: { backgroundColor: isDark ? statusColors.neutral.bgDark : statusColors.neutral.bg },
+      bubbleRight: { backgroundColor: colors.primary },
       textLeft: { color: colors.foreground },
-      textRight: { color: '#ffffff' },
+      textRight: { color: surfaces.white },
     }),
     [colors.background, colors.border, colors.card, colors.foreground, colors.primary, isDark],
   );
@@ -366,15 +366,18 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
               accessibilityRole="button"
               accessibilityLabel={t('chat.viewJobDetails')}
               style={{
-                paddingHorizontal: 12,
-                paddingVertical: 8,
-                borderRadius: 999,
-                backgroundColor: 'rgba(255,255,255,0.2)',
+                minHeight: touchTarget,
+                justifyContent: 'center',
+                paddingHorizontal: spacing.small,
+                borderRadius: radius.full,
+                backgroundColor: onHero.chipFill,
                 borderWidth: 1,
-                borderColor: 'rgba(255,255,255,0.35)',
+                borderColor: onHero.ghostBorder,
               }}
             >
-              <Text style={{ color: '#ffffff', fontSize: 12, fontWeight: '700' }}>{t('chat.viewJobDetails')}</Text>
+              <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '700', color: onHero.text }}>
+                {t('chat.viewJobDetails')}
+              </Text>
             </Pressable>
           }
         />
@@ -385,7 +388,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
                 width: 8,
                 height: 8,
                 borderRadius: 4,
-                backgroundColor: isLive ? '#22c55e' : colors.muted,
+                backgroundColor: isLive ? colors.success : colors.muted,
               }}
             />
             <Text className="text-xs font-medium" style={{ color: colors.muted }}>
@@ -451,30 +454,28 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
               accessibilityRole="button"
               accessibilityLabel={t('chat.send')}
               style={{
-                marginRight: 8,
-                marginBottom: 6,
-                backgroundColor: disabled ? (isDark ? '#475569' : '#94a3b8') : siam.blue.DEFAULT,
-                borderRadius: 22,
-                paddingHorizontal: 16,
-                paddingVertical: 11,
+                marginRight: spacing.compact,
+                marginBottom: spacing.compact - 2,
+                backgroundColor: colors.primary,
+                // Disabled reads as dimmed primary, like Button.
+                opacity: disabled ? 0.55 : 1,
+                borderRadius: radius.full,
+                minHeight: touchTarget,
+                paddingHorizontal: spacing.standard,
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: 6,
+                gap: spacing.compact - 2,
                 minWidth: 92,
                 justifyContent: 'center',
-                shadowColor: siam.blue.dark,
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: disabled ? 0 : 0.28,
-                shadowRadius: 4,
-                elevation: disabled ? 0 : 3,
+                ...(disabled || isDark ? null : elevation.raised),
               }}
             >
               {uploading ? (
-                <ActivityIndicator size="small" color="#ffffff" />
+                <ActivityIndicator size="small" color={surfaces.white} />
               ) : (
-                <SendIcon size={18} color="#ffffff" strokeWidth={2.5} />
+                <SendIcon size={iconSize.md} color={surfaces.white} strokeWidth={2.5} />
               )}
-              <Text style={{ color: '#ffffff', fontWeight: '700', fontSize: 15 }}>
+              <Text style={{ ...textStyles.bodyStrong, color: surfaces.white }}>
                 {uploading ? t('chat.uploading') : sending ? t('chat.sending') : t('chat.send')}
               </Text>
             </Pressable>
@@ -508,7 +509,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
           );
         }}
         textInputProps={{
-          style: { color: colors.foreground, fontSize: 16, lineHeight: 22 },
+          style: { ...textStyles.body, color: colors.foreground },
           placeholder: t('chat.placeholder'),
           placeholderTextColor: colors.muted,
         }}

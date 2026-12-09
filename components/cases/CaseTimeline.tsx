@@ -8,7 +8,7 @@ import {
   stageState,
 } from '../../features/cases/case-progress';
 import { t } from '../../lib/i18n/i18n';
-import { iconSize, radius, spacing, statusColors, textStyles } from '../../lib/theme/tokens';
+import { iconSize, radius, spacing, statusColors, surfaces, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 /**
@@ -21,6 +21,8 @@ export function CaseTimeline({ status }: { status: unknown }) {
   const blocked = needsClientAction(status);
   const success = isDark ? statusColors.success.fgDark : statusColors.success.fg;
   const warn = isDark ? statusColors.error.fgDark : statusColors.error.fg;
+  /** Glyph on a solid status dot: white in light themes, the deep tone on the pale dark-theme fill. */
+  const onSuccess = isDark ? statusColors.success.bgDark : surfaces.white;
 
   if (normalized === 'cancelled') {
     return <Text style={{ ...textStyles.body, color: colors.muted }}>{t('caseNext.cancelled')}</Text>;
@@ -58,9 +60,9 @@ export function CaseTimeline({ status }: { status: unknown }) {
                 }}
               >
                 {state === 'done' ? (
-                  <Check size={iconSize.sm} color="#FFFFFF" strokeWidth={3} />
+                  <Check size={iconSize.sm} color={onSuccess} strokeWidth={3} />
                 ) : isCurrent ? (
-                  <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#FFFFFF' }} />
+                  <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: surfaces.white }} />
                 ) : (
                   <Text style={{ ...textStyles.caption, fontWeight: '600', color: colors.muted }}>{index + 1}</Text>
                 )}

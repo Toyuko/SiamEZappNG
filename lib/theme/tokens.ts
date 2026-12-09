@@ -294,6 +294,9 @@ export function accentTint(hue: AccentHue, alpha = 0.1): string {
 /** Dimmed backdrop behind sheets and modals. */
 export const scrim = 'rgba(5,15,40,0.45)';
 
+/** Near-black backdrop behind a full-screen image or PDF preview. */
+export const lightboxScrim = 'rgba(0,0,0,0.85)';
+
 /** Height of the drag-handle pill at the top of a sheet. */
 export const sheetHandle = { width: 40, height: 5 } as const;
 

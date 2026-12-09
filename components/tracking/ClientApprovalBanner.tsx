@@ -5,7 +5,7 @@ import { Clock, ShieldCheck } from 'lucide-react-native';
 import { Button } from '../ui/Button';
 import { getAutoApprovalRemainingMs } from '../../lib/jobs/auto-approve';
 import { JOB_AUTO_APPROVE_MS } from '../../lib/jobs/constants';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { iconSize, radius, siam, spacing, statusColors, surfaces, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { t } from '../../lib/i18n/i18n';
 
@@ -22,7 +22,7 @@ export function ClientApprovalBanner({
   confirming = false,
   error = null,
 }: ClientApprovalBannerProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const [remainingMs, setRemainingMs] = useState(() => getAutoApprovalRemainingMs(completionSubmittedAt));
 
   useEffect(() => {
@@ -57,7 +57,7 @@ export function ClientApprovalBanner({
             justifyContent: 'center',
           }}
         >
-          <ShieldCheck size={22} color="#ffffff" />
+          <ShieldCheck size={iconSize.lg} color={surfaces.white} />
         </View>
         <View style={{ flex: 1 }}>
           <Text className="text-base font-semibold" style={{ color: colors.primary }}>
@@ -86,7 +86,7 @@ export function ClientApprovalBanner({
       />
 
       {error ? (
-        <Text className="text-sm" style={{ color: '#d97706' }}>
+        <Text accessibilityRole="alert" style={{ ...textStyles.body, color: isDark ? statusColors.error.fgDark : statusColors.error.fg }}>
           {error}
         </Text>
       ) : null}
