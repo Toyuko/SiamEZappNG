@@ -9,7 +9,7 @@ artifact: https://claude.ai/artifact/SoyqVR6VpVTq4wUT8bU1nC. The images are not 
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Expo SDK 58; expo-doctor passes | Partly | SDK 58.1.2. expo-doctor 19/20: react-native 0.88.1 installed, 0.88.2 expected |
+| Expo SDK 58; expo-doctor passes | Pass | SDK 58.1.2. expo-doctor 20/20 after bumping react-native 0.88.1 → 0.88.2 |
 | Typecheck: no new errors | Pass | `npm run typecheck` → 0 errors |
 | `npm test` green | Pass | 42 files, 212 tests |
 | `npm run test:e2e` green | Pass | 1/1. Run on installed Chromium 1234; the pinned Chromium 1217 download stalled |
@@ -52,7 +52,7 @@ artifact: https://claude.ai/artifact/SoyqVR6VpVTq4wUT8bU1nC. The images are not 
 
 ## Decisions for the owner
 
-1. Bump react-native 0.88.1 → 0.88.2 so expo-doctor passes fully (dependency change).
+1. ~~Bump react-native 0.88.1 → 0.88.2~~ — approved and done 2026-12-10; expo-doctor 20/20.
 2. Input/card border hairlines are ~1.2–1.3:1 (decorative; fields are identified by fill and label). Darken or keep?
 3. Delete unused `components/services/PopularServicesGrid.tsx` and `ServiceDiscoveryCard.tsx`?
 4. The `ez_trumpet.wav` notification sound needs a native rebuild (EAS) — not run without permission.
@@ -63,6 +63,7 @@ artifact: https://claude.ai/artifact/SoyqVR6VpVTq4wUT8bU1nC. The images are not 
 ## Not verified
 
 - iOS (no Mac in this setup).
+- The react-native 0.88.2 patch on a native Android build (web, unit and e2e checks only).
 - Android checked by hand for login, home, services, book and More only.
 - Font scale 1.4× on device.
 - Member screens used mocked API responses (fixture data); chat had no message fixture.

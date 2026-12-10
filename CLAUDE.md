@@ -7,7 +7,7 @@ Part of the **SiamEZ platform**: this Expo app is the mobile client; the website
 @AGENTS.md
 
 ## Stack
-- Expo SDK 55, React Native 0.83, React 19.2, TypeScript ~5.9, **Expo Router** (`app/`, entry `expo-router/entry`)
+- Expo SDK 58, React Native 0.88, React 19.3, TypeScript ~6.0, **Expo Router** (`app/`, entry `expo-router/entry`)
 - Styling: NativeWind 4 + Tailwind 3 (`tailwind.config.js`, `global.css`)
 - State/data: Zustand (`store/`), TanStack Query (`lib/query`), API client `lib/api.ts`
 - Realtime: Pusher (`services/pusherService.ts`); notifications: expo-notifications (`lib/notifications`, `services/notificationService.ts`)
@@ -25,12 +25,12 @@ Part of the **SiamEZ platform**: this Expo app is the mobile client; the website
 ## Checks (used by /test, /audit, /review-changes, /deploy-check)
 | Check | Command | Notes |
 |---|---|---|
-| Typecheck | `npm run typecheck` | passes as of 2026-12-08 |
-| Unit/integration | `npm test` | 33 files / 145 tests pass |
+| Typecheck | `npm run typecheck` | passes as of 2026-12-10 |
+| Unit/integration | `npm test` | 42 files / 212 tests pass (2026-12-10) |
 | Coverage | `npm run test:coverage` | thresholds in vitest.config.ts |
 | E2E | `npm run test:e2e` | needs `npx playwright install chromium`; builds web export |
 | Lint | — | **no ESLint configured**; typecheck is the static check |
-| Expo health | `npx expo-doctor` | 2026-12-08: missing peer `expo-asset` (required by expo-audio) + 4 patch mismatches — pending owner decision |
+| Expo health | `npx expo-doctor` | 20/20 pass as of 2026-12-10 (SDK 58, react-native 0.88.2) |
 | Native run | `npm run android` | Android SDK + JDK 17 present; iOS needs a Mac/EAS |
 
 ## Rules
