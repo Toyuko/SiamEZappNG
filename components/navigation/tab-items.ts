@@ -54,7 +54,9 @@ export const TAB_ITEMS: Record<TabRoute, TabItem> = {
     lucide: Calendar,
   },
   cases: {
-    labelKey: 'tabs.cases',
+    // 'My cases' / 'เคสของฉัน' (same as the home quick action): 'My Services' / 'บริการของฉัน'
+    // was cut to 'My Servi…' / 'บริการขอ…' in a five-tab bar.
+    labelKey: 'home.quick.cases',
     sf: { default: 'briefcase', selected: 'briefcase.fill' },
     material: 'work-outline',
     lucide: Briefcase,

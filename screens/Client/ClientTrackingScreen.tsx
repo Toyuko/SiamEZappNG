@@ -18,6 +18,7 @@ import { SupportChatButton } from '../../features/support';
 import { useClientJobTracking } from '../../hooks/use-client-job-tracking';
 import { useJobTrackingRealtime } from '../../hooks/use-job-tracking-realtime';
 import { t } from '../../lib/i18n/i18n';
+import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { isAwaitingReviewStatus } from '../../lib/jobs/auto-approve';
 import { isReviewEligible } from '../../lib/jobs/review-eligibility';
 import { reviewDismissedKey, reviewSubmittedKey } from '../../lib/jobs/review-storage';
@@ -40,6 +41,7 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
     router.replace('/(tabs)/cases');
   }, [router]);
   const { colors } = useTheme();
+  const language = useLanguageStore((state) => state.language);
   const { isGuest, accessToken } = useAuthStore();
   const isFocused = useIsFocused();
   const { data, isLoading, isError, refetch, error, isRefetching } = useClientJobTracking(jobId);
@@ -146,6 +148,13 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
   }
 
   const { job, steps, trackingHistory, isTrackable } = data;
+  // Show the step name ("DLT Exam & Processing"), not the raw enum ("DLT_EXAM_PREP").
+  const currentStep = steps?.find((step) => step.key === job.trackingStatus);
+  const currentStatusLabel = currentStep
+    ? language === 'th'
+      ? currentStep.th
+      : currentStep.en
+    : (job.trackingStatus ?? '—');
   const showApprovalBanner =
     isAwaitingReviewStatus(job.status) &&
     job.trackingStatus === 'DELIVERED' &&
@@ -241,7 +250,7 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
             </Text>
           )}
           <Text className="mt-2 text-xs" style={{ color: colors.muted }}>
-            {t('tracking.currentStatus')}: {job.trackingStatus ?? '—'}
+            {t('tracking.currentStatus')}: {currentStatusLabel}
           </Text>
         </Card>
 
