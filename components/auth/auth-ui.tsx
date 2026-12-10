@@ -65,12 +65,16 @@ export function AuthHeading({ title, subtitle }: { title: string; subtitle: stri
   );
 }
 
-/** The SiamEZ brand logo (blue circle + gold elephant). */
+/**
+ * The SiamEZ brand logo (blue circle + gold elephant).
+ * Uses the transparent cut-out: assets/siamez-logo.png has a black square behind the circle,
+ * which showed as a black ring around the logo.
+ */
 export function AuthLogo({ size = 84 }: { size?: number }) {
   return (
     <Image
-      source={require('../../assets/siamez-logo.png')}
-      style={{ alignSelf: 'center', width: size, height: size, borderRadius: size / 2 }}
+      source={require('../../assets/brand/siamez-logo-transparent.png')}
+      style={{ alignSelf: 'center', width: size, height: size }}
       resizeMode="contain"
       accessibilityLabel="SiamEZ logo"
     />
