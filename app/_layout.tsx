@@ -99,7 +99,8 @@ function RootNavigator() {
     if (launchComplete || !isReady) {
       return;
     }
-    const fallbackMs = launchVariant === 'brief' ? 1_200 : 2_000;
+    // Allow the full intro clip (~12s) + fade before force-dismissing.
+    const fallbackMs = launchVariant === 'brief' ? 4_000 : 14_000;
     const timeout = setTimeout(() => setLaunchComplete(true), fallbackMs);
     return () => clearTimeout(timeout);
   }, [isReady, launchComplete, launchVariant]);
