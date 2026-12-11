@@ -236,7 +236,7 @@ SC.push({ d: 5, cap: ['เปลี่ยนทักษะเป็นราย
 // 2 DOWNLOAD & SIGN UP ----------------------------------------
 SC.push({ d: 10, cap: ['สมัครง่าย ในไม่กี่นาที', 'Sign up in minutes'],
   sub: [[0.2, 3.0, 'ดาวน์โหลด SiamEZ เลือกภาษาไทยหรืออังกฤษ', 'Download SiamEZ and pick ไทย or English.'], [3.0, 6.6, 'แตะ สมัครสมาชิก แล้วเลือกประเภทบัญชี ฟรีแลนซ์', 'Tap Sign Up and choose Account type: Freelancer.'],
-    [6.6, 8.8, 'กรอกชื่อ อีเมล เบอร์โทร และรหัสผ่าน', 'Enter your name, email, phone and password,'], [8.8, 9.9, 'หรือเข้าสู่ระบบด้วย Google หรือ LINE ก็ได้', 'or continue with Google or LINE.']],
+    [6.6, 8.8, 'กรอกชื่อ อีเมล เบอร์โทร และรหัสผ่าน', 'Enter your name, email, phone and password,'], [8.8, 9.9, 'หรือใช้ Google หรือ LINE ก็ได้', 'or continue with Google or LINE.']],
   taps: [[0.8, 190, 208], [1.95, 190, 208], [2.7, UI_LANG === 'th' ? 296 : 348, 72], [3.6, 262, 738], [5.0, 195, 173]],
   ev: [[1.8, 'pop'], [2.75, 'swish']],
   cam: [[0, 1, ...DEF], [0.3, 1.35, 190, 230], [2.0, 1.35, 190, 230], [2.3, 1.55, 300, 140], [2.95, 1.55, 300, 140], [3.25, 1.25, 220, 640], [3.8, 1.25, 220, 640], [4.1, 1.05, ...DEF], [4.4, 1.5, 195, 190], [6.2, 1.5, 195, 190], [6.7, 1.3, 195, 380], [8.7, 1.3, 195, 380], [9.2, 1.3, 195, 640], [10, 1.3, 195, 640]],
@@ -412,7 +412,7 @@ SC.push({ d: 11, cap: ['อัปเดตลูกค้าได้ทุก�
 
 // 7 LIVE TRANSIT & CHAT ---------------------------------------
 SC.push({ d: 9, cap: ['แชร์ตำแหน่งสด + แชทกับลูกค้า', 'Live location + instant chat'],
-  sub: [[0.2, 2.4, 'กำลังเดินทางไปหาลูกค้า? เปิด การเดินทางแบบสด', 'Heading to the client? Turn on Live Transit.'], [2.4, 4.2, 'ระบบแชร์ตำแหน่งทุก 15 วินาที', 'Your location is shared every 15 seconds,'], [4.2, 5.9, 'เฉพาะเมื่อคุณเคลื่อนที่', "only when you've moved."], [5.9, 8.8, 'และคุยกับลูกค้าได้ทันทีในแชท', 'And you can message the client right away.']],
+  sub: [[0.2, 2.4, 'ระหว่างเดินทาง เปิด การเดินทางแบบสด', 'Heading to the client? Turn on Live Transit.'], [2.4, 4.2, 'ระบบแชร์ตำแหน่งทุก 15 วินาที', 'Your location is shared every 15 seconds,'], [4.2, 5.9, 'เฉพาะเมื่อคุณเคลื่อนที่', "only when you've moved."], [5.9, 8.8, 'และคุยกับลูกค้าได้ทันทีในแชท', 'And you can message the client right away.']],
   taps: [[0.8, 330, 461], [1.6, 195, 478], [6.0, 318, 770], [7.1, 352, 796]], ev: [[3.0, 'blip'], [4.2, 'blip'], [5.4, 'blip'], [7.15, 'send'], [8.0, 'notify']],
   cam: [[0, 1, ...DEF], [0.4, 1.35, 260, 480], [0.9, 1.35, 260, 480], [1.2, 1.2, 195, 440], [1.8, 1.2, 195, 440], [2.3, 1, ...DEF], [5.6, 1.1, 230, 520], [6.2, 1.1, 230, 520], [6.6, 1.2, 195, 640], [8.8, 1.2, 195, 640], [9, 1.2, 195, 640]],
   f(t) {
@@ -470,7 +470,7 @@ SC.push({ d: 9, cap: ['แชร์ตำแหน่งสด + แชทกั
 
 // 8 FINISH & GET PAID -----------------------------------------
 SC.push({ d: 12, cap: ['งานเสร็จ รับเงิน', 'Finish the job. Get paid.'],
-  sub: [[0.2, 1.4, 'งานเสร็จแล้ว กด ทำเสร็จแล้ว', 'All done? Tap Mark as Done.'], [1.4, 3.2, 'งานจะแสดงว่า รอลูกค้าอนุมัติ', 'The job shows Awaiting client approval.'], [3.2, 5.9, 'ถ้าลูกค้าไม่ตรวจสอบภายใน 1 ชั่วโมง ระบบจะปล่อยเงินให้อัตโนมัติ', 'No review within an hour? Payment is released automatically.'], [5.9, 8.9, 'ยอดเงินย้ายจาก รอเคลียร์ ไปเป็น รายได้รวม', 'Your earnings move from Pending Clearance to Total Earned,'], [8.9, 11.8, 'พร้อมรีวิวจากลูกค้า', 'and a client review comes in.']],
+  sub: [[0.2, 1.4, 'งานเสร็จแล้ว กด ทำเสร็จแล้ว', 'All done? Tap Mark as Done.'], [1.4, 3.2, 'สถานะจะเป็น รอลูกค้าอนุมัติ', 'The job shows Awaiting client approval.'], [3.2, 5.9, 'ถ้าลูกค้าไม่ตรวจภายใน 1 ชั่วโมง ระบบปล่อยเงินให้อัตโนมัติ', 'No review within an hour? Payment is released automatically.'], [5.9, 8.9, 'ยอดเงินย้ายจาก รอเคลียร์ ไปเป็น รายได้รวม', 'Your earnings move from Pending Clearance to Total Earned,'], [8.9, 11.8, 'พร้อมรีวิวจากลูกค้า', 'and a client review comes in.']],
   taps: [[0.9, 195, 646]], ev: [[5.3, 'success'], [7.6, 'ding'], [9.2, 'pop']],
   cam: [[0, 1, ...DEF], [0.5, 1.45, 195, 600], [5.6, 1.45, 195, 600], [6.0, 1, ...DEF], [6.4, 1.55, 195, 197], [8.7, 1.55, 195, 197], [9.2, 1.3, 195, 470], [12, 1.3, 195, 470]],
   f(t) {
@@ -504,7 +504,7 @@ SC.push({ d: 12, cap: ['งานเสร็จ รับเงิน', 'Finish
 
 // 9 LEVEL UP --------------------------------------------------
 SC.push({ d: 7, cap: ['อัปเกรดเป็นสมาชิกพิเศษ', 'Level up: Special Member'],
-  sub: [[0.2, 1.6, 'อยากไปได้ไกลกว่านี้? อัปเกรดเป็นสมาชิกพิเศษ', 'Ready for more? Upgrade to Special Member:'], [1.6, 3.0, 'ได้แสดงก่อนในฟีดงาน', 'priority placement in the job feed,'], [3.0, 4.2, 'ค่าคอมมิชชั่นแพลตฟอร์มลดลง', 'a lower platform commission,'], [4.2, 6.8, 'และได้ป้ายฟรีแลนซ์ยืนยันแล้ว', 'and a verified freelancer badge.']],
+  sub: [[0.2, 1.6, 'อยากได้มากกว่านี้? อัปเกรดเป็นสมาชิกพิเศษ', 'Ready for more? Upgrade to Special Member:'], [1.6, 3.0, 'ได้แสดงก่อนในฟีดงาน', 'priority placement in the job feed,'], [3.0, 4.2, 'ค่าคอมมิชชั่นลดลง', 'a lower platform commission,'], [4.2, 6.8, 'และได้ป้ายยืนยันตัวตน', 'and a verified freelancer badge.']],
   taps: [[5.4, 195, 720]], ev: [[1.8, 'tick'], [3.0, 'tick'], [4.2, 'tick']],
   cam: [[0, 1, ...DEF], [0.9, 1, ...DEF], [1.4, 1.3, 195, 560], [6.4, 1.3, 195, 560], [7, 1.2, 195, 520]],
   f(t) {
@@ -540,8 +540,15 @@ SC.push({ d: 5, cap: null,
   } });
 
 // ---------- timeline ----------
+const TM = MODE === 'main' && window.VO_TIMING && window.VO_TIMING.lang === LANG ? window.VO_TIMING : null;
 let acc = 0;
-SC.forEach((s, i) => { s.a = acc; acc += s.d; s.n = i + 1; });
+SC.forEach((s, i) => {
+  s.d0 = s.d; s.n = i + 1;
+  if (TM) s.d = TM.durations[i];
+  s.k = s.d0 / s.d; // scene-local animation time = real time * k
+  s.a = acc; acc += s.d;
+});
+if (TM) { let j = 0; SC.forEach(s => (s.sub || []).forEach(c => { const [a, b] = TM.subs[j++]; c[0] = a - s.a; c[1] = b - s.a; })); }
 const TOTAL = acc;
 
 const camAt = (cam, t) => {
@@ -591,7 +598,7 @@ function subHtml(txt) {
 function frame(tMain, opts = {}) {
   let i = SC.findIndex(s => tMain < s.a + s.d);
   if (i < 0) i = SC.length - 1;
-  const s = SC[i], t = Math.min(tMain - s.a, s.d - 1e-3);
+  const s = SC[i], tr0 = Math.min(tMain - s.a, s.d - 1e-3), t = tr0 * s.k;
   const r = s.f(t);
   const taps = tapsHtml(t, s.taps || []);
   // camera
@@ -621,9 +628,9 @@ function frame(tMain, opts = {}) {
   if (r.full && r.fullTop) body += r.full;
   // caption + subtitle
   if (opts.cap !== undefined) body += capHtml(opts.cap, opts.capO ?? 1);
-  else body += capHtml(s.cap, P(t, 0.05, 0.4) * (1 - P(t, s.d - 0.3, s.d - 0.02)));
+  else body += capHtml(s.cap, P(tr0, 0.05, 0.4) * (1 - P(tr0, s.d - 0.3, s.d - 0.02)));
   if (opts.subs !== false) {
-    const cue = (s.sub || []).find(c => t >= c[0] && t < c[1]);
+    const cue = (s.sub || []).find(c => tr0 >= c[0] && tr0 < c[1]);
     // TH version: English subtitles; EN version: Thai subtitles
     body += subHtml(cue ? (LANG === 'th' ? cue[3] : cue[2]) : '');
   }
@@ -652,8 +659,8 @@ window.renderAt = async (T) => {
 window.META = () => {
   const ev = [];
   SC.forEach(s => {
-    (s.taps || []).forEach(x => ev.push([s.a + x[0], 'tap']));
-    (s.ev || []).forEach(x => ev.push([s.a + x[0], x[1]]));
+    (s.taps || []).forEach(x => ev.push([s.a + x[0] / s.k, 'tap']));
+    (s.ev || []).forEach(x => ev.push([s.a + x[0] / s.k, x[1]]));
   });
   ev.sort((a, b) => a[0] - b[0]);
   if (MODE === 'cut') {
@@ -663,7 +670,7 @@ window.META = () => {
   }
   const subs = [];
   SC.forEach(s => (s.sub || []).forEach(c => subs.push([s.a + c[0], s.a + c[1], c[2], c[3]])));
-  return { dur: TOTAL, ev, subs, scenes: SC.map(s => [s.n, s.a, s.d]) };
+  return { dur: TOTAL, ev, subs, scenes: SC.map(s => [s.n, s.a, s.d, s.d0]) };
 };
 window.TOTAL = MODE === 'cut' ? CUT_TOTAL : TOTAL;
 })();

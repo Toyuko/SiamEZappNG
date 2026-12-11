@@ -2,10 +2,11 @@
 
 Usage: python3 tts.py <meta.json> <out.wav> <th|en> [main|cut]
 
-Each subtitle cue is synthesised separately and placed at its start time, so the voice
-stays in sync with the picture. A line that runs longer than its slot is sped up with
-ffmpeg's atempo filter (up to 1.25x). Beyond that it may run into the gap before the next
-cue, and the script reports it.
+Each subtitle line is synthesised separately (spoken at TTS_SPEED, default 1.15x Thai /
+1.1x English). In main mode each scene keeps its planned length or grows just enough to
+fit its lines; the plan is written to <out>.timing.json, which render.mjs (VO_TIMING=...)
+uses to stretch the scenes and retime the subtitles so picture, voice and subtitles agree.
+In cut mode lines are fitted into fixed slots (sped up to 1.25x at most).
 
 Auth: the API key is normally injected by the session's network proxy (a network secret
 for texttospeech.googleapis.com, header X-Goog-Api-Key). If the GOOGLE_TTS_API_KEY
@@ -74,25 +75,52 @@ if mode == "main":
 else:  # 15 s cut: one line per beat
     lines = {"th": ["มีทักษะ? เปลี่ยนเป็นรายได้กับ SiamEZ", "เลือกงานที่ใช่ กดรับงาน", "อัปเดตลูกค้าแบบสด ทุกขั้นตอน", "งานเสร็จ รับเงิน", "งานของคุณ เวลาของคุณ ดาวน์โหลด SiamEZ"],
              "en": ["Got skills? Turn them into income with SiamEZ.", "Pick a job. Tap Accept.", "Update clients live, every step.", "Finish the job. Get paid.", "Your work, your schedule. Download SiamEZ."]}[lang]
-    cues = list(zip([0.15, 3.1, 6.1, 10.1, 13.0], [2.95, 5.95, 9.95, 12.95, 14.9], lines))
+    cues = list(zip([0.15, 3.1, 6.1, 10.1, 12.0], [2.95, 5.95, 9.95, 11.9, 14.9], lines))
 
 voice = pick_voice()
 print("voice:", voice)
-dur = meta["dur"]
-track = np.zeros(int((dur + 2) * SR))
+SPEED = float(os.environ.get("TTS_SPEED", "1.15" if lang == "th" else "1.1"))
+GAP = 0.15
+clips = [synth(t, voice) for _, _, t in cues]
+clips = [tempo(x, SPEED) if abs(SPEED - 1) > 1e-3 else x for x in clips]
+L = lambda x: len(x) / SR
 warn = []
-for i, (a, b, text) in enumerate(cues):
-    x = synth(text, voice)
-    slot = b - a
-    nxt = cues[i + 1][0] if i + 1 < len(cues) else dur - 0.1
-    if len(x) / SR > slot:
-        f = min(1.25, (len(x) / SR) / slot)
-        x = tempo(x, f)
-        if len(x) / SR > nxt - a:
-            warn.append(f"{a:5.1f}s needs {len(x)/SR:.2f}s, has {nxt - a:.2f}s: {text}")
-    i0 = int(a * SR)
-    track[i0:i0 + len(x)] += x[: len(track) - i0]
-track = track[: int(dur * SR)]
+if mode == "main":
+    # Plan: each scene keeps its planned length, or grows just enough for its lines at a
+    # natural pace. Lines stay near their planned beat (scaled with the scene) but never overlap.
+    durs, starts = [], []
+    for n, a, d, d0 in [(s[0], s[1], s[2], s[3] if len(s) > 3 else s[2]) for s in meta["scenes"]]:
+        idx = [i for i, c in enumerate(cues) if a <= c[0] < a + d]
+        need = 0.2 + sum(L(clips[i]) for i in idx) + GAP * max(0, len(idx) - 1) + 0.3
+        D = max(d, round(need, 2))
+        cur, loc = 0.2, []
+        for i in idx:
+            st = max(cur, (cues[i][0] - a) * D / d)
+            loc.append(st); cur = st + L(clips[i]) + GAP
+        if loc and loc[-1] + L(clips[idx[-1]]) > D - 0.3:  # alignment pushed too late: pack tightly
+            cur, loc = 0.2, []
+            for i in idx: loc.append(cur); cur += L(clips[i]) + GAP
+        durs.append(D); starts.append(loc)
+    acc, place, subs = 0.0, [], []
+    for D, loc in zip(durs, starts):
+        place += [acc + x for x in loc]; acc += D
+    total = acc
+    for j, st in enumerate(place):
+        nxt = place[j + 1] if j + 1 < len(place) else total
+        subs.append([round(st, 3), round(min(nxt - 0.05, st + L(clips[j]) + 0.35), 3)])
+    json.dump({"lang": lang, "durations": durs, "subs": subs, "voice": voice, "speed": SPEED},
+              open(out_path.with_suffix(".timing.json"), "w"))
+    print(f"timeline {total:.2f}s (planned {meta['dur']}s)")
+else:
+    total = meta["dur"]; place = [c[0] for c in cues]
+    for j, (a, b, t) in enumerate(cues):
+        if L(clips[j]) > b - a:
+            clips[j] = tempo(clips[j], min(1.25, L(clips[j]) / (b - a)))
+            if L(clips[j]) > b - a + 0.05: warn.append(f"{a:5.1f}s needs {L(clips[j]):.2f}s, has {b - a:.2f}s: {t}")
+track = np.zeros(int((total + 2) * SR))
+for st, x in zip(place, clips):
+    i0 = int(st * SR); track[i0:i0 + len(x)] += x[: len(track) - i0]
+track = track[: int(total * SR)]
 track *= 0.89 / max(1e-9, np.abs(track).max())
 with wave.open(str(out_path), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

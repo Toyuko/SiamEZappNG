@@ -46,8 +46,10 @@ BPM = 110; BEAT = 60 / BPM; BAR = 4 * BEAT
 CH = [(60, 64, 67), (55, 59, 62), (57, 60, 64), (53, 57, 60)]  # C G Am F
 ROOT = [48, 43, 45, 41]
 L = np.zeros(N); R = np.zeros(N)
-end_drums = 80.0 if mode == "main" else 13.0
-final_hit = 81.0 if mode == "main" else 13.0
+if mode == "main" and meta.get("scenes"):
+    end_drums = meta["scenes"][-1][1]; final_hit = end_drums + 1.0  # closing scene
+else:
+    end_drums = final_hit = 13.0
 nbars = int(final_hit / BAR) + 1
 for b in range(nbars):
     t0 = b * BAR

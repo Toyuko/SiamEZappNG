@@ -1,4 +1,4 @@
-// Usage: node render.mjs <lang th|en> <mode main|cut> <outDir> [fps] [workers] [onlyFrame]
+// Usage: [VO_TIMING=timing.json] node render.mjs <lang th|en> <mode main|cut> <outDir> [fps] [workers] [onlyFrame]
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import fs from 'node:fs';
@@ -12,6 +12,7 @@ const url = `file://${here}/render.html?lang=${lang}&mode=${mode}`;
 const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--font-render-hinting=none'] });
 const mk = async () => {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  if (process.env.VO_TIMING) await p.addInitScript(`window.VO_TIMING = ${fs.readFileSync(process.env.VO_TIMING, 'utf8')};`);
   p.on('pageerror', e => console.error('PAGEERROR', e.message));
   await p.goto(url); const n = await p.evaluate(() => window.READY);
   return [p, n];
