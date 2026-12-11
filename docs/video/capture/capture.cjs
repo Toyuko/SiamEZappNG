@@ -12,7 +12,7 @@ const [lang = 'th', out = 'capture-out', base = 'http://127.0.0.1:4173'] = proce
 const TH = lang === 'th';
 const L = TH ? {
   toggle: 'TH', signUpHere: 'สมัครที่นี่', freelancer: 'ฟรีแลนซ์', createAccount: 'สร้างบัญชี', google: /Google/,
-  pending: 'รอการยืนยัน', verified: /ยืนยันแล้ว/, revenue: 'ติดตามรายได้', feed: 'ฟีดงาน', active: 'ติดตามงานที่กำลังทำ',
+  pending: 'รอการยืนยัน', verified: /^ยืนยันแล้ว/, revenue: 'ติดตามรายได้', feed: 'ฟีดงาน', active: 'ติดตามงานที่กำลังทำ',
   job: /ต่อใบขับขี่ \(รถยนต์\)/, accept: 'รับงานนี้', back: 'กลับไปพอร์ทัล', update: 'อัปเดตความคืบหน้า', step2: /นัดหมายแล้ว \//,
   note: 'นัดหมายที่ขนส่งบางนา พรุ่งนี้ 9:00 น.', gallery: 'อัปโหลดจากแกลเลอรี', save: 'บันทึกความคืบหน้า', live: 'เริ่มการเดินทางแบบสด',
   message: 'ข้อความ', chat: 'กำลังเดินทางไป ถึงในอีก 10 นาทีครับ 🙂', send: 'ส่ง', done: 'ทำเสร็จแล้ว', awaiting: 'รออนุมัติ', release: 'ยืนยันและปล่อยเงิน',
@@ -20,7 +20,7 @@ const L = TH ? {
   name: 'สมชาย ใจดี',
 } : {
   toggle: 'EN', signUpHere: 'Sign up here', freelancer: 'Freelancer', createAccount: 'Create account', google: /Google/,
-  pending: 'Verification pending', verified: /^Verified/, revenue: 'Revenue Tracker', feed: 'Job Feed', active: null,
+  pending: 'Verification pending', verified: /^Verified(?! freelancer)/, revenue: 'Revenue Tracker', feed: 'Job Feed', active: null,
   job: /Driver's licence renewal \(car\)/, accept: 'Accept this job', back: 'Back to portal', update: 'Update Progress', step2: /Appointment Set/,
   note: 'Appointment booked at Bang Na DLT, tomorrow 9:00.', gallery: 'Upload from Gallery', save: 'Save progress', live: 'Begin Live Transit',
   message: 'Message', chat: 'On my way, arriving in 10 min 🙂', send: 'Send', done: 'Mark as Done', awaiting: 'Awaiting approval', release: 'Confirm & Release Funds',
@@ -114,12 +114,14 @@ async function recorder(page, who) {
   // ---- Scene 3: verification
   log('scene', { n: 3 });
   await bring(F, lastV(text(F, L.createAccount)), 600, 600);
-  await tap(F, 'f', lastV(text(F, L.createAccount)), 2200);
+  await tap(F, 'f', lastV(text(F, L.createAccount)), 2200); const portalAt = Date.now();
   await focus('f', text(F, L.pending), 1.6, 2200);
+  // An admin verifies the account. The dashboard query stays fresh for 30 s (staleTime), so wait it
+  // out off camera in a skip span, then refetch on camera so the badge flips.
+  log('skipA', {}); await wait(Math.max(0, 31500 - (Date.now() - portalAt))); log('skipB', {});
   S.verification = 'verified';
-  await refetch(F); await wait(400);
-  if (!(await F.getByText(L.verified).count())) { await tap(F, 'f', lastV(F.getByText(TH ? 'หน้าแรก' : 'Home')), 600); await tap(F, 'f', lastV(F.getByText(L.freelancer)), 1500); }
-  await focus('f', F.getByText(L.verified), 1.6, 2600);
+  await refetch(F); await wait(900);
+  await focus('f', lastV(F.getByText(L.verified)), 1.6, 2600);
 
   // ---- Scene 4: dashboard tour
   log('scene', { n: 4 });
