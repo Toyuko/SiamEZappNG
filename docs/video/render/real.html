@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>SiamEZ video frame (real screens)</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff}#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#warm{position:absolute;left:-9999px;top:0}</style></head>
+<body><div id="stage"></div>
+<div id="warm"><span style="font:400 20px Prompt">ภาษาไทย ABC ฿1,200</span><span style="font:500 20px Prompt">ภาษาไทย ABC</span><span style="font:600 20px Prompt">ภาษาไทย ABC</span><span style="font:700 20px Prompt">ภาษาไทย ABC</span>
+<span style="font:400 20px 'IBM Plex Sans Thai'">ภาษาไทย ABC</span><span style="font:500 20px 'IBM Plex Sans Thai'">ภาษาไทย ABC</span><span style="font:600 20px 'IBM Plex Sans Thai'">ภาษาไทย ABC</span><span style="font:700 20px 'IBM Plex Sans Thai'">ภาษาไทย ABC</span></div>
+<script src="real.js"></script>
+<script>
+window.READY = (async () => {
+  const loads = [];
+  for (const f of ['Prompt', "'IBM Plex Sans Thai'"]) for (const w of [400, 500, 600, 700]) loads.push(document.fonts.load(`${w} 20px ${f}`, 'ภาษาไทย ABC 0123 ฿'));
+  await Promise.all(loads); await document.fonts.ready;
+  const imgs = ['siamez-logo.png', 'categories/driving-vehicle.jpg', 'categories/home-property.jpg', 'categories/translation-documents.jpg'];
+  await Promise.all(imgs.map(s => { const i = new Image(); i.src = '../../../assets/' + s; return i.decode().catch(() => {}); }));
+  return [...document.fonts].filter(f => f.status === 'loaded').length;
+})();
+</script></body></html>

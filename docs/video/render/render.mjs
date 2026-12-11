@@ -1,4 +1,4 @@
-// Usage: [VO_TIMING=timing.json] node render.mjs <lang th|en> <mode main|cut> <outDir> [fps] [workers] [onlyFrame]
+// Usage: [VO_TIMING=timing.json] [PAGE=real.html REAL_PLAN=plan.json] node render.mjs <lang th|en> <mode main|cut> <outDir> [fps] [workers] [onlyFrame]
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import fs from 'node:fs';
@@ -8,10 +8,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const [lang = 'th', mode = 'main', out = 'frames', fpsS = '30', wS = '4', only] = process.argv.slice(2);
 const fps = +fpsS, W = +wS;
 fs.mkdirSync(out, { recursive: true });
-const url = `file://${here}/render.html?lang=${lang}&mode=${mode}`;
-const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--font-render-hinting=none'] });
+const url = `file://${here}/${process.env.PAGE || 'render.html'}?lang=${lang}&mode=${mode}`;
+// Use the preinstalled Chromium when the resolved Playwright has no browser of its own.
+const exe = fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};
+const browser = await chromium.launch({ ...exe, args: ['--allow-file-access-from-files', '--font-render-hinting=none'] });
 const mk = async () => {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  if (process.env.REAL_PLAN) await p.addInitScript(`window.REAL = ${fs.readFileSync(process.env.REAL_PLAN, 'utf8')};`);
   if (process.env.VO_TIMING) await p.addInitScript(`window.VO_TIMING = ${fs.readFileSync(process.env.VO_TIMING, 'utf8')};`);
   p.on('pageerror', e => console.error('PAGEERROR', e.message));
   await p.goto(url); const n = await p.evaluate(() => window.READY);
