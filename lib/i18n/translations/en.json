@@ -1598,5 +1598,34 @@
         "subtitle": "Preferences and account settings"
       }
     }
+  },
+  "concierge": {
+    "title": "Ask SiamEZ",
+    "subtitle": "Find the right service, car, or property — then book or inquire",
+    "welcome": "Ask about services, bookings, cars, or real estate — I'll guide you to the right next step.",
+    "notices": {
+      "llm_unavailable": "AI replies are temporarily unavailable, so these are catalog suggestions. For a detailed answer, message us on LINE or use Contact.",
+      "rate_limited": "You're sending messages quickly. Please wait a minute and try again.",
+      "failed": "We couldn't reach Ask SiamEZ just now. Please try again in a moment."
+    },
+    "errors": {
+      "failed": "We couldn't reach Ask SiamEZ just now, so your message wasn't answered. Please send it again, or find our team under More → Contact.",
+      "rateLimited": "Your last message wasn't answered. Please send it again in a minute."
+    },
+    "goalUpdated": "Goal updated → %{goal}",
+    "journeyFocus": "Your goal: %{goal}",
+    "book": "Book",
+    "openLink": "Open",
+    "handoffHint": "Opens a chat with the SiamEZ team in another app",
+    "linkFailed": "We couldn't open that link. You can reach us at %{contact}",
+    "placeholder": "What do you need help with?",
+    "send": "Send message",
+    "sendShort": "Send",
+    "suggested": {
+      "moveToThailand": "I want to move to Thailand",
+      "findMotorcycle": "Find a motorcycle under 100,000 baht",
+      "registerVehicle": "Help me register a vehicle",
+      "rentProperty": "Show property for rent in Bangkok"
+    }
   }
 }

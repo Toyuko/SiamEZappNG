@@ -22,6 +22,8 @@ export type RouteGuardInput = {
   };
   /** Top-level / tab routes hidden during soft launch. */
   deferredRoutes: ReadonlySet<string>;
+  /** Screen that asked a guest to sign in (`login-return.ts`): opened after login instead of home. */
+  returnTo?: string | null;
 };
 
 /**
@@ -88,7 +90,9 @@ export function resolveRouteRedirect(input: RouteGuardInput): string | null {
     if (offBar) return offBar;
   }
   if (isAuthenticated && inAuthGroup) {
+    // Corporate accounts have no customer screens (no Cases tab) to return to.
     if (isCorporate) return '/(tabs)/corporate';
+    if (input.returnTo) return input.returnTo;
     if (isFreelancer) return '/(tabs)/freelancer';
     return '/(tabs)/home';
   }

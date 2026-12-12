@@ -30,6 +30,7 @@ import { useSoftLaunch } from '../hooks/use-soft-launch';
 import { useAutoUpdate } from '../hooks/useAutoUpdate';
 import { trackFunnel } from '../lib/analytics/funnel';
 import { isCorporateRole } from '../lib/auth/role';
+import { getLoginReturnPath, setLoginReturnPath } from '../lib/navigation/login-return';
 import { resolveRouteRedirect } from '../lib/navigation/route-guard';
 import { rootStackScreenOptions } from '../lib/navigation/stack-options';
 import { SOFT_LAUNCH_DEFERRED_ROUTES } from '../lib/soft-launch';
@@ -131,6 +132,11 @@ function RootNavigator() {
       return;
     }
 
+    // Signed in and redirected, or backed out of login: the return path is used up.
+    if (segments[0] !== '(auth)') {
+      setLoginReturnPath(null);
+    }
+
     const target = resolveRouteRedirect({
       segments,
       accessToken,
@@ -144,6 +150,7 @@ function RootNavigator() {
         showSmartMatch: softLaunch.showSmartMatch,
       },
       deferredRoutes: SOFT_LAUNCH_DEFERRED_ROUTES,
+      returnTo: getLoginReturnPath(),
     });
     if (!target) {
       return;

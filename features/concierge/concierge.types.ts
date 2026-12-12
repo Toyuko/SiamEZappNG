@@ -58,7 +58,18 @@ export type ConciergeReply = {
   journey?: ConciergeJourneyContext;
   goalChange?: GoalChangeSignal;
   explanations?: string[];
+  /**
+   * Set when the reply is a degraded fallback the customer should know about:
+   * `llm_unavailable`: AI configured but failed this turn (catalog reply instead);
+   * `rate_limited`: too many messages in a short window.
+   */
+  notice?: ConciergeNotice;
 };
+
+export type ConciergeNotice = 'llm_unavailable' | 'rate_limited';
+
+/** What the screen can show; `failed` is client-only: the server could not be reached. */
+export type ConciergeChatNotice = ConciergeNotice | 'failed';
 
 export type ConciergeHistoryItem = {
   role: 'user' | 'assistant';

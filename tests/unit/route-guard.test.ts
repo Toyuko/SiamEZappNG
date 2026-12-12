@@ -34,6 +34,14 @@ describe('resolveRouteRedirect', () => {
     expect(guest(['cases', '[id]'])).toBe('/(auth)/login');
   });
 
+  it('returns to the screen that asked for login, except for corporate accounts', () => {
+    const login = ['(auth)', 'login'];
+    expect(member(login)).toBe('/(tabs)/home');
+    expect(member(login, { returnTo: '/cases/abc' })).toBe('/cases/abc');
+    expect(member(login, { returnTo: '/cases/abc', isCorporate: true })).toBe('/(tabs)/corporate');
+    expect(resolveRouteRedirect({ ...base, isGuest: true, segments: login, returnTo: '/cases/abc' })).toBeNull();
+  });
+
   it('lets guests use public tabs', () => {
     for (const tab of ['home', 'services', 'book', 'account']) {
       expect(guest(['(tabs)', tab])).toBeNull();

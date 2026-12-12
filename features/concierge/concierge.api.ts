@@ -11,7 +11,14 @@ import type {
 
 const JOURNEY_KEY = CONCIERGE_JOURNEY_KEY;
 
+/**
+ * The server waits up to 20 s for the AI before sending its catalog fallback, so the app's
+ * default 15 s timeout would turn a slow reply into a failure.
+ */
+const CONCIERGE_TIMEOUT_MS = 30_000;
+
 export type {
+  ConciergeChatNotice,
   ConciergeDeepLink,
   ConciergeHistoryItem,
   ConciergeJourneyContext,
@@ -67,7 +74,10 @@ export async function sendConciergeMessage(input: {
       locale: input.locale ?? 'en',
       history: input.history ?? [],
       journey: journey ?? null,
-    }
+      // Lets the server say "the Cases tab" instead of a website path. Older servers ignore it.
+      client: 'app',
+    },
+    { timeoutMs: CONCIERGE_TIMEOUT_MS }
   );
   const reply = unwrapApiData(response);
   if (reply.journey) {
