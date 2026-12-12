@@ -1025,6 +1025,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
           secondaryLabel={stage === 'service' ? undefined : t('common.back')}
           onSecondary={stage === 'service' ? undefined : goBack}
           secondaryDisabled={bookingMutation.isPending}
+          bottomGap={spacing.small}
         />
       ) : null}
     </SafeAreaView>

@@ -66,6 +66,14 @@ export function fontFamilyForWeight(
 /** Thai stacked vowels and tone marks need at least 1.5× line height. */
 export const THAI_MIN_LINE_HEIGHT_RATIO = 1.5;
 
+/**
+ * Extra space (pt) between an iOS tab bar icon and its label. UIKit lays the label out for
+ * Latin ascenders, so Thai upper vowels and tone marks would touch the icon.
+ */
+export function tabLabelOffset(language: TypographyLanguage): number {
+  return language === 'th' ? 3 : 0;
+}
+
 /** React Native's default font size when a style does not set one. */
 const DEFAULT_FONT_SIZE = 14;
 

@@ -20,6 +20,7 @@ import {
   useSalesListings,
   useUpdateVehicleListing,
 } from '../../hooks/use-sales-listings';
+import { useHeaderBack } from '../../hooks/use-header-back';
 import { t } from '../../lib/i18n/i18n';
 import { accentForeground, radius, siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
@@ -78,6 +79,7 @@ function listingToForm(listing: SalesListing): FormState {
 
 export default function SalesScreen() {
   const router = useRouter();
+  const headerBack = useHeaderBack();
   const { colors } = useTheme();
   const user = useAuthStore((state) => state.user);
   const accessToken = useAuthStore((state) => state.accessToken);
@@ -205,7 +207,7 @@ export default function SalesScreen() {
     <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.screenPaddingX, paddingTop: spacing.stackMd, paddingBottom: 40 + VOICE_FAB_SCROLL_EXTRA, gap: spacing.sectionGap }}>
         <FadeInView delay={0} distance={22}>
-          <PageHeader title={t('sales.title')} subtitle={t('sales.subtitle')} />
+          <PageHeader {...headerBack} title={t('sales.title')} subtitle={t('sales.subtitle')} />
         </FadeInView>
         {loadingRemote ? (
           <Card compact>
@@ -226,18 +228,18 @@ export default function SalesScreen() {
         <Card>
           <View className="gap-3">
             <Input placeholder={t('sales.searchPlaceholder')} value={search} onChangeText={setSearch} />
-            <View className="flex-row gap-2">
-              <Button label={t('sales.categoryAll')} size="md" variant={category === 'all' ? 'primary' : 'secondary'} onPress={() => setCategory('all')} />
-              <Button label={t('sales.categoryCars')} size="md" variant={category === 'car' ? 'primary' : 'secondary'} onPress={() => setCategory('car')} />
-              <Button label={t('sales.categoryMotorcycles')} size="md" variant={category === 'motorcycle' ? 'primary' : 'secondary'} onPress={() => setCategory('motorcycle')} />
+            <View className="flex-row flex-wrap gap-2">
+              <Button label={t('sales.categoryAll')} size="md" fullWidth={false} variant={category === 'all' ? 'primary' : 'secondary'} onPress={() => setCategory('all')} />
+              <Button label={t('sales.categoryCars')} size="md" fullWidth={false} variant={category === 'car' ? 'primary' : 'secondary'} onPress={() => setCategory('car')} />
+              <Button label={t('sales.categoryMotorcycles')} size="md" fullWidth={false} variant={category === 'motorcycle' ? 'primary' : 'secondary'} onPress={() => setCategory('motorcycle')} />
             </View>
             <View className="flex-row gap-2">
-              <Input className="flex-1" placeholder={t('sales.minPrice')} value={minPrice} onChangeText={setMinPrice} keyboardType="numeric" />
-              <Input className="flex-1" placeholder={t('sales.maxPrice')} value={maxPrice} onChangeText={setMaxPrice} keyboardType="numeric" />
+              <View className="flex-1"><Input placeholder={t('sales.minPrice')} value={minPrice} onChangeText={setMinPrice} keyboardType="numeric" /></View>
+              <View className="flex-1"><Input placeholder={t('sales.maxPrice')} value={maxPrice} onChangeText={setMaxPrice} keyboardType="numeric" /></View>
             </View>
             <View className="flex-row gap-2">
-              <Input className="flex-1" placeholder={t('sales.minYear')} value={minYear} onChangeText={setMinYear} keyboardType="numeric" />
-              <Input className="flex-1" placeholder={t('sales.maxYear')} value={maxYear} onChangeText={setMaxYear} keyboardType="numeric" />
+              <View className="flex-1"><Input placeholder={t('sales.minYear')} value={minYear} onChangeText={setMinYear} keyboardType="numeric" /></View>
+              <View className="flex-1"><Input placeholder={t('sales.maxYear')} value={maxYear} onChangeText={setMaxYear} keyboardType="numeric" /></View>
             </View>
             <View className="flex-row flex-wrap gap-2">
               {(['latest', 'priceAsc', 'priceDesc', 'yearDesc', 'yearAsc'] as const).map((option) => (
@@ -245,6 +247,7 @@ export default function SalesScreen() {
                   key={option}
                   label={t(`sales.sort.${option}`)}
                   size="md"
+                  fullWidth={false}
                   variant={sort === option ? 'primary' : 'secondary'}
                   onPress={() => setSort(option)}
                 />
@@ -358,38 +361,44 @@ export default function SalesScreen() {
             <View className="mt-4 gap-2">
               <Input label={t('sales.form.title')} value={formState.title} onChangeText={(value) => setFormState((prev) => ({ ...prev, title: value }))} />
               <View className="flex-row gap-2">
-                <Input className="flex-1" label={t('sales.form.make')} value={formState.make} onChangeText={(value) => setFormState((prev) => ({ ...prev, make: value }))} />
-                <Input className="flex-1" label={t('sales.form.model')} value={formState.model} onChangeText={(value) => setFormState((prev) => ({ ...prev, model: value }))} />
+                <View className="flex-1"><Input label={t('sales.form.make')} value={formState.make} onChangeText={(value) => setFormState((prev) => ({ ...prev, make: value }))} /></View>
+                <View className="flex-1"><Input label={t('sales.form.model')} value={formState.model} onChangeText={(value) => setFormState((prev) => ({ ...prev, model: value }))} /></View>
               </View>
               <View className="flex-row gap-2">
-                <Input className="flex-1" label={t('sales.form.year')} value={formState.year} onChangeText={(value) => setFormState((prev) => ({ ...prev, year: value }))} keyboardType="numeric" />
-                <Input className="flex-1" label={t('sales.form.mileageKm')} value={formState.mileageKm} onChangeText={(value) => setFormState((prev) => ({ ...prev, mileageKm: value }))} keyboardType="numeric" />
+                <View className="flex-1"><Input label={t('sales.form.year')} value={formState.year} onChangeText={(value) => setFormState((prev) => ({ ...prev, year: value }))} keyboardType="numeric" /></View>
+                <View className="flex-1"><Input label={t('sales.form.mileageKm')} value={formState.mileageKm} onChangeText={(value) => setFormState((prev) => ({ ...prev, mileageKm: value }))} keyboardType="numeric" /></View>
               </View>
               <Input label={t('sales.form.priceAmount')} value={formState.priceAmount} onChangeText={(value) => setFormState((prev) => ({ ...prev, priceAmount: value }))} keyboardType="numeric" />
               <Input label={t('sales.form.heroImageUrl')} value={formState.heroImageUrl} onChangeText={(value) => setFormState((prev) => ({ ...prev, heroImageUrl: value }))} />
               <Input label={t('sales.form.description')} value={formState.description} onChangeText={(value) => setFormState((prev) => ({ ...prev, description: value }))} multiline numberOfLines={3} />
-              <View className="flex-row gap-2">
-                <Button label={t('sales.form.categoryCar')} size="md" variant={formState.category === 'car' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, category: 'car' }))} />
-                <Button label={t('sales.form.categoryMotorcycle')} size="md" variant={formState.category === 'motorcycle' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, category: 'motorcycle' }))} />
+              <View className="flex-row flex-wrap gap-2">
+                <Button label={t('sales.form.categoryCar')} size="md" fullWidth={false} variant={formState.category === 'car' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, category: 'car' }))} />
+                <Button label={t('sales.form.categoryMotorcycle')} size="md" fullWidth={false} variant={formState.category === 'motorcycle' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, category: 'motorcycle' }))} />
               </View>
-              <View className="flex-row gap-2">
-                <Button label={t('sales.status.available')} size="md" variant={formState.status === 'available' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, status: 'available' }))} />
-                <Button label={t('sales.status.reserved')} size="md" variant={formState.status === 'reserved' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, status: 'reserved' }))} />
-                <Button label={t('sales.status.sold')} size="md" variant={formState.status === 'sold' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, status: 'sold' }))} />
+              <View className="flex-row flex-wrap gap-2">
+                <Button label={t('sales.status.available')} size="md" fullWidth={false} variant={formState.status === 'available' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, status: 'available' }))} />
+                <Button label={t('sales.status.reserved')} size="md" fullWidth={false} variant={formState.status === 'reserved' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, status: 'reserved' }))} />
+                <Button label={t('sales.status.sold')} size="md" fullWidth={false} variant={formState.status === 'sold' ? 'primary' : 'secondary'} onPress={() => setFormState((prev) => ({ ...prev, status: 'sold' }))} />
               </View>
               <View className="mt-2 flex-row gap-2">
-                <Button
-                  label={
-                    createListing.isPending || updateListing.isPending
-                      ? 'Saving…'
-                      : isEditing
-                        ? t('sales.form.saveChanges')
-                        : t('sales.form.addListing')
-                  }
-                  gradient
-                  onPress={submitForm}
-                />
-                {isEditing ? <Button label={t('sales.form.cancelEdit')} variant="secondary" onPress={resetForm} /> : null}
+                <View className="flex-1">
+                  <Button
+                    label={
+                      createListing.isPending || updateListing.isPending
+                        ? 'Saving…'
+                        : isEditing
+                          ? t('sales.form.saveChanges')
+                          : t('sales.form.addListing')
+                    }
+                    gradient
+                    onPress={submitForm}
+                  />
+                </View>
+                {isEditing ? (
+                  <View className="flex-1">
+                    <Button label={t('sales.form.cancelEdit')} variant="secondary" onPress={resetForm} />
+                  </View>
+                ) : null}
               </View>
             </View>
           ) : null}
@@ -415,6 +424,7 @@ export default function SalesScreen() {
                     <Button
                       size="md"
                       label={t('sales.edit')}
+                      fullWidth={false}
                       variant="secondary"
                       onPress={() => {
                         setEditingId(listing.id);
@@ -424,6 +434,7 @@ export default function SalesScreen() {
                     <Button
                       size="md"
                       label={t('sales.delete')}
+                      fullWidth={false}
                       variant="secondary"
                       onPress={() =>
                         deleteListing.mutate(listing.id, {

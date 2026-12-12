@@ -9,6 +9,7 @@ import { Input } from '../components/ui/Input';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Section } from '../components/ui/Section';
 import { fetchUnifiedSearch } from '../features/search/unified-search.api';
+import { useHeaderBack } from '../hooks/use-header-back';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
 import { spacing } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
@@ -33,6 +34,7 @@ function openHref(router: ReturnType<typeof useRouter>, href?: string, id?: stri
 
 export default function UnifiedSearchScreen() {
   const router = useRouter();
+  const headerBack = useHeaderBack();
   const { colors } = useTheme();
   const language = useLanguageStore((s) => s.language);
   const locale = language === 'th' ? 'th' : 'en';
@@ -60,6 +62,7 @@ export default function UnifiedSearchScreen() {
         automaticallyAdjustKeyboardInsets
       >
         <PageHeader
+          {...headerBack}
           title="Search"
           subtitle="Unified Platform search — services, vehicles, properties, help."
         />

@@ -6,7 +6,7 @@ import { TAB_ITEMS } from '../../components/navigation/tab-items';
 import { useTabAudience } from '../../hooks/use-tab-audience';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { fontFamilyForWeight } from '../../lib/theme/fonts';
+import { fontFamilyForWeight, tabLabelOffset } from '../../lib/theme/fonts';
 import { useTheme } from '../../lib/theme/theme';
 import { iconWell, textStyles } from '../../lib/theme/tokens';
 
@@ -34,6 +34,7 @@ export default function TabsLayout() {
         default: { ...labelFont, color: colors.mutedText },
         selected: { ...labelFont, color: colors.link },
       }}
+      titlePositionAdjustment={{ vertical: tabLabelOffset(language) }}
       // iOS keeps the system material (Liquid Glass / chrome blur, which honours Reduce
       // Transparency); Android gets the opaque M3 surface — no real-time blur (skill §6).
       backgroundColor={Platform.OS === 'android' ? colors.card : undefined}

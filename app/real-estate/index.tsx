@@ -26,6 +26,7 @@ import {
   useRealEstateListings,
   useUpdatePropertyListing,
 } from '../../hooks/use-real-estate-listings';
+import { useHeaderBack } from '../../hooks/use-header-back';
 import { t } from '../../lib/i18n/i18n';
 import { accentForeground, radius, siam, spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
@@ -156,6 +157,7 @@ function bathsLabel(bathrooms: number | null) {
 
 export default function RealEstateScreen() {
   const router = useRouter();
+  const headerBack = useHeaderBack();
   const { colors } = useTheme();
   const user = useAuthStore((state) => state.user);
   const accessToken = useAuthStore((state) => state.accessToken);
@@ -319,7 +321,7 @@ export default function RealEstateScreen() {
         }}
       >
         <FadeInView delay={0} distance={22}>
-          <PageHeader title={t('realEstate.title')} subtitle={t('realEstate.subtitle')} />
+          <PageHeader {...headerBack} title={t('realEstate.title')} subtitle={t('realEstate.subtitle')} />
         </FadeInView>
 
         {loadingRemote ? (

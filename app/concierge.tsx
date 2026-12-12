@@ -9,7 +9,6 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { useTabBarHeight } from '../components/voice/voice-fab-layout';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -20,6 +19,8 @@ import {
   type ConciergeHistoryItem,
   type ConciergeServiceRecommendation,
 } from '../features/concierge/concierge.api';
+import { useHeaderBack } from '../hooks/use-header-back';
+import { t } from '../lib/i18n/i18n';
 import { useLanguageStore } from '../lib/i18n/useLanguageStore';
 import { spacing, surfaces } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
@@ -73,7 +74,7 @@ function openDeepLink(router: ReturnType<typeof useRouter>, href: string) {
 
 export default function ConciergeScreen() {
   const router = useRouter();
-  const tabBarHeight = useTabBarHeight();
+  const headerBack = useHeaderBack();
   const { colors } = useTheme();
   const language = useLanguageStore((s) => s.language);
   const locale = language === 'th' ? 'th' : 'en';
@@ -159,10 +160,10 @@ export default function ConciergeScreen() {
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? tabBarHeight : 0}
       >
         <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>
           <PageHeader
+            {...headerBack}
             title="AI Concierge"
             subtitle={
               primaryGoal
@@ -294,13 +295,16 @@ export default function ConciergeScreen() {
           <Pressable
             onPress={() => void send(draft)}
             disabled={sending}
+            accessibilityRole="button"
+            accessibilityLabel={t('chat.send')}
+            accessibilityState={{ disabled: sending, busy: sending }}
             className="h-11 items-center justify-center rounded-xl px-4"
             style={{ backgroundColor: colors.primary, opacity: sending ? 0.6 : 1 }}
           >
             {sending ? (
               <ActivityIndicator color={surfaces.white} />
             ) : (
-              <Text className="text-sm font-semibold text-white">Send</Text>
+              <Text className="text-sm font-semibold text-white">{t('chat.send')}</Text>
             )}
           </Pressable>
         </View>

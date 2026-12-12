@@ -11,6 +11,7 @@ import { Input } from '../components/ui/Input';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Section } from '../components/ui/Section';
 import { SupportChatButton, isChatwootEnabled } from '../features/support';
+import { useHeaderBack } from '../hooks/use-header-back';
 import { t } from '../lib/i18n/i18n';
 import { radius, spacing, surfaces } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
@@ -61,6 +62,7 @@ const SOCIAL_LINKS = [
 
 export default function ContactScreen() {
   const router = useRouter();
+  const headerBack = useHeaderBack();
   const { colors } = useTheme();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -145,7 +147,7 @@ export default function ContactScreen() {
         automaticallyAdjustKeyboardInsets
       >
         <FadeInView delay={0} distance={22}>
-          <PageHeader title={t('contact.title')} subtitle={t('contact.subtitle')} />
+          <PageHeader {...headerBack} title={t('contact.title')} subtitle={t('contact.subtitle')} />
         </FadeInView>
 
         {isChatwootEnabled() ? (

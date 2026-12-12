@@ -23,6 +23,11 @@ function isVoiceFabHidden(segments: string[]): boolean {
     return true;
   }
 
+  // The composer's Send button sits exactly where the FAB would.
+  if (top === 'concierge') {
+    return true;
+  }
+
   if (top === 'client' && (second === 'chat' || second === 'tracking')) {
     return true;
   }

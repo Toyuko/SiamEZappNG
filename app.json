@@ -17,7 +17,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.siamez.app",
-      "supportsTablet": true,
+      "supportsTablet": false,
       "buildNumber": "1",
       "associatedDomains": [
         "applinks:siam-ez.com",
@@ -180,7 +180,8 @@
         "expo-image-picker",
         {
           "photosPermission": "SiamEZ uses your photos so you can attach document scans to your booking or case.",
-          "cameraPermission": "SiamEZ uses the camera so you can photograph passports, visas, and other documents."
+          "cameraPermission": "SiamEZ uses the camera so you can photograph passports, visas, and other documents.",
+          "microphonePermission": "SiamEZ uses the microphone for voice search so you can find services by speaking."
         }
       ],
       "expo-font",
@@ -211,7 +212,9 @@
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "isIosBackgroundLocationEnabled": false,
-          "isAndroidBackgroundLocationEnabled": false
+          "isAndroidBackgroundLocationEnabled": false,
+          "motionUsagePermission": false,
+          "locationFullAccuracyPermission": false
         }
       ],
       [
@@ -224,7 +227,12 @@
           ]
         }
       ],
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       "expo-localization",
       "expo-web-browser",
       "expo-system-ui",
@@ -242,7 +250,6 @@
           }
         }
       ],
-      "expo-audio",
       "expo-asset",
       "expo-status-bar",
       [
