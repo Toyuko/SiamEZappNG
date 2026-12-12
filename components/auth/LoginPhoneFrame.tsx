@@ -1,11 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../../lib/theme/theme';
+import { deviceFrame, iconSize, spacing, textStyles } from '../../lib/theme/tokens';
+import { Icon } from '../ui/Icon';
 
-const FRAME_BG = '#111827';
 const STATUS_TIME = '3:05';
 
 type LoginPhoneFrameProps = {
@@ -15,7 +15,7 @@ type LoginPhoneFrameProps = {
 export function LoginPhoneFrame({ children }: LoginPhoneFrameProps) {
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const showOuterBezel = Platform.OS === 'web' && width >= 520;
   const phoneWidth = showOuterBezel ? Math.min(390, width - 48) : width;
 
@@ -23,7 +23,7 @@ export function LoginPhoneFrame({ children }: LoginPhoneFrameProps) {
     <View
       style={[
         styles.root,
-        { backgroundColor: showOuterBezel ? FRAME_BG : colors.background, paddingTop: showOuterBezel ? 24 : 0 },
+        { backgroundColor: showOuterBezel ? deviceFrame.backdrop : colors.background, paddingTop: showOuterBezel ? spacing.section : 0 },
       ]}
     >
       <View
@@ -38,15 +38,17 @@ export function LoginPhoneFrame({ children }: LoginPhoneFrameProps) {
           },
         ]}
       >
-        <View style={[styles.statusBar, { backgroundColor: colors.background }]}>
-          <Text style={[styles.statusTime, { color: colors.foreground }]}>{STATUS_TIME}</Text>
-          <View style={[styles.dynamicIsland, { backgroundColor: isDark ? '#000000' : '#000000' }]} />
-          <View style={styles.statusIcons}>
-            <Ionicons name="cellular" size={16} color={colors.foreground} />
-            <Ionicons name="wifi" size={16} color={colors.foreground} />
-            <Ionicons name="battery-full" size={18} color={colors.foreground} />
+        {showOuterBezel ? (
+          <View style={[styles.statusBar, { backgroundColor: colors.background }]}>
+            <Text style={[styles.statusTime, { color: colors.foreground }]}>{STATUS_TIME}</Text>
+            <View style={styles.dynamicIsland} />
+            <View style={styles.statusIcons}>
+              <Icon name="cellular" size={iconSize.sm} color={colors.foreground} />
+              <Icon name="wifi" size={iconSize.sm} color={colors.foreground} />
+              <Icon name="battery-full" size={iconSize.md} color={colors.foreground} />
+            </View>
           </View>
-        </View>
+        ) : null}
         <View style={[styles.screenContent, { backgroundColor: colors.background }]}>{children}</View>
       </View>
     </View>
@@ -65,7 +67,7 @@ const styles = StyleSheet.create({
   phoneBezel: {
     borderRadius: 44,
     borderWidth: 3,
-    borderColor: '#1f2937',
+    borderColor: deviceFrame.bezel,
     maxHeight: '96%',
   },
   statusBar: {
@@ -77,9 +79,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   statusTime: {
-    fontSize: 15,
-    fontWeight: '600',
-    letterSpacing: -0.2,
+    ...textStyles.bodyStrong,
     minWidth: 48,
   },
   dynamicIsland: {
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     width: 116,
     height: 32,
     borderRadius: 18,
-    backgroundColor: '#000000',
+    backgroundColor: deviceFrame.island,
   },
   statusIcons: {
     flexDirection: 'row',

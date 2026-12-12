@@ -1,20 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useIsFocused } from '@react-navigation/native';
 import {
   ActivityIndicator,
   Alert,
   Image,
-  KeyboardAvoidingView,
-  Platform,
   Pressable,
   Text,
   View,
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 import { Camera, Paperclip, Send as SendIcon } from 'lucide-react-native';
 import { Bubble, GiftedChat, type IMessage } from 'react-native-gifted-chat';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ErrorState } from '../../components/ui/error-state';
 import { LoadingState } from '../../components/ui/loading-state';
@@ -23,7 +20,7 @@ import { getFreelancerJobById } from '../../features/freelancer/freelancer.api';
 import { toGiftedChatMessage, toGiftedChatMessages } from '../../lib/chat/message-mapper';
 import { t } from '../../lib/i18n/i18n';
 import { prepareTrackingImage } from '../../lib/uploads/tracking-image';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { elevation, iconSize, onHero, radius, spacing, statusColors, surfaces, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import {
   fetchJobChatHistory,
@@ -82,10 +79,12 @@ async function resolveChatMetaFallback(
 
 export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
   const { user, userRole, isGuest, accessToken } = useAuthStore();
   const currentUserId = user?.id ?? '';
 
+  const [headerHeight, setHeaderHeight] = useState(0);
   const [messages, setMessages] = useState<IMessage[]>([]);
   const [meta, setMeta] = useState<JobChatMeta | null>(null);
   const [webParticipant, setWebParticipant] = useState<WebChatParticipant | null>(null);
@@ -149,7 +148,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
       return;
     }
     if (role === 'freelancer' && userRole === 'client') {
-      router.replace('/(tabs)/dashboard');
+      router.replace('/dashboard');
       return;
     }
     if (role === 'client' && userRole === 'freelancer') {
@@ -333,11 +332,11 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
         borderTopColor: colors.border,
       },
       composer: { color: colors.foreground },
-      send: { color: colors.primary },
-      bubbleLeft: { backgroundColor: isDark ? '#1e293b' : '#f3f4f6' },
-      bubbleRight: { backgroundColor: siam.blue.DEFAULT },
+      send: { color: colors.link },
+      bubbleLeft: { backgroundColor: isDark ? statusColors.neutral.bgDark : statusColors.neutral.bg },
+      bubbleRight: { backgroundColor: colors.primary },
       textLeft: { color: colors.foreground },
-      textRight: { color: '#ffffff' },
+      textRight: { color: surfaces.white },
     }),
     [colors.background, colors.border, colors.card, colors.foreground, colors.primary, isDark],
   );
@@ -352,7 +351,10 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
 
   return (
     <SafeAreaView className="flex-1" style={{ backgroundColor: colors.background }} edges={['top', 'left', 'right']}>
-      <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: spacing.stackSm }}>
+      <View
+        style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: spacing.stackSm }}
+        onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}
+      >
         <PageHeader
           title={headerTitle}
           subtitle={headerSubtitle}
@@ -364,15 +366,18 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
               accessibilityRole="button"
               accessibilityLabel={t('chat.viewJobDetails')}
               style={{
-                paddingHorizontal: 12,
-                paddingVertical: 8,
-                borderRadius: 999,
-                backgroundColor: 'rgba(255,255,255,0.2)',
+                minHeight: touchTarget,
+                justifyContent: 'center',
+                paddingHorizontal: spacing.small,
+                borderRadius: radius.full,
+                backgroundColor: onHero.chipFill,
                 borderWidth: 1,
-                borderColor: 'rgba(255,255,255,0.35)',
+                borderColor: onHero.ghostBorder,
               }}
             >
-              <Text style={{ color: '#ffffff', fontSize: 12, fontWeight: '700' }}>{t('chat.viewJobDetails')}</Text>
+              <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '700', color: onHero.text }}>
+                {t('chat.viewJobDetails')}
+              </Text>
             </Pressable>
           }
         />
@@ -383,7 +388,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
                 width: 8,
                 height: 8,
                 borderRadius: 4,
-                backgroundColor: isLive ? '#22c55e' : colors.muted,
+                backgroundColor: isLive ? colors.success : colors.muted,
               }}
             />
             <Text className="text-xs font-medium" style={{ color: colors.muted }}>
@@ -392,7 +397,7 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
           </View>
           {(sending || uploading) && (
             <View className="flex-row items-center gap-2">
-              <ActivityIndicator size="small" color={colors.primary} />
+              <ActivityIndicator size="small" color={colors.link} />
               <Text className="text-xs" style={{ color: colors.muted }}>
                 {uploading ? t('chat.uploading') : t('chat.sending')}
               </Text>
@@ -401,120 +406,114 @@ export function JobChatScreen({ jobId, role }: JobChatScreenProps) {
         </View>
       </View>
 
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
-      >
-        <GiftedChat
-          messages={messages}
-          onSend={(outgoing) => void onSend(outgoing)}
-          user={giftedUser}
-          placeholder={t('chat.placeholder')}
-          isSendButtonAlwaysVisible
-          renderAvatar={null}
-          keyboardAvoidingViewProps={{ enabled: false }}
-          messagesContainerStyle={chatTheme.wrapperStyle}
-          renderActions={() => (
-            <View style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: 4, gap: 2 }}>
-              <Pressable
-                onPress={() => void pickImageAndSend('gallery')}
-                disabled={sending || uploading}
-                accessibilityRole="button"
-                accessibilityLabel={t('chat.attachTitle')}
-                style={{ padding: 8 }}
-              >
-                <Paperclip size={22} color={colors.primary} strokeWidth={2} />
-              </Pressable>
-              <Pressable
-                onPress={() => void pickImageAndSend('camera')}
-                disabled={sending || uploading}
-                accessibilityRole="button"
-                accessibilityLabel={t('tracking.takePhoto')}
-                style={{ padding: 8 }}
-              >
-                <Camera size={22} color={colors.primary} strokeWidth={2} />
-              </Pressable>
-            </View>
-          )}
-          renderSend={(props) => {
-            const canSend = Boolean(props.text?.trim());
-            const disabled = !canSend || sending || uploading;
+      <GiftedChat
+        messages={messages}
+        onSend={(outgoing) => void onSend(outgoing)}
+        user={giftedUser}
+        isSendButtonAlwaysVisible
+        renderAvatar={null}
+        keyboardAvoidingViewProps={{
+          keyboardVerticalOffset: insets.top + headerHeight,
+        }}
+        messagesContainerStyle={chatTheme.wrapperStyle}
+        renderActions={() => (
+          <View style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: 4, gap: 2 }}>
+            <Pressable
+              onPress={() => void pickImageAndSend('gallery')}
+              disabled={sending || uploading}
+              accessibilityRole="button"
+              accessibilityLabel={t('chat.attachTitle')}
+              style={{ padding: 8 }}
+            >
+              <Paperclip size={22} color={colors.link} strokeWidth={2} />
+            </Pressable>
+            <Pressable
+              onPress={() => void pickImageAndSend('camera')}
+              disabled={sending || uploading}
+              accessibilityRole="button"
+              accessibilityLabel={t('tracking.takePhoto')}
+              style={{ padding: 8 }}
+            >
+              <Camera size={22} color={colors.link} strokeWidth={2} />
+            </Pressable>
+          </View>
+        )}
+        renderSend={(props) => {
+          const canSend = Boolean(props.text?.trim());
+          const disabled = !canSend || sending || uploading;
 
-            return (
-              <Pressable
-                onPress={() => {
-                  if (disabled || !props.onSend) {
-                    return;
-                  }
-                  props.onSend({ text: props.text?.trim() || ' ' }, true);
-                }}
-                disabled={disabled}
-                accessibilityRole="button"
-                accessibilityLabel={t('chat.send')}
-                style={{
-                  marginRight: 8,
-                  marginBottom: 6,
-                  backgroundColor: disabled ? (isDark ? '#475569' : '#94a3b8') : siam.blue.DEFAULT,
-                  borderRadius: 22,
-                  paddingHorizontal: 16,
-                  paddingVertical: 11,
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 6,
-                  minWidth: 92,
-                  justifyContent: 'center',
-                  shadowColor: siam.blue.dark,
-                  shadowOffset: { width: 0, height: 2 },
-                  shadowOpacity: disabled ? 0 : 0.28,
-                  shadowRadius: 4,
-                  elevation: disabled ? 0 : 3,
-                }}
-              >
-                {uploading ? (
-                  <ActivityIndicator size="small" color="#ffffff" />
-                ) : (
-                  <SendIcon size={18} color="#ffffff" strokeWidth={2.5} />
-                )}
-                <Text style={{ color: '#ffffff', fontWeight: '700', fontSize: 15 }}>
-                  {uploading ? t('chat.uploading') : sending ? t('chat.sending') : t('chat.send')}
-                </Text>
-              </Pressable>
-            );
-          }}
-          renderBubble={(props) => (
-            <Bubble
-              {...props}
-              wrapperStyle={{
-                right: { backgroundColor: chatTheme.bubbleRight.backgroundColor },
-                left: { backgroundColor: chatTheme.bubbleLeft.backgroundColor },
+          return (
+            <Pressable
+              onPress={() => {
+                if (disabled || !props.onSend) {
+                  return;
+                }
+                props.onSend({ text: props.text?.trim() || ' ' }, true);
               }}
-              textStyle={{
-                right: { color: chatTheme.textRight.color },
-                left: { color: chatTheme.textLeft.color },
+              disabled={disabled}
+              accessibilityRole="button"
+              accessibilityLabel={t('chat.send')}
+              style={{
+                marginRight: spacing.compact,
+                marginBottom: spacing.compact - 2,
+                backgroundColor: colors.primary,
+                // Disabled reads as dimmed primary, like Button.
+                opacity: disabled ? 0.55 : 1,
+                borderRadius: radius.full,
+                minHeight: touchTarget,
+                paddingHorizontal: spacing.standard,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: spacing.compact - 2,
+                minWidth: 92,
+                justifyContent: 'center',
+                ...(disabled || isDark ? null : elevation.raised),
               }}
+            >
+              {uploading ? (
+                <ActivityIndicator size="small" color={surfaces.white} />
+              ) : (
+                <SendIcon size={iconSize.md} color={surfaces.white} strokeWidth={2.5} />
+              )}
+              <Text style={{ ...textStyles.bodyStrong, color: surfaces.white }}>
+                {uploading ? t('chat.uploading') : sending ? t('chat.sending') : t('chat.send')}
+              </Text>
+            </Pressable>
+          );
+        }}
+        renderBubble={(props) => (
+          <Bubble
+            {...props}
+            wrapperStyle={{
+              right: { backgroundColor: chatTheme.bubbleRight.backgroundColor },
+              left: { backgroundColor: chatTheme.bubbleLeft.backgroundColor },
+            }}
+            textStyle={{
+              right: { color: chatTheme.textRight.color },
+              left: { color: chatTheme.textLeft.color },
+            }}
+          />
+        )}
+        renderMessageImage={(props) => {
+          const uri = props.currentMessage?.image;
+          if (!uri) {
+            return null;
+          }
+          return (
+            <Image
+              source={{ uri }}
+              style={{ width: 200, height: 140, borderRadius: 12, margin: 4 }}
+              resizeMode="cover"
+              accessibilityLabel={t('tracking.viewAttachment')}
             />
-          )}
-          renderMessageImage={(props) => {
-            const uri = props.currentMessage?.image;
-            if (!uri) {
-              return null;
-            }
-            return (
-              <Image
-                source={{ uri }}
-                style={{ width: 200, height: 140, borderRadius: 12, margin: 4 }}
-                resizeMode="cover"
-                accessibilityLabel={t('tracking.viewAttachment')}
-              />
-            );
-          }}
-          textInputProps={{
-            style: { color: colors.foreground, fontSize: 16, lineHeight: 22 },
-            placeholderTextColor: colors.muted,
-          }}
-        />
-      </KeyboardAvoidingView>
+          );
+        }}
+        textInputProps={{
+          style: { ...textStyles.body, color: colors.foreground },
+          placeholder: t('chat.placeholder'),
+          placeholderTextColor: colors.muted,
+        }}
+      />
     </SafeAreaView>
   );
 }

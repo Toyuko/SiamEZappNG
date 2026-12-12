@@ -1,270 +1,59 @@
-import { Tabs } from 'expo-router';
-import {
-  Briefcase,
-  Calendar,
-  Car,
-  CircleUserRound,
-  FileText,
-  Gauge,
-  HardHat,
-  Home,
-  LayoutGrid,
-  Mail,
-  Menu,
-  User,
-  type LucideIcon,
-} from 'lucide-react-native';
-import { View } from 'react-native';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { NativeTabs } from 'expo-router/native-tabs';
+import { Platform } from 'react-native';
 
+import { TAB_ITEMS } from '../../components/navigation/tab-items';
+import { useTabAudience } from '../../hooks/use-tab-audience';
 import { t } from '../../lib/i18n/i18n';
+import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
+import { fontFamilyForWeight, tabLabelOffset } from '../../lib/theme/fonts';
 import { useTheme } from '../../lib/theme/theme';
-import { useAuthStore } from '../../store/auth-store';
+import { iconWell, textStyles } from '../../lib/theme/tokens';
 
-const TAB_ICON_SIZE = 24;
-
-function TabBarIcon({
-  focused,
-  Icon,
-  activeColor,
-  inactiveColor,
-}: {
-  focused: boolean;
-  Icon: LucideIcon;
-  activeColor: string;
-  inactiveColor: string;
-}) {
-  const { isDark } = useTheme();
-  const tint = isDark ? 'rgba(91, 118, 224, 0.28)' : 'rgba(44, 84, 198, 0.14)';
-  const color = focused ? activeColor : inactiveColor;
-
-  return (
-    <View
-      style={{
-        alignItems: 'center',
-        justifyContent: 'center',
-        minWidth: TAB_ICON_SIZE + 4,
-        minHeight: TAB_ICON_SIZE + 4,
-        paddingHorizontal: 14,
-        paddingVertical: 5,
-        borderRadius: 14,
-        backgroundColor: focused ? tint : 'transparent',
-      }}
-    >
-      <Icon size={TAB_ICON_SIZE} color={color} strokeWidth={2} />
-    </View>
-  );
-}
-
+/**
+ * Platform tab bar on iOS (UITabBar — Liquid Glass on iOS 26) and Android (Material 3
+ * bottom navigation). Web uses `_layout.web.tsx`: native tabs on web are a text-only pill
+ * fixed to the top of the page.
+ *
+ * Only the current audience's tabs are rendered (see `lib/navigation/tab-config.ts`). A tab
+ * that is not rendered cannot be navigated to; the route guard redirects such links.
+ */
 export default function TabsLayout() {
-  const { colors } = useTheme();
-  const { isGuest, userRole, user } = useAuthStore();
-  const isFreelancer = userRole === 'freelancer' || user?.role === 'freelancer';
-  const hideWhenGuest: { href: null } | Record<string, never> = isGuest ? { href: null } : {};
-  const hideWhenMember: { href: null } | Record<string, never> = isGuest ? {} : { href: null };
-  const hideFreelancerTabForClient: { href: null } | Record<string, never> =
-    isFreelancer ? {} : { href: null };
+  const { colors, isDark } = useTheme();
+  // Subscribe so labels and the label font follow EN ⇄ TH.
+  const language = useLanguageStore((state) => state.language);
+  const { tabs } = useTabAudience();
+
+  const labelFont = { fontFamily: fontFamilyForWeight('600', language), fontSize: textStyles.caption.fontSize };
 
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarStyle: {
-          backgroundColor: colors.card,
-          borderTopColor: colors.border,
-          borderTopWidth: 1,
-          height: 78,
-          paddingBottom: 12,
-          paddingTop: 8,
-        },
-        tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '600',
-          marginTop: 4,
-          letterSpacing: 0.2,
-        },
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.mutedText,
+    <NativeTabs
+      tintColor={colors.link}
+      iconColor={{ default: colors.mutedText, selected: colors.primary }}
+      labelStyle={{
+        default: { ...labelFont, color: colors.mutedText },
+        selected: { ...labelFont, color: colors.link },
       }}
+      titlePositionAdjustment={{ vertical: tabLabelOffset(language) }}
+      // iOS keeps the system material (Liquid Glass / chrome blur, which honours Reduce
+      // Transparency); Android gets the opaque M3 surface — no real-time blur (skill §6).
+      backgroundColor={Platform.OS === 'android' ? colors.card : undefined}
+      indicatorColor={isDark ? iconWell.dark : iconWell.light}
+      rippleColor={isDark ? iconWell.dark : iconWell.light}
+      labelVisibilityMode="labeled"
     >
-      <Tabs.Screen
-        name="home"
-        options={{
-          title: t('tabs.home'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={Home}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
+      {tabs.map((name) => {
+        const item = TAB_ITEMS[name];
+        return (
+          <NativeTabs.Trigger key={name} name={name}>
+            <NativeTabs.Trigger.Icon
+              sf={item.sf}
+              src={<NativeTabs.Trigger.VectorIcon family={MaterialIcons} name={item.material} />}
             />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="services"
-        options={{
-          title: t('tabs.services'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={LayoutGrid}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          ...hideWhenMember,
-        }}
-      />
-      <Tabs.Screen
-        name="sales"
-        options={{
-          title: t('tabs.sales'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={Car}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="book"
-        options={{
-          title: t('tabs.book'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={Calendar}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          ...hideWhenGuest,
-        }}
-      />
-      <Tabs.Screen
-        name="freelancer"
-        options={{
-          title: t('tabs.freelancer'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={HardHat}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          ...hideWhenGuest,
-          ...hideFreelancerTabForClient,
-        }}
-      />
-      <Tabs.Screen
-        name="contact"
-        options={{
-          title: t('tabs.contact'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={Mail}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          ...hideWhenMember,
-        }}
-      />
-      <Tabs.Screen
-        name="dashboard"
-        options={{
-          title: t('tabs.dashboard'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={Gauge}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          href: null,
-        }}
-      />
-      <Tabs.Screen
-        name="cases"
-        options={{
-          title: t('tabs.cases'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={Briefcase}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          ...hideWhenGuest,
-        }}
-      />
-      <Tabs.Screen
-        name="documents"
-        options={{
-          title: t('tabs.documents'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={FileText}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          href: null,
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: t('tabs.profile'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={User}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          href: null,
-        }}
-      />
-      <Tabs.Screen
-        name="more"
-        options={{
-          title: t('tabs.more'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={Menu}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          ...hideWhenGuest,
-        }}
-      />
-      <Tabs.Screen
-        name="account"
-        options={{
-          title: t('tabs.account'),
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon
-              focused={focused}
-              Icon={CircleUserRound}
-              activeColor={colors.primary}
-              inactiveColor={colors.mutedText}
-            />
-          ),
-          ...hideWhenMember,
-        }}
-      />
-    </Tabs>
+            <NativeTabs.Trigger.Label>{t(item.labelKey)}</NativeTabs.Trigger.Label>
+          </NativeTabs.Trigger>
+        );
+      })}
+    </NativeTabs>
   );
 }

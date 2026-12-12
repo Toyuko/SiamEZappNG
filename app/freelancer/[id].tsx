@@ -33,7 +33,7 @@ export default function FreelancerJobDetailScreen() {
       return;
     }
     if (userRole === 'client') {
-      router.replace('/(tabs)/dashboard');
+      router.replace('/dashboard');
     }
   }, [accessToken, isGuest, router, userRole]);
 
@@ -118,7 +118,7 @@ export default function FreelancerJobDetailScreen() {
         />
 
         {data?.status === 'completed' ? (
-          <Text className="text-center text-sm" style={{ color: '#d97706' }}>
+          <Text className="text-center text-sm" style={{ color: colors.danger }}>
             {t('freelancer.awaitingClientApproval')}
           </Text>
         ) : null}

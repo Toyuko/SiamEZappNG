@@ -1,9 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 
 import { ReviewBottomSheet } from '../../components/ReviewBottomSheet';
 import { Button } from '../../components/ui/Button';
@@ -15,13 +14,15 @@ import { Card } from '../../components/ui/Card';
 import { ErrorState } from '../../components/ui/error-state';
 import { LoadingState } from '../../components/ui/loading-state';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { SupportChatButton } from '../../features/support';
 import { useClientJobTracking } from '../../hooks/use-client-job-tracking';
 import { useJobTrackingRealtime } from '../../hooks/use-job-tracking-realtime';
 import { t } from '../../lib/i18n/i18n';
+import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { isAwaitingReviewStatus } from '../../lib/jobs/auto-approve';
 import { isReviewEligible } from '../../lib/jobs/review-eligibility';
 import { reviewDismissedKey, reviewSubmittedKey } from '../../lib/jobs/review-storage';
-import { spacing } from '../../lib/theme/tokens';
+import { onHero, radius, spacing, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { approveClientJob } from '../../services/trackingApi';
 import { useAuthStore } from '../../store/auth-store';
@@ -40,6 +41,7 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
     router.replace('/(tabs)/cases');
   }, [router]);
   const { colors } = useTheme();
+  const language = useLanguageStore((state) => state.language);
   const { isGuest, accessToken } = useAuthStore();
   const isFocused = useIsFocused();
   const { data, isLoading, isError, refetch, error, isRefetching } = useClientJobTracking(jobId);
@@ -146,6 +148,13 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
   }
 
   const { job, steps, trackingHistory, isTrackable } = data;
+  // Show the step name ("DLT Exam & Processing"), not the raw enum ("DLT_EXAM_PREP").
+  const currentStep = steps?.find((step) => step.key === job.trackingStatus);
+  const currentStatusLabel = currentStep
+    ? language === 'th'
+      ? currentStep.th
+      : currentStep.en
+    : (job.trackingStatus ?? '—');
   const showApprovalBanner =
     isAwaitingReviewStatus(job.status) &&
     job.trackingStatus === 'DELIVERED' &&
@@ -188,16 +197,16 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
 
       <ScrollView
         contentContainerStyle={{ padding: 16, gap: spacing.sectionGap, paddingBottom: 32 }}
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.primary} />}
+        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.link} />}
       >
         <PageHeader
           title={job.title}
           subtitle={
-            <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-              <Text style={{ color: 'rgba(255,255,255,0.92)', fontSize: 16, lineHeight: 24 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.small - 2 }}>
+              <Text style={{ ...textStyles.body, color: onHero.textMuted }}>
                 {t('tracking.pageTitle')}
               </Text>
-              <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12 }}>#{job.id}</Text>
+              <Text style={{ ...textStyles.caption, color: onHero.textMuted }}>#{job.id}</Text>
               <LiveIndicator active={isLive} />
             </View>
           }
@@ -209,15 +218,18 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
               accessibilityRole="button"
               accessibilityLabel={t('tracking.openChat')}
               style={{
-                paddingHorizontal: 12,
-                paddingVertical: 8,
-                borderRadius: 999,
-                backgroundColor: 'rgba(255,255,255,0.2)',
+                minHeight: touchTarget,
+                justifyContent: 'center',
+                paddingHorizontal: spacing.small,
+                borderRadius: radius.full,
+                backgroundColor: onHero.chipFill,
                 borderWidth: 1,
-                borderColor: 'rgba(255,255,255,0.35)',
+                borderColor: onHero.ghostBorder,
               }}
             >
-              <Text style={{ color: '#ffffff', fontSize: 12, fontWeight: '700' }}>{t('tracking.openChat')}</Text>
+              <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '700', color: onHero.text }}>
+                {t('tracking.openChat')}
+              </Text>
             </Pressable>
           }
         />
@@ -238,7 +250,7 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
             </Text>
           )}
           <Text className="mt-2 text-xs" style={{ color: colors.muted }}>
-            {t('tracking.currentStatus')}: {job.trackingStatus ?? '—'}
+            {t('tracking.currentStatus')}: {currentStatusLabel}
           </Text>
         </Card>
 
@@ -291,6 +303,15 @@ export function ClientTrackingScreen({ jobId }: ClientTrackingScreenProps) {
             ) : null}
           </Card>
         )}
+
+        <SupportChatButton
+          variant="secondary"
+          context={{
+            source: 'job',
+            jobId,
+            service: 'general',
+          }}
+        />
       </ScrollView>
 
       <ReviewBottomSheet

@@ -17,7 +17,7 @@ import { Star, X } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '../lib/i18n/i18n';
-import { radius, spacing } from '../lib/theme/tokens';
+import { radius, spacing, surfaces } from '../lib/theme/tokens';
 import { useTheme } from '../lib/theme/theme';
 import { submitJobReview } from '../services/trackingApi';
 
@@ -60,8 +60,8 @@ function StarRatingRow({
           >
             <Star
               size={32}
-              color={filled ? colors.primary : colors.muted}
-              fill={filled ? colors.primary : 'transparent'}
+              color={filled ? colors.link : colors.muted}
+              fill={filled ? colors.link : 'transparent'}
               strokeWidth={filled ? 0 : 2}
             />
           </Pressable>
@@ -213,9 +213,9 @@ export function ReviewBottomSheet({
                 }}
               >
                 {submitting ? (
-                  <ActivityIndicator color="#ffffff" accessibilityLabel={t('review.submitting')} />
+                  <ActivityIndicator color={surfaces.white} accessibilityLabel={t('review.submitting')} />
                 ) : (
-                  <Text className="text-base font-semibold" style={{ color: '#ffffff' }}>
+                  <Text className="text-base font-semibold" style={{ color: surfaces.white }}>
                     {t('review.submitReview')}
                   </Text>
                 )}

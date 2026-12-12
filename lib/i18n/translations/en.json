@@ -4,13 +4,24 @@
     "back": "Back",
     "next": "Next",
     "submit": "Submit",
+    "cancel": "Cancel",
     "tryAgain": "Try again",
-    "unknownUser": "Unknown user"
+    "unknownUser": "Unknown user",
+    "offlineBanner": "You’re offline. Some actions may not work until you’re back online.",
+    "pageNotFoundTitle": "Page not found",
+    "pageNotFoundBody": "This link isn’t available in the app. Browse services or contact us for help.",
+    "close": "Close",
+    "dismissNotification": "Dismiss notification",
+    "remove": "Remove",
+    "share": "Share",
+    "crashBody": "Please try again. If this keeps happening, contact SiamEZ support."
   },
   "cta": {
     "getStarted": "Get Started",
     "bookNow": "Book Now",
-    "learnMore": "Learn More"
+    "bookAService": "Book a Service",
+    "learnMore": "Learn More",
+    "bookThisService": "Book This Service"
   },
   "trust": {
     "happyClients": "Happy Clients",
@@ -81,21 +92,61 @@
   "profile": {
     "heroSubtitle": "Manage your account, notifications, and support.",
     "guestSubtitle": "Create an account or book a service to unlock the full client portal.",
-    "signInLink": "Already have an account? Sign in"
+    "signInLink": "Already have an account? Sign in",
+    "privacyPolicy": "Privacy policy",
+    "termsOfService": "Terms of service",
+    "deleteAccount": "Delete account",
+    "deleteAccountTitle": "Delete your account?",
+    "deleteAccountMessage": "You can request permanent deletion of your SiamEZ account and personal data on our website. You can also contact support if you need help.",
+    "contactSupport": "Contact support",
+    "openDeletionPage": "Open deletion page",
+    "chatWithSiamEZSubtitle": "Message our support team in the app",
+    "logOut": "Log Out",
+    "logOutConfirmTitle": "Log out?",
+    "logOutConfirmBody": "You’ll need to sign in again to see your cases.",
+    "groupActivity": "Your activity",
+    "casesHint": "Track bookings and next steps",
+    "documentsHint": "Upload and view your files",
+    "notifications": "Notifications",
+    "notificationsHint": "Manage alerts in your device settings",
+    "groupAccount": "Account",
+    "updateDetails": "Update personal details",
+    "updateDetailsHint": "Our team updates name, phone, passport or address for you",
+    "groupHelp": "Help & legal",
+    "whatsapp": "WhatsApp chat",
+    "groupSecurity": "Privacy & security",
+    "version": "Version %{version}"
+  },
+  "support": {
+    "chatWithSiamEZ": "Chat with SiamEZ",
+    "offlineTitle": "You're offline",
+    "offlineMessage": "Connect to the internet to chat with SiamEZ, then try again.",
+    "retry": "Retry",
+    "unavailableTitle": "Chat unavailable",
+    "unavailableMessage": "Support chat is not available right now. Please try again later or use another contact method.",
+    "identityError": "We couldn't start support chat for this account. Please try again.",
+    "aboutThisCase": "Chat about this case",
+    "askAboutService": "Ask about this service"
   },
   "tabs": {
     "home": "Home",
     "services": "Services",
     "sales": "Sales",
+    "realEstate": "Property",
     "book": "Book",
     "contact": "Contact",
     "dashboard": "Dashboard",
-    "cases": "Cases",
+    "cases": "My Services",
     "documents": "Documents",
     "profile": "Profile",
     "more": "More",
     "account": "Account",
-    "freelancer": "Freelancer"
+    "freelancer": "Freelancer",
+    "freelancers": "Freelancers",
+    "corporate": "Insights",
+    "corporateJobs": "Jobs",
+    "corporateAds": "Create Ad",
+    "corporateProfile": "My Profile"
   },
   "settings": {
     "title": "Preferences",
@@ -113,15 +164,91 @@
     "sponsored": "Sponsored",
     "title": "Advertise with SiamEZ",
     "subtitle": "Reach thousands of clients — your ad could be here.",
-    "cta": "Learn more"
+    "cta": "Learn more",
+    "mock": {
+      "kristieLtd": {
+        "advertiser": "Kristie Ltd.",
+        "title": "Luxury Lifestyle Concierge",
+        "subtitle": "Bespoke experiences, premium events & exclusive services across Thailand.",
+        "offer": "SiamEZ partner perks",
+        "cta": "Explore"
+      },
+      "healthCheckup": {
+        "advertiser": "Bangkok Hospital",
+        "title": "Expat Health Checkup Package",
+        "subtitle": "Full blood work, doctor consult & English report — book this week.",
+        "offer": "฿2,999 — Save ฿1,500",
+        "cta": "Book now"
+      },
+      "airportTransfer": {
+        "advertiser": "SiamEZ Ride",
+        "title": "Premium Airport Transfer",
+        "subtitle": "Suvarnabhumi or Don Mueang pickup with English-speaking driver.",
+        "offer": "20% off first ride",
+        "cta": "Get quote"
+      },
+      "expatInsurance": {
+        "advertiser": "AXA Thailand",
+        "title": "Expat Health Insurance",
+        "subtitle": "Hospital network nationwide. Visa-compliant plans from ฿12,000/yr.",
+        "offer": "Free quote in 24 hrs",
+        "cta": "Compare plans"
+      },
+      "drivingLicense": {
+        "advertiser": "Thai Drive Academy",
+        "title": "Thai Driving License for Expats",
+        "subtitle": "English instructors, BTS pickup & same-day test booking support.",
+        "offer": "฿4,500 all-inclusive",
+        "cta": "Start course"
+      },
+      "visaExtension": {
+        "advertiser": "Siam Legal Partners",
+        "title": "Visa & Work Permit Support",
+        "subtitle": "Tourist, ED & retirement extensions — documents reviewed in 48 hrs.",
+        "offer": "Free eligibility check",
+        "cta": "Consult now"
+      },
+      "certifiedTranslation": {
+        "advertiser": "Bangkok Translators",
+        "title": "Certified Document Translation",
+        "subtitle": "Birth certs, marriage licenses & contracts — embassy-ready in 2 days.",
+        "offer": "From ฿350/page",
+        "cta": "Upload docs"
+      },
+      "homeDeepClean": {
+        "advertiser": "Sparkle Home TH",
+        "title": "Move-In Deep Cleaning",
+        "subtitle": "Condo & house deep clean with eco products — English-speaking team.",
+        "offer": "15% off first booking",
+        "cta": "Book clean"
+      },
+      "weddingPlanner": {
+        "advertiser": "Siam Celebrations",
+        "title": "Destination Wedding Planning",
+        "subtitle": "Beach, temple or rooftop — full coordination for expat couples.",
+        "offer": "Free venue shortlist",
+        "cta": "Plan event"
+      },
+      "companyRegistration": {
+        "advertiser": "ThaiBiz Setup Co.",
+        "title": "Thai Company Registration",
+        "subtitle": "Ltd. registration, VAT & BOI guidance — English accountant on call.",
+        "offer": "฿25,000 flat fee",
+        "cta": "Get started"
+      }
+    }
+  },
+  "launch": {
+    "tagline": "Trusted services across Thailand"
   },
   "auth": {
     "welcome": "Welcome back to SiamEZ",
-    "welcomeSubtitle": "Manage your cases, documents, and payments from one place.",
+    "welcomeSubtitle": "Manage your account and preferences.",
     "createAccount": "Create account",
     "loginFailed": "Login failed",
     "loginFailedMessage": "Please check your credentials and try again.",
     "signupFailed": "Sign up failed",
+    "signupFailedMessage": "Unable to create your account. Please try again.",
     "signIn": "Sign In",
     "signingIn": "Signing in...",
     "signUp": "Sign Up",
@@ -135,10 +262,13 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "demoFreelancerAccount": "Demo freelancer account",
-    "demoFreelancerDescription": "Freelancer portal demo: %{email} / %{password}",
+    "demoFreelancerDescription": "Demo accounts are not available in this app.",
     "useDemoFreelancerAccount": "Use demo freelancer account",
     "creatingAccount": "Creating account...",
     "continueAsGuest": "Continue as Guest",
+    "tryAiMatching": "Try AI Matching",
+    "guestAccountHint": "Sign in to track cases, upload documents, and get updates. You can still book a service without an account.",
+    "quickAccess": "Quick access",
     "backToLogin": "Back to Login",
     "email": "Email",
     "password": "Password",
@@ -146,27 +276,108 @@
     "phone": "Phone",
     "accountType": "Account type",
     "accountTypeCustomer": "Customer",
-    "accountTypeFreelancer": "Freelancer"
+    "accountTypeFreelancer": "Freelancer",
+    "accountTypeCorporate": "Corporate",
+    "passwordTooShort": "Password must be at least 8 characters.",
+    "guestAccountTitle": "Track bookings and documents"
   },
   "home": {
-    "badge": "Professional Thai Services",
-    "title": "Expert Thai Services",
-    "subtitle": "Your trusted partner for marriage registration, translations, driver's licenses, police clearance, and more.",
-    "findService": "Find your service",
+    "badge": "SiamEZ",
+    "title": "Making Life in Thailand EZ",
+    "subtitle": "Your trusted partner for services in Thailand. We make the complicated simple.",
+    "findService": "Find the service you need",
+    "categoriesSubtitle": "Browse by category — then book in a few taps.",
     "searchServices": "Search services",
-    "bookService": "Book Now",
+    "bookService": "Book a Service",
+    "askConcierge": "Ask SiamEZ Concierge",
     "details": "Details",
     "preferences": "Preferences",
     "preferencesSubtitle": "Choose your theme and language for this device.",
     "popularServices": "Popular Services",
-    "popularServicesSubtitle": "Selected services most requested by our clients.",
+    "popularServicesSubtitle": "Choose a service, book online, and we'll handle the rest.",
     "viewService": "View service",
-    "viewAllServices": "View all services"
+    "viewAllServices": "View all services",
+    "browseServices": "Browse services",
+    "readyTitle": "Not sure what you need?",
+    "readySubtitle": "Book a service or ask SiamEZ Concierge — we'll point you to the right path.",
+    "howItWorks": {
+      "title": "How it works",
+      "subtitle": "Three simple steps from need to done.",
+      "step1Title": "Choose a service",
+      "step1Body": "Browse the catalog and pick what you need — visas, documents, licenses, and more.",
+      "step2Title": "Book online",
+      "step2Body": "Share a few details and submit. We'll confirm next steps by message or email.",
+      "step3Title": "Track your case",
+      "step3Body": "Follow progress, upload documents, and stay updated until everything is complete."
+    },
+    "hub": {
+      "badge": "Your hub",
+      "greeting": "Welcome back, %{name}",
+      "subtitle": "Pick up where you left off, check cases that need you, and book your next service.",
+      "needsAttention": "Needs your attention",
+      "needsAttentionSubtitle": "Items waiting on you right now.",
+      "pendingDocuments": "%{count} documents pending review",
+      "pendingDocumentsHint": "Open Documents to check status or upload more.",
+      "resumeBooking": "Continue booking",
+      "recentCases": "Recent cases",
+      "recentCasesSubtitle": "Your latest case activity.",
+      "noCasesSubtitle": "Start a booking to open your first case.",
+      "emptyCases": "You don't have any cases yet. Book a service to get started.",
+      "viewAllCases": "View all cases",
+      "shortcuts": "Shortcuts",
+      "shortcutsSubtitle": "Jump to common destinations.",
+      "freelancers": "Freelancers",
+      "activeCases": "Your active cases",
+      "noActiveTitle": "No active cases"
+    },
+    "whatDoYouNeed": "What do you need help with?",
+    "chooseServiceHint": "Choose a service to get started.",
+    "moreServices": "More Services",
+    "moreServicesHint": "Browse the full catalog.",
+    "header": {
+      "notifications": "Notifications",
+      "profile": "Profile"
+    },
+    "trustStrip": {
+      "easyBooking": "Easy Booking",
+      "localExperts": "Local Experts",
+      "trusted": "Trusted & Reliable",
+      "support": "Personal Support"
+    },
+    "promoBanner": {
+      "title": "Need help with something in Thailand?",
+      "subtitle": "Book online in minutes. We'll take it from there.",
+      "cta": "Start Your Booking →"
+    },
+    "trackBanner": {
+      "title": "Already have a booking?",
+      "subtitle": "Track your service status and next steps here.",
+      "cta": "Track Now →"
+    },
+    "searchHint": "Opens service search",
+    "searchPlaceholder": "Search visas, licences, translation…",
+    "quick": {
+      "book": "Book",
+      "cases": "My cases",
+      "documents": "Documents",
+      "support": "Support",
+      "badge": "%{count} need attention"
+    },
+    "greet": {
+      "morning": "Good morning, %{name}",
+      "afternoon": "Good afternoon, %{name}",
+      "evening": "Good evening, %{name}",
+      "fallback": "Welcome back",
+      "attention": "Items needing your attention: %{count}",
+      "active": "Active cases in progress: %{count}",
+      "idle": "What can we take care of for you today?"
+    }
   },
   "services": {
     "title": "Services",
-    "subtitle": "Find the right service for your needs",
-    "searchPlaceholder": "Search visa, marriage, translation...",
+    "subtitle": "Find the right service for your needs.",
+    "searchPlaceholder": "Search services...",
+    "smartMatchBanner": "Smart Match · Try AI Matching",
     "allCategory": "All",
     "filterVisa": "Visa",
     "filterMarriage": "Marriage",
@@ -195,9 +406,56 @@
     "allServices": "All Services",
     "serviceCount": "%{count} services",
     "estimatedTime": "Estimated time",
+    "processingTime": "Processing time",
+    "documents": "Documents",
+    "documentCount": "%{count} required",
+    "featuredServices": "Featured services",
+    "swipeToExplore": "Swipe to explore",
+    "categoriesButton": "Categories",
+    "clearCategoryFilter": "Clear category filter",
+    "categoryCardHint": "Browse services in this category",
+    "categoriesPage": {
+      "title": "Categories",
+      "subtitle": "Find the service you need"
+    },
+    "categoriesSearchPlaceholder": "Filter categories...",
+    "categoryDescriptions": {
+      "drivingVehicle": "Vehicle registration, licenses and automotive services",
+      "immigrationLegal": "Visas, marriage registration and legal assistance",
+      "translationDocuments": "Certified translation and document support",
+      "homeProperty": "Property, renovations and home services",
+      "transportPrivateDriver": "Airport transfers, tours and private drivers",
+      "eventsLifestyle": "Event planning, venues and lifestyle experiences",
+      "businessServices": "Company setup and professional business support"
+    },
     "emptyTitle": "No services found",
     "emptyHint": "Try a different search or clear filters to see all services.",
-    "viewDetails": "Details"
+    "viewDetails": "Details",
+    "moreDetails": "More Details",
+    "moreInfo": "More Info",
+    "featuredServiceLabel": "%{title}, %{current} of %{total}",
+    "filterAll": "All",
+    "noResults": "No matching services.",
+    "featuredBadge": "Featured Services",
+    "easyFastReliable": "Easy • Fast • Reliable",
+    "popularTitle": "Popular Services",
+    "popularSubtitle": "Explore the services our customers use most",
+    "viewAll": "View All →",
+    "browseByCategory": "Categories",
+    "quickCategories": "Quick categories",
+    "browseCategoriesTitle": "Browse by category",
+    "browseCategoriesSubtitle": "Tap a category to expand — no endless scrolling.",
+    "exploreAllTitle": "Explore All Services",
+    "directorySubtitle": "Everything you need, all in one place",
+    "categoryShort": {
+      "immigration": "Immigration",
+      "driving": "Driving",
+      "translation": "Translation",
+      "business": "Business",
+      "property": "Property",
+      "transport": "Transport",
+      "events": "Events"
+    }
   },
   "search": {
     "title": "Search services",
@@ -232,15 +490,36 @@
     "loading": "Loading dashboard...",
     "loadError": "Unable to load dashboard.",
     "activityWithCases": "Your cases are in progress. Open Cases for timeline updates and document requests.",
-    "activityNoCases": "No active cases yet. Start with a new booking and we will guide the process end-to-end."
+    "activityNoCases": "No active cases yet. Start with a new booking and we will guide the process end-to-end.",
+    "softLaunchSubtitle": "Your workspace — services, vehicles, property, and Ask SiamEZ.",
+    "fullSubtitle": "Your Platform workspace — goals, journeys, bookings, and saved listings.",
+    "askSiamez": "Ask SiamEZ",
+    "quickLinks": "Quick links",
+    "quickLinksSubtitle": "Continue where you left off on web or mobile",
+    "recommendations": "Recommendations",
+    "recommendationsSubtitle": "From the Platform recommendation engine",
+    "recommendationsEmptySoft": "Browse services, vehicles, and property to unlock personalized suggestions.",
+    "recommendationsEmpty": "Browse listings and set goals to unlock personalized suggestions.",
+    "activityUpdates": "%{count} recent updates from your Platform workspace."
   },
   "cases": {
-    "title": "My Cases",
-    "subtitle": "Follow status, updates, and documents for each case.",
+    "title": "My Services",
+    "subtitle": "Track status, next steps, and documents for each booking.",
     "loading": "Loading cases...",
     "loadError": "Unable to load cases.",
     "empty": "No active cases found.",
-    "status": "Status"
+    "status": "Status",
+    "lastUpdated": "Last updated",
+    "tabActive": "Active (%{count})",
+    "tabCompleted": "Completed",
+    "openHint": "Opens case details",
+    "progress": "Case progress",
+    "updated": "Updated %{date}",
+    "tabCompletedCount": "Completed (%{count})",
+    "emptyActiveTitle": "No active cases",
+    "emptyActiveBody": "Book a service and track every step right here.",
+    "emptyCompletedTitle": "No completed cases yet",
+    "emptyCompletedBody": "Finished cases will appear here."
   },
   "documents": {
     "title": "Documents",
@@ -256,12 +535,41 @@
     "uploadPhotoSuccess": "Your photo has been uploaded.",
     "retryMessage": "Please try again.",
     "permissionRequired": "Permission required",
-    "cameraAccessRequired": "Camera access is needed to capture document photos."
+    "cameraAccessRequired": "Camera access is needed to capture document photos.",
+    "signInRequired": "Sign in to upload",
+    "signInRequiredHint": "Document uploads require an account so files stay attached to your case.",
+    "fileTooLarge": "Please choose a file smaller than 10 MB.",
+    "unsupportedFile": "Please upload a PDF or image (JPG, PNG, WebP, HEIC).",
+    "open": "Open",
+    "previewUnavailable": "Preview unavailable",
+    "previewUnavailableHint": "This file cannot be opened in the app yet. Ask SiamEZ support if you need a copy.",
+    "status": {
+      "PENDING": "In review",
+      "VERIFIED": "Verified",
+      "REJECTED": "Needs replacing"
+    },
+    "openHint": "Opens the file",
+    "rejectedHint": "This file couldn’t be accepted. Please upload a clearer or updated copy.",
+    "uploadNewVersion": "Upload new version",
+    "addTitle": "Add a document",
+    "acceptedTypes": "PDF, JPG, PNG, WebP or HEIC · up to 10 MB",
+    "uploading": "Uploading %{name}…",
+    "fromFiles": "Files",
+    "fromCamera": "Camera",
+    "filter": {
+      "all": "All (%{count})"
+    },
+    "emptyHint": "Upload passports, contracts or photos — they stay linked to your account.",
+    "case": "Case",
+    "unlinked": "Not linked yet",
+    "attachHint": "To attach a file to a specific case, upload it from that case’s page."
   },
   "contact": {
     "title": "Get In Touch",
     "subtitle": "Ready to get started? Contact us today.",
     "contactDetails": "Contact details",
+    "liveChat": "Live chat",
+    "liveChatSubtitle": "Chat with our team inside the SiamEZ app.",
     "bookService": "Book a Service",
     "fullNameRequired": "Full name is required.",
     "emailRequired": "Email address is required.",
@@ -315,6 +623,10 @@
     "serviceSummary": "Service summary",
     "quoteNote": "Final price confirmed after we review your case.",
     "pricingQuote": "Starting from a custom quote — we’ll confirm after review",
+    "selectServiceTitle": "Choose a service",
+    "selectServiceSubtitle": "Pick what you need — then we’ll collect a few details.",
+    "chooseServiceHint": "Choose a service to get started.",
+    "notSureAsk": "Not sure what you need? Ask SiamEZ",
     "changeService": "Change service",
     "documents": "Documents (optional)",
     "uploadFromFilesOrCamera": "Add files now if you have them handy.",
@@ -326,22 +638,37 @@
     "editRequirements": "Edit requirements",
     "submitBooking": "Confirm & submit",
     "continue": "Continue",
-    "reviewBooking": "Review booking",
+    "reviewBooking": "Review Booking",
     "confirmSubmit": "Confirm & submit",
     "submitting": "Submitting...",
     "bookingSubmitted": "You’re all set",
     "bookingSubmittedSubtitle": "We’ve received your booking and will follow up shortly with next steps.",
+    "bookingSubmittedPayNow": "We’ve received your booking. You can pay securely on the SiamEZ website — payment is only confirmed after checkout completes there.",
+    "bookingSubmittedPayAtOffice": "We’ve received your booking. Payment is collected at the office — our team will confirm the details with you.",
+    "bookingSubmittedSignInToPay": "We’ve received your booking. Sign in on the SiamEZ website to complete payment for this case — the app never marks a booking as paid on its own.",
+    "paymentNotConfirmedYet": "Opening checkout does not mark your booking as paid. Finish payment on the website, or contact us if anything looks wrong.",
+    "paymentUnavailableTitle": "Payment link unavailable",
+    "paymentUnavailableBody": "We couldn’t open checkout for this booking. Message us on WhatsApp with your case number and we’ll help.",
     "createAccount": "Create account",
     "viewDashboard": "View dashboard",
     "trackCase": "Track case",
+    "payNow": "Continue to payment",
+    "caseNumber": "Case number",
     "bookingFailed": "Booking failed",
     "uploadFailed": "Upload failed",
     "permissionRequired": "Permission required",
     "cameraAccessNeeded": "Camera access is needed to upload photos.",
+    "signInToUpload": "Sign in to attach files",
+    "signInToUploadHint": "Uploads require an account so documents stay on your case. You can still submit this booking.",
+    "fileTooLarge": "Please choose a file smaller than 10 MB.",
+    "unsupportedFile": "Please upload a PDF or image (JPG, PNG, WebP, HEIC).",
+    "confirmViaWhatsApp": "Confirm via WhatsApp",
     "retryMessage": "Please try again.",
     "requiredFullName": "Full name is required.",
     "requiredEmail": "Email is required.",
+    "invalidEmail": "Enter a valid email address.",
     "requiredPhone": "Phone is required.",
+    "invalidPhone": "Enter a valid phone number.",
     "requiredSelection": "Please choose an option.",
     "requiredDocumentType": "Document type is required.",
     "requiredTargetLanguage": "Target language is required.",
@@ -355,6 +682,8 @@
     "licenseStatus": "Current license status",
     "clearancePurpose": "Purpose of certificate",
     "destinationCountry": "Destination / use country",
+    "requestType": "What do you need help with?",
+    "propertyType": "Property type",
     "optionalNote": "Anything else? (optional)",
     "notes": "Notes",
     "service": "Service",
@@ -442,7 +771,11 @@
       "successBody": "Our team will review your booking and contact you with next steps.",
       "successOffice": "Bring cash for your deposit on appointment day.",
       "successOnline": "We'll verify your payment receipt shortly.",
-      "backHome": "Back to SiamEZ"
+      "backHome": "Back to SiamEZ",
+      "stageService": "Service",
+      "stageQuote": "Quote",
+      "stageDetails": "Details",
+      "stageConfirm": "Confirm"
     },
     "opt": {
       "doc": {
@@ -528,7 +861,33 @@
         "au": "Australia / NZ",
         "jp": "Japan",
         "other": "Other"
+      },
+      "request": {
+        "buy": "I want to buy",
+        "sell": "I want to sell",
+        "rent": "I want to rent",
+        "invest": "I want to invest"
+      },
+      "property": {
+        "condo": "Condo",
+        "house": "House",
+        "townhouse": "Townhouse",
+        "land": "Land",
+        "commercial": "Commercial",
+        "villa": "Villa"
       }
+    },
+    "steps": {
+      "service": "Service",
+      "details": "Details",
+      "confirm": "Confirm"
+    },
+    "continueToDetails": "Continue to Details",
+    "confirmBooking": "Confirm Booking",
+    "help": {
+      "step1": "We use these details to confirm your booking and send updates. We never share them.",
+      "step2": "Choose what fits best — not sure? Pick the closest option and add a note. Documents can be uploaded later.",
+      "step3": "Check everything looks right. You can edit any section before confirming."
     }
   },
   "sales": {
@@ -590,6 +949,110 @@
       "cancelEdit": "Cancel"
     }
   },
+  "realEstate": {
+    "title": "Real Estate",
+    "subtitle": "Browse homes, condos, land, and commercial properties listed with SiamEZ.",
+    "browseInventory": "Browse property inventory",
+    "backToInventory": "Back to properties",
+    "gallery": "Gallery",
+    "contactSeller": "Contact seller",
+    "contactWhatsApp": "Contact via WhatsApp",
+    "contactLine": "Chat on LINE",
+    "contactCall": "Call now",
+    "contactEmail": "Email us",
+    "searchPlaceholder": "Search title, province, or district",
+    "perMonth": "/mo",
+    "priceContactSeller": "Contact seller for price",
+    "bedsShort": "%{count} bed",
+    "bathsShort": "%{count} bath",
+    "bedsNa": "— beds",
+    "bathsNa": "— baths",
+    "bedsLabel": "Bedrooms",
+    "bathsLabel": "Bathrooms",
+    "areaLabel": "Area",
+    "landAreaLabel": "Land area",
+    "floorLabel": "Floor",
+    "yearBuiltLabel": "Year built",
+    "furnishedLabel": "Furnished",
+    "studio": "Studio",
+    "featuredBadge": "Featured",
+    "minPrice": "Min price",
+    "maxPrice": "Max price",
+    "minBedrooms": "Min bedrooms",
+    "provincePlaceholder": "e.g. Bangkok",
+    "empty": "No properties match your filters.",
+    "syncing": "Syncing listings with website inventory...",
+    "syncFailed": "Could not sync live website listings. Showing local data.",
+    "manageTitle": "Manage Your Properties",
+    "manageSubtitle": "Add new inventory or edit current listings.",
+    "loginRequired": "Sign in to create, edit, or delete listings.",
+    "myListings": "My Properties",
+    "noOwnedListings": "You have not created any properties yet.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "notFound": "Property not found.",
+    "serviceTeaser": "Need help buying, selling, renting, or investing? Book Real Estate Services.",
+    "bookService": "Book Real Estate Services",
+    "moreFilters": "Price, beds & sort",
+    "listingType": {
+      "label": "Listing type",
+      "all": "Sale & rent",
+      "sale": "For sale",
+      "rent": "For rent"
+    },
+    "propertyType": {
+      "label": "Property type",
+      "all": "All types",
+      "condo": "Condo",
+      "house": "House",
+      "townhouse": "Townhouse",
+      "land": "Land",
+      "commercial": "Commercial",
+      "villa": "Villa"
+    },
+    "sellerKind": {
+      "label": "Listing category",
+      "all": "All listings",
+      "dealer": "Agency / dealer",
+      "private": "Private seller",
+      "dealerChip": "Agency",
+      "dealerBadge": "Agency listing",
+      "privateBadge": "Private seller"
+    },
+    "furnished": {
+      "unfurnished": "Unfurnished",
+      "partially": "Partially furnished",
+      "furnished": "Furnished",
+      "not_applicable": "N/A"
+    },
+    "status": {
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold"
+    },
+    "sort": {
+      "label": "Sort by",
+      "latest": "Latest",
+      "priceAsc": "Price: Low to High",
+      "priceDesc": "Price: High to Low",
+      "areaDesc": "Area: Large to Small",
+      "areaAsc": "Area: Small to Large"
+    },
+    "form": {
+      "title": "Listing title",
+      "province": "Province",
+      "district": "District",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "areaSqm": "Area (m²)",
+      "priceAmount": "Price (THB)",
+      "heroImageUrl": "Hero image URL",
+      "description": "Description",
+      "addListing": "Add Listing",
+      "saveChanges": "Save Changes",
+      "cancelEdit": "Cancel"
+    }
+  },
   "serviceDetail": {
     "notFound": "Service not found",
     "backToServices": "Back to Services",
@@ -617,7 +1080,21 @@
     "loading": "Loading case...",
     "loadError": "Unable to load case.",
     "untitled": "Untitled case",
-    "serviceTypeUnavailable": "Service type unavailable"
+    "serviceTypeUnavailable": "Service type unavailable",
+    "subtitle": "Status, next steps and documents",
+    "reference": "Case reference",
+    "submitted": "Submitted",
+    "progress": "Progress",
+    "nextSteps": "What happens next",
+    "documents": "Documents",
+    "noDocuments": "No documents attached to this case yet.",
+    "documentsRequested": "Your specialist has asked for documents. Upload them here to keep your case moving.",
+    "payment": "Payment",
+    "paymentHint": "Amount outstanding",
+    "paymentDue": "Due %{date}",
+    "paymentRejected": "Payment could not be verified — please contact us.",
+    "paymentHow": "Our team sends secure payment instructions. Questions? Chat with us below.",
+    "help": "Need help?"
   },
   "freelancer": {
     "dashboardTitle": "Freelancer Portal",
@@ -695,7 +1172,95 @@
       "jobApprovedTitle": "Job Approved",
       "jobApprovedMessage": "Job Approved — Funds Released"
     },
-    "viewTracking": "Track & Trace"
+    "viewTracking": "Track & Trace",
+    "publicProfile": {
+      "unnamed": "Freelancer",
+      "specialMember": "Special member",
+      "fromRate": "From %{amount}/hr",
+      "directory": {
+        "title": "Freelancers",
+        "subtitle": "Connect with independent professionals who help make life in Thailand easier.",
+        "loading": "Loading freelancers...",
+        "loadError": "Could not load freelancers. Please try again.",
+        "empty": "No public freelancers yet",
+        "emptyDescription": "Try a different search, or check back soon as more professionals join.",
+        "searchPlaceholder": "Search by name, title, or skill…",
+        "allSkills": "All",
+        "resultsCount": "%{count} freelancers",
+        "resultsCountZero": "No freelancers",
+        "freelancerBadge": "Freelancer"
+      },
+      "detail": {
+        "loading": "Loading profile...",
+        "loadError": "Unable to load this freelancer profile.",
+        "about": "About",
+        "skills": "Skills",
+        "services": "Services",
+        "noServices": "No structured services listed yet.",
+        "contact": "Contact freelancer",
+        "reviews": "%{count} reviews",
+        "shareMessage": "Check out %{name} on SiamEZ: %{url}"
+      },
+      "settings": {
+        "title": "Public freelancer page",
+        "subtitle": "Control how clients discover and contact you.",
+        "loading": "Loading your profile...",
+        "loadError": "Unable to load your freelancer profile.",
+        "enablePublic": "Enable public freelancer page",
+        "enablePublicHint": "When on, your profile appears in the public directory.",
+        "slugLabel": "Public URL slug",
+        "slugPreview": "Preview: %{url}",
+        "slugInvalidTitle": "Invalid slug",
+        "slugRequiredTitle": "Slug required",
+        "slugRequiredMessage": "A public URL slug is required to list your profile.",
+        "titleLabel": "Professional title",
+        "titlePlaceholder": "e.g. Certified Translator",
+        "bioLabel": "Bio",
+        "bioPlaceholder": "Tell clients about your experience…",
+        "hourlyRateLabel": "Hourly rate (THB)",
+        "skillsLabel": "Skills",
+        "skillPlaceholder": "Add a skill",
+        "skillLimitTitle": "Skill limit",
+        "skillLimitMessage": "You can add up to 30 skills.",
+        "servicesLabel": "Services offered",
+        "addService": "Add service",
+        "noServices": "No services yet. Add packages clients can book.",
+        "serviceName": "Service name",
+        "serviceDescription": "Description",
+        "servicePrice": "Price (THB)",
+        "serviceRequiredTitle": "Service name required",
+        "serviceRequiredMessage": "Enter a name for this service.",
+        "serviceLimitTitle": "Service limit",
+        "serviceLimitMessage": "You can add up to 20 services.",
+        "rateInvalidTitle": "Invalid rate",
+        "rateInvalidMessage": "Enter a valid hourly rate in Thai Baht.",
+        "save": "Save profile",
+        "saving": "Saving…",
+        "cancel": "Cancel",
+        "saveSuccessTitle": "Profile saved",
+        "saveSuccessMessage": "Your public freelancer profile has been updated.",
+        "saveErrorTitle": "Could not save",
+        "saveErrorMessage": "Something went wrong while saving your profile."
+      },
+      "inquiry": {
+        "title": "Contact %{name}",
+        "name": "Your name",
+        "email": "Email",
+        "phone": "Phone (optional)",
+        "message": "Message",
+        "messagePlaceholder": "Describe what you need help with…",
+        "send": "Send inquiry",
+        "sending": "Sending…",
+        "close": "Close",
+        "success": "Your inquiry was sent. The freelancer will get back to you soon.",
+        "invalidTitle": "Check your details",
+        "nameRequired": "Please enter your name (at least 2 characters).",
+        "emailRequired": "Please enter a valid email address.",
+        "messageRequired": "Please write a message of at least 10 characters.",
+        "errorTitle": "Could not send",
+        "errorMessage": "Unable to send your inquiry right now."
+      }
+    }
   },
   "tracking": {
     "pageTitle": "Track your service",
@@ -755,7 +1320,8 @@
     "liveLabel": "Live",
     "liveConnected": "Connected to live updates",
     "newMessageToast": "New message from %{name}",
-    "leaveReview": "Leave a Review"
+    "leaveReview": "Leave a Review",
+    "remark": "Remark"
   },
   "review": {
     "sheetTitle": "Rate your experience",
@@ -775,7 +1341,18 @@
     "submitFailed": "We could not save your review. Please try again."
   },
   "notifications": {
-    "channelName": "SiamEZ alerts"
+    "channelName": "SiamEZ alerts",
+    "legacyChannelName": "SiamEZ alerts (older)",
+    "testTitle": "SiamEZ 🐘",
+    "testBody": "Did you hear the elephant? That's the SiamEZ alert sound.",
+    "sendTest": "Send test notification",
+    "sendTestHint": "Arrives in 2 seconds with the SiamEZ elephant sound",
+    "testScheduled": "Test notification on its way — lock your phone or leave the app to see the banner.",
+    "blockedTitle": "Notifications are off",
+    "blockedMessage": "Allow notifications for SiamEZ in your device settings to get alerts.",
+    "openSettings": "Open settings",
+    "unsupportedWeb": "Notifications are not supported in the web version. Use the SiamEZ app.",
+    "testFailed": "We could not send the test notification. Please try again."
   },
   "chat": {
     "loading": "Loading conversation…",
@@ -795,5 +1372,231 @@
     "send": "Send",
     "live": "Live",
     "connecting": "Connecting…"
+  },
+  "corporate": {
+    "verifiedBusiness": "Verified Business",
+    "dashboard": {
+      "loading": "Loading corporate insights…",
+      "loadError": "Could not load your corporate dashboard.",
+      "title": "Company Insights",
+      "subtitle": "Track hiring, ads, and engagement in one place.",
+      "subtitleNamed": "Welcome back, %{name}.",
+      "insights": "Performance",
+      "insightsSubtitle": "Live metrics across jobs and campaigns.",
+      "quickActions": "Quick actions",
+      "quickActionsSubtitle": "Post work or launch a campaign in a few taps.",
+      "postJob": "Post a New Job",
+      "launchAd": "Launch Ad Campaign",
+      "viewPublicProfile": "View public profile",
+      "recentJobs": "Recent jobs",
+      "recentJobsSubtitle": "Your latest openings and active hires."
+    },
+    "metrics": {
+      "activeJobs": "Active Jobs",
+      "appClicks": "App Clicks",
+      "adImpressions": "Ad Impressions",
+      "hiredFreelancers": "Hired Freelancers"
+    },
+    "jobs": {
+      "loading": "Loading job manager…",
+      "loadError": "Could not load your job postings.",
+      "title": "Job Manager",
+      "subtitle": "Review applicants and hire freelancers.",
+      "postNew": "Post a Job",
+      "empty": "No jobs posted yet. Create your first opening.",
+      "applicantCount": "%{count} applicants",
+      "noApplicants": "No applicants yet.",
+      "hire": "Accept / Hire",
+      "decline": "Decline",
+      "hireSuccessTitle": "Freelancer hired",
+      "hireSuccessMessage": "The applicant was accepted and the job is now in progress.",
+      "declineSuccessTitle": "Application declined",
+      "declineSuccessMessage": "The applicant was declined.",
+      "decisionErrorTitle": "Could not update applicant",
+      "decisionErrorMessage": "Please try again in a moment.",
+      "postModalTitle": "Post a Job",
+      "postModalSubtitle": "Describe the work, budget, and required skills.",
+      "fieldTitle": "Job title",
+      "fieldTitlePlaceholder": "e.g. Company registration documents",
+      "fieldDescription": "Description",
+      "fieldDescriptionPlaceholder": "What should the freelancer deliver?",
+      "fieldSkills": "Required skill",
+      "fieldSkillsPlaceholder": "Select a skill",
+      "fieldBudget": "Budget",
+      "fieldBudgetPlaceholder": "Select a budget",
+      "fieldDeadline": "Deadline",
+      "fieldDeadlinePlaceholder": "Select a deadline",
+      "submitJob": "Publish job",
+      "posting": "Publishing…",
+      "formIncompleteTitle": "Missing details",
+      "formIncompleteMessage": "Please add a title and description.",
+      "postSuccessTitle": "Job posted",
+      "postSuccessMessage": "Your opening is live for freelancers.",
+      "postErrorTitle": "Could not post job",
+      "postErrorMessage": "Please try again."
+    },
+    "ads": {
+      "loading": "Loading ad manager…",
+      "loadError": "Could not load ad campaign data.",
+      "title": "Create Ad",
+      "subtitle": "Upload a banner and set your campaign budget.",
+      "budgetProgress": "Budget spent vs remaining",
+      "spent": "Spent ฿%{amount}",
+      "remaining": "Left ฿%{amount}",
+      "setup": "Campaign setup",
+      "setupSubtitle": "Choose creative, destination, and spend limits.",
+      "banner": "Banner image",
+      "bannerEmpty": "No banner selected",
+      "pickBanner": "Choose from camera roll",
+      "targetUrl": "Target URL",
+      "totalBudget": "Total budget (THB)",
+      "dailyLimit": "Daily limit (THB)",
+      "launch": "Launch campaign",
+      "launching": "Launching…",
+      "permissionTitle": "Photo access needed",
+      "permissionMessage": "Allow photo library access to upload a banner.",
+      "formIncompleteTitle": "Incomplete campaign",
+      "formIncompleteMessage": "Add a target URL and valid budget amounts.",
+      "launchSuccessTitle": "Campaign launched",
+      "launchSuccessMessage": "Your ad is ready to start delivering impressions.",
+      "launchErrorTitle": "Could not launch ad",
+      "launchErrorMessage": "Please try again."
+    },
+    "public": {
+      "loading": "Loading company profile…",
+      "loadError": "Could not load this company profile.",
+      "tabAbout": "About",
+      "tabOpenings": "Openings",
+      "aboutTitle": "About the company",
+      "industry": "Industry",
+      "location": "Location",
+      "locationFallback": "Thailand",
+      "noOpenings": "No open roles right now.",
+      "share": "Share company profile",
+      "shareMessage": "Check out %{name} on SiamEZ: https://siam-ez.com/companies/%{slug}",
+      "applyNow": "Apply Now",
+      "applyTitle": "Ready to apply",
+      "applyMessage": "Open the freelancer job feed to accept matching work.",
+      "applyGuestTitle": "Sign in as a freelancer",
+      "applyGuestMessage": "Create or sign in to a freelancer account to apply."
+    },
+    "profile": {
+      "loading": "Loading company profile…",
+      "loadError": "Could not load your company profile.",
+      "title": "My Profile",
+      "subtitle": "Manage your company presence on SiamEZ.",
+      "fallbackName": "Your company",
+      "viewPublic": "View public company page",
+      "accountSettings": "Account settings",
+      "signOut": "Sign out"
+    }
+  },
+  "state": {
+    "errorTitle": "Something went wrong",
+    "errorBody": "We couldn’t load this right now. Check your connection and try again."
+  },
+  "caseStatus": {
+    "new": "Submitted",
+    "under_review": "Under review",
+    "quoted": "Quote ready",
+    "awaiting_payment": "Awaiting payment",
+    "paid": "Paid",
+    "in_progress": "In progress",
+    "pending_docs": "Documents needed",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "unknown": "Updating"
+  },
+  "caseNext": {
+    "new": "We’ve received your request. A SiamEZ specialist will review it and contact you, usually within one business day.",
+    "under_review": "Our team is reviewing your details and preparing your quote. We’ll notify you as soon as it’s ready.",
+    "quoted": "Your quote is ready. Please review it — our team will contact you to confirm and arrange payment.",
+    "awaiting_payment": "Your payment is due. Once it’s received we start work on your case straight away.",
+    "paid": "Payment received — thank you. Your specialist is getting started.",
+    "in_progress": "Your specialist is working on your case. We’ll update you at each milestone.",
+    "pending_docs": "We need a few documents from you to continue. Upload them below or send them via chat.",
+    "completed": "Your case is complete. Thank you for choosing SiamEZ!",
+    "cancelled": "This case was cancelled. Contact us if you’d like to reopen it or book again.",
+    "unknown": "Your case is being updated. Pull down to refresh or contact us for details."
+  },
+  "caseAction": {
+    "quoted": "Your quote is ready to review",
+    "awaiting_payment": "Payment due",
+    "pending_docs": "Documents needed from you",
+    "new": "Action needed",
+    "under_review": "Action needed",
+    "paid": "Action needed",
+    "in_progress": "Action needed",
+    "completed": "Action needed",
+    "cancelled": "Action needed",
+    "unknown": "Action needed"
+  },
+  "caseStage": {
+    "submitted": "Submitted",
+    "submittedHint": "Request received",
+    "review": "Review & quote",
+    "reviewHint": "Specialist checks your details",
+    "payment": "Payment",
+    "paymentHint": "Secure payment confirmed",
+    "processing": "In progress",
+    "processingHint": "Work on your case",
+    "completed": "Completed",
+    "completedHint": "All done",
+    "waitingOnYou": "Waiting for you — see next steps"
+  },
+  "caseStageState": {
+    "done": "completed",
+    "current": "current step",
+    "upcoming": "upcoming"
+  },
+  "more": {
+    "subtitle": "Everything else in one place.",
+    "subtitleSoftLaunch": "Services, vehicles, property, and Ask SiamEZ.",
+    "items": {
+      "ask": {
+        "title": "Ask SiamEZ",
+        "subtitle": "Get help finding the right service"
+      },
+      "book": {
+        "title": "Book a Service",
+        "subtitle": "Start a booking in a few taps"
+      },
+      "vehicles": {
+        "title": "Vehicles",
+        "subtitle": "Cars and motorcycles for sale"
+      },
+      "property": {
+        "title": "Property",
+        "subtitle": "Homes, condos, and rentals"
+      },
+      "freelancers": {
+        "title": "Freelancers",
+        "subtitle": "Browse public freelancer profiles"
+      },
+      "search": {
+        "title": "Search",
+        "subtitle": "Services, vehicles, and property"
+      },
+      "documents": {
+        "title": "Documents",
+        "subtitle": "Upload and manage case files"
+      },
+      "dashboard": {
+        "title": "Dashboard",
+        "subtitle": "Overview of your account"
+      },
+      "smartMatch": {
+        "title": "SiamEZ Smart Match",
+        "subtitle": "AI job ↔ freelancer matching"
+      },
+      "contact": {
+        "title": "Contact",
+        "subtitle": "Reach our support team"
+      },
+      "profile": {
+        "title": "Profile",
+        "subtitle": "Preferences and account settings"
+      }
+    }
   }
 }

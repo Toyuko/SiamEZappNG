@@ -11,6 +11,8 @@ type StickyBookingBarProps = {
   secondaryLabel?: string;
   onSecondary?: () => void;
   secondaryDisabled?: boolean;
+  /** Space between the buttons and the bottom inset, e.g. above the floating iOS tab bar. */
+  bottomGap?: number;
 };
 
 export function StickyBookingBar({
@@ -20,6 +22,7 @@ export function StickyBookingBar({
   secondaryLabel,
   onSecondary,
   secondaryDisabled,
+  bottomGap = 0,
 }: StickyBookingBarProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -32,7 +35,7 @@ export function StickyBookingBar({
         backgroundColor: colors.card,
         paddingHorizontal: 16,
         paddingTop: 12,
-        paddingBottom: Math.max(insets.bottom, 12),
+        paddingBottom: Math.max(insets.bottom + bottomGap, 12),
         flexDirection: 'row',
         gap: 10,
       }}

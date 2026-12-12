@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Text, View } from 'react-native';
 
 import { t } from '../../lib/i18n/i18n';
-import { heroGradient, radius, shadows, siam, spacing } from '../../lib/theme/tokens';
+import { heroGradient, onHero, radius, shadows, siam, spacing } from '../../lib/theme/tokens';
 import { CountUp } from './CountUp';
 import { FadeInView } from './FadeInView';
 
@@ -33,7 +33,7 @@ export function TrustStats() {
                 value={stat.value}
                 delay={index * 140 + 120}
                 className="text-2xl font-bold tabular-nums"
-                style={{ color: '#ffffff' }}
+                style={{ color: onHero.text }}
               />
               <View
                 style={{ height: 3, width: 22, borderRadius: 999, backgroundColor: siam.yellow.DEFAULT, marginTop: 6 }}

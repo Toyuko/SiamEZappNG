@@ -1,7 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Check } from 'lucide-react-native';
 
-import { radius, siam } from '../../lib/theme/tokens';
+import { radius, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type SelectionCardProps = {
@@ -34,8 +34,8 @@ export function SelectionCard({
         minHeight: compact ? 48 : 72,
         borderRadius: radius.xl,
         borderWidth: selected ? 2 : 1,
-        borderColor: selected ? siam.blue.DEFAULT : colors.border,
-        backgroundColor: selected ? `${siam.blue.DEFAULT}12` : colors.card,
+        borderColor: selected ? colors.primary : colors.border,
+        backgroundColor: selected ? `${colors.primary}12` : colors.card,
         paddingHorizontal: 14,
         paddingVertical: compact ? 12 : 14,
         position: 'relative',
@@ -50,12 +50,12 @@ export function SelectionCard({
             width: 20,
             height: 20,
             borderRadius: 10,
-            backgroundColor: siam.blue.DEFAULT,
+            backgroundColor: colors.primary,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Ionicons name="checkmark" size={12} color="#fff" />
+          <Check size={12} strokeWidth={3} color={surfaces.white} accessible={false} />
         </View>
       ) : null}
       <Text

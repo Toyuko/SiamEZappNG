@@ -1,6 +1,6 @@
 import { Pressable, Text, View } from 'react-native';
 
-import { radius, siam } from '../../lib/theme/tokens';
+import { radius, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type Option = { value: string; label: string };
@@ -29,8 +29,8 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
               minHeight: 48,
               borderRadius: radius.lg,
               borderWidth: 1,
-              borderColor: selected ? siam.blue.DEFAULT : colors.border,
-              backgroundColor: selected ? siam.blue.DEFAULT : colors.card,
+              borderColor: selected ? colors.primary : colors.border,
+              backgroundColor: selected ? colors.primary : colors.card,
               alignItems: 'center',
               justifyContent: 'center',
               paddingHorizontal: 10,
@@ -39,7 +39,7 @@ export function SegmentedControl({ options, value, onChange }: SegmentedControlP
           >
             <Text
               style={{
-                color: selected ? '#fff' : colors.text,
+                color: selected ? surfaces.white : colors.text,
                 fontSize: 14,
                 fontWeight: '700',
                 textAlign: 'center',

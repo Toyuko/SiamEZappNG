@@ -1,6 +1,6 @@
 import { useColorScheme } from 'react-native';
 
-import { siam } from './tokens';
+import { siam, surfaces } from './tokens';
 import { useThemeStore } from './useThemeStore';
 
 export type ThemeMode = 'light' | 'dark' | 'night' | 'system';
@@ -11,75 +11,81 @@ export type ThemeColors = {
   foreground: string;
   card: string;
   cardForeground: string;
-  /** @deprecated Prefer `foreground` — kept for existing screens */
+  /** @deprecated Prefer `foreground` */
   text: string;
   primary: string;
+  /**
+   * Brand blue for text and icons (links, selected labels, chevrons, spinners). Same as
+   * `primary` in light; lighter in dark / night, where `primary` text is under 4.5:1.
+   * Keep `primary` for fills and borders: white button text needs the darker blue.
+   */
+  link: string;
   /** @deprecated Prefer `muted` */
   mutedText: string;
   muted: string;
   border: string;
   danger: string;
   success: string;
+  warning: string;
   headerBg: string;
   headerBorder: string;
   headerText: string;
   headerTextMuted: string;
 };
 
-/**
- * Modern SiamEZ theme: a crisp white light mode and a striking near-black dark
- * mode. Both are tuned so the brand blue + gold pop cleanly against the neutral
- * background.
- */
 export const themeColors: Record<ResolvedTheme, ThemeColors> = {
   light: {
-    background: '#ffffff',
-    foreground: '#0f172a',
-    card: '#ffffff',
-    cardForeground: '#0f172a',
-    text: '#0f172a',
+    background: surfaces.background,
+    foreground: surfaces.textPrimary,
+    card: surfaces.card,
+    cardForeground: surfaces.textPrimary,
+    text: surfaces.textPrimary,
     primary: siam.blue.DEFAULT,
-    mutedText: '#64748b',
-    muted: '#64748b',
-    border: '#e8ebf0',
-    danger: '#dc2626',
-    success: '#16a34a',
-    headerBg: '#ffffff',
-    headerBorder: '#e8ebf0',
-    headerText: '#0f172a',
-    headerTextMuted: '#64748b',
+    link: siam.blue.DEFAULT,
+    mutedText: surfaces.textSecondary,
+    muted: surfaces.textSecondary,
+    border: surfaces.border,
+    danger: surfaces.error,
+    success: surfaces.success,
+    warning: surfaces.warning,
+    headerBg: surfaces.card,
+    headerBorder: surfaces.border,
+    headerText: surfaces.textPrimary,
+    headerTextMuted: surfaces.textSecondary,
   },
   dark: {
-    // Near-black, OLED-friendly surfaces that make blue + gold vivid.
     background: '#0a0a0c',
     foreground: '#f4f4f5',
     card: '#161619',
     cardForeground: '#f4f4f5',
     text: '#f4f4f5',
     primary: siam.blue.bright,
+    link: siam.blue.onDark,
     mutedText: '#a1a1aa',
     muted: '#a1a1aa',
     border: '#27272b',
     danger: '#f87171',
     success: '#22c55e',
+    warning: '#fbbf24',
     headerBg: '#0a0a0c',
     headerBorder: '#27272b',
     headerText: '#f4f4f5',
     headerTextMuted: '#a1a1aa',
   },
   night: {
-    // Deep midnight blue — a softer, bluer alternative to the neutral dark.
     background: '#0a0f1f',
     foreground: '#e7ecf7',
     card: '#141d33',
     cardForeground: '#e7ecf7',
     text: '#e7ecf7',
     primary: siam.blue.bright,
+    link: siam.blue.onDark,
     mutedText: '#93a0bd',
     muted: '#93a0bd',
     border: '#26314f',
     danger: '#f87171',
     success: '#34d399',
+    warning: '#fbbf24',
     headerBg: '#0a0f1f',
     headerBorder: '#26314f',
     headerText: '#e7ecf7',

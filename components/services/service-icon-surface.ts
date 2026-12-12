@@ -1,12 +1,18 @@
 import type { ServiceCategoryId } from '../../features/services/services.types';
+import { accentTint, type AccentHue } from '../../lib/theme/tokens';
 
-/** Category-tinted icon backgrounds — aligned with SiamEZ blue / yellow palette */
-export const SERVICE_ICON_SURFACE: Record<ServiceCategoryId, { light: string; dark: string }> = {
-  'driving-vehicle': { light: 'rgba(44, 84, 198, 0.14)', dark: 'rgba(91, 118, 224, 0.26)' },
-  'immigration-legal': { light: 'rgba(44, 84, 198, 0.12)', dark: 'rgba(91, 118, 224, 0.22)' },
-  'translation-documents': { light: 'rgba(91, 118, 224, 0.12)', dark: 'rgba(91, 118, 224, 0.22)' },
-  'home-property': { light: 'rgba(255, 206, 45, 0.22)', dark: 'rgba(255, 206, 45, 0.16)' },
-  'transport-private-driver': { light: 'rgba(44, 84, 198, 0.1)', dark: 'rgba(91, 118, 224, 0.2)' },
-  'events-lifestyle': { light: 'rgba(255, 206, 45, 0.18)', dark: 'rgba(255, 206, 45, 0.14)' },
-  'business-services': { light: 'rgba(44, 84, 198, 0.12)', dark: 'rgba(91, 118, 224, 0.22)' },
+/** One accent hue per service category (icon colour). */
+export const SERVICE_CATEGORY_HUE: Record<ServiceCategoryId, AccentHue> = {
+  'driving-vehicle': 'royal',
+  'immigration-legal': 'blue',
+  'translation-documents': 'violet',
+  'home-property': 'fuchsia',
+  'transport-private-driver': 'teal',
+  'events-lifestyle': 'pink',
+  'business-services': 'orange',
 };
+
+/** Category-tinted icon wells, derived from the category hue. */
+export const SERVICE_ICON_SURFACE: Record<ServiceCategoryId, { light: string; dark: string }> = Object.fromEntries(
+  Object.entries(SERVICE_CATEGORY_HUE).map(([id, hue]) => [id, { light: accentTint(hue, 0.12), dark: accentTint(hue, 0.24) }]),
+) as Record<ServiceCategoryId, { light: string; dark: string }>;

@@ -6,6 +6,8 @@ node_modules/
 # Expo
 .expo/
 dist/
+dist-demo/
+dist-portfolio/
 web-build/
 expo-env.d.ts
 
@@ -27,12 +29,15 @@ credentials/android/keystore.properties
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+android-logcat.txt
+*.log
 
 # macOS
 .DS_Store
 *.pem
 
 # local env files
+.env
 .env*.local
 
 # typescript
@@ -41,3 +46,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Store binaries (signed locally; never commit)
+*.apk
+*.aab
+/play-store/release/

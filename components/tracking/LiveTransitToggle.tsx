@@ -2,7 +2,7 @@ import { ActivityIndicator, Switch, Text, View } from 'react-native';
 
 import { Card } from '../ui/Card';
 import { t } from '../../lib/i18n/i18n';
-import { spacing } from '../../lib/theme/tokens';
+import { spacing, surfaces } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type LiveTransitToggleProps = {
@@ -32,14 +32,14 @@ export function LiveTransitToggle({ active, busy, disabled, onToggle }: LiveTran
           ) : null}
         </View>
         {busy ? (
-          <ActivityIndicator color={colors.primary} />
+          <ActivityIndicator color={colors.link} />
         ) : (
           <Switch
             value={active}
             disabled={disabled || busy}
             onValueChange={(value) => onToggle(value)}
             trackColor={{ false: colors.border, true: colors.primary }}
-            thumbColor="#ffffff"
+            thumbColor={surfaces.white}
             accessibilityLabel={t('tracking.liveTransitTitle')}
           />
         )}

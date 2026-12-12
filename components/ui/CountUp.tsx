@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Text, type TextStyle, type StyleProp } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 
 type CountUpProps = {
   /** Full label to animate, e.g. "1000+", "10+", "100%". */
@@ -13,7 +14,7 @@ type CountUpProps = {
 /**
  * Animates the numeric portion of a label from 0 to its target on mount, keeping
  * any prefix/suffix (e.g. "+", "%"). Uses `requestAnimationFrame` so it works on
- * both native and web.
+ * both native and web. With Reduce Motion on, the final value shows immediately.
  */
 export function CountUp({ value, duration = 1100, delay = 200, className, style }: CountUpProps) {
   const parsed = useMemo(() => {
@@ -32,11 +33,16 @@ export function CountUp({ value, duration = 1100, delay = 200, className, style 
     };
   }, [value]);
 
+  const reduceMotion = useReducedMotion();
   const { target, prefix, suffix, decimals } = parsed;
   const format = (n: number) => `${prefix}${n.toFixed(decimals)}${suffix}`;
-  const [display, setDisplay] = useState(() => format(0));
+  const [display, setDisplay] = useState(() => format(reduceMotion ? target : 0));
 
   useEffect(() => {
+    if (reduceMotion) {
+      setDisplay(format(target));
+      return;
+    }
     let raf = 0;
     let startTime = 0;
     const timer = setTimeout(() => {
@@ -63,7 +69,7 @@ export function CountUp({ value, duration = 1100, delay = 200, className, style 
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target, prefix, suffix, decimals, duration, delay]);
+  }, [target, prefix, suffix, decimals, duration, delay, reduceMotion]);
 
   return (
     <Text className={className} style={style}>

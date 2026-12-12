@@ -1,34 +1,68 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type TextInputProps,
-} from 'react-native';
+import { Image, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 
-import { goldGradient, radius } from '../../lib/theme/tokens';
+import { Button } from '../ui/Button';
+import { Icon } from '../ui/Icon';
+import { selectionHaptic } from '../../lib/haptics';
+import { motion } from '../../lib/theme/motion';
 import { useTheme } from '../../lib/theme/theme';
+import {
+  elevation,
+  iconSize,
+  iconWell,
+  inputFill,
+  radius,
+  socialBrand,
+  spacing,
+  textStyles,
+  touchTarget,
+} from '../../lib/theme/tokens';
 
-const GOOGLE_RED = '#DB4437';
-const FACEBOOK_BLUE = '#1877F2';
-const LINE_GREEN = '#06C755';
-const TEXT_ON_GOLD = '#1f2937';
+/** Height of auth inputs and buttons — above the 44pt minimum, matching `Button size="md"`. */
+const FIELD_HEIGHT = 50;
+/** Widest the auth card grows on tablets and web. */
+export const AUTH_CARD_MAX_WIDTH = 440;
 
-/** Soft background used behind the auth card (light mode only). */
+/** Theme colours plus the auth-specific input fill. */
 export function useAuthColors() {
-  const { colors, resolvedTheme } = useTheme();
-  const isLight = resolvedTheme === 'light';
+  const { colors, resolvedTheme, isDark } = useTheme();
   return {
     colors,
-    isLight,
-    pageBackground: isLight ? '#f4f6fb' : colors.background,
-    inputFill: isLight ? '#eef1f8' : 'rgba(255,255,255,0.06)',
+    isLight: resolvedTheme === 'light',
+    pageBackground: colors.background,
+    inputFill: isDark ? inputFill.dark : inputFill.light,
   };
+}
+
+/** The raised card that holds a sign-in or sign-up form. */
+export function AuthCard({ children }: { children: ReactNode }) {
+  const { colors, isDark } = useTheme();
+  return (
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: colors.card, borderColor: colors.border },
+        // In dark themes the hairline border separates the card; a shadow would just muddy it.
+        isDark ? null : elevation.raised,
+      ]}
+    >
+      {children}
+    </View>
+  );
+}
+
+/** Logo, title and subtitle at the top of an auth card. */
+export function AuthHeading({ title, subtitle }: { title: string; subtitle: string }) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.heading}>
+      <AuthLogo />
+      <Text accessibilityRole="header" style={[textStyles.title, styles.centered, { color: colors.foreground }]}>
+        {title}
+      </Text>
+      <Text style={[textStyles.body, styles.centered, { color: colors.muted }]}>{subtitle}</Text>
+    </View>
+  );
 }
 
 /** The SiamEZ brand logo (blue circle + gold elephant). */
@@ -48,31 +82,29 @@ type AuthFieldProps = TextInputProps & {
   rightElement?: ReactNode;
 };
 
-/** Labeled, soft-filled input matching the website form fields. */
+/** Labeled, soft-filled input. */
 export function AuthField({ label, rightElement, style, ...inputProps }: AuthFieldProps) {
-  const { colors, inputFill } = useAuthColors();
+  const { colors, inputFill: fill } = useAuthColors();
   return (
-    <View style={{ marginBottom: 14 }}>
-      <Text style={{ fontSize: 13, fontWeight: '600', color: colors.foreground, marginBottom: 6 }}>{label}</Text>
-      <View style={{ justifyContent: 'center' }}>
+    <View style={styles.field}>
+      <Text style={[textStyles.label, { color: colors.foreground }]}>{label}</Text>
+      <View style={styles.inputWrap}>
         <TextInput
+          accessibilityLabel={label}
           placeholderTextColor={colors.muted}
           style={[
+            textStyles.body,
+            styles.input,
             {
-              minHeight: 50,
-              borderRadius: radius.button,
-              backgroundColor: inputFill,
-              paddingHorizontal: 14,
-              paddingVertical: 12,
-              paddingRight: rightElement ? 44 : 14,
-              fontSize: 15,
+              backgroundColor: fill,
               color: colors.foreground,
+              paddingRight: rightElement ? touchTarget + spacing.micro : spacing.cardPaddingCompact,
             },
             style,
           ]}
           {...inputProps}
         />
-        {rightElement ? <View style={{ position: 'absolute', right: 12 }}>{rightElement}</View> : null}
+        {rightElement ? <View style={styles.inputAccessory}>{rightElement}</View> : null}
       </View>
     </View>
   );
@@ -82,102 +114,66 @@ export function AuthField({ label, rightElement, style, ...inputProps }: AuthFie
 export function OrDivider({ label }: { label: string }) {
   const { colors } = useTheme();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginVertical: 14 }}>
-      <View style={{ flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.border }} />
-      <Text style={{ fontSize: 13, fontWeight: '500', color: colors.muted }}>{label}</Text>
-      <View style={{ flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.border }} />
+    <View style={styles.divider}>
+      <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
+      <Text style={[textStyles.label, { color: colors.muted }]}>{label}</Text>
+      <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
     </View>
   );
 }
 
 type SocialKind = 'google' | 'google-outline' | 'facebook' | 'line' | 'guest';
 
-const SOCIAL_BADGE: Record<SocialKind, string | null> = {
-  google: 'G',
-  'google-outline': 'G',
-  facebook: 'f',
-  line: 'LINE',
-  guest: null,
-};
-
-/** Full-width social / guest auth button in the website's style. */
+/** Full-width social / guest auth button. Provider buttons keep the provider's brand colour. */
 export function SocialButton({ label, onPress, kind }: { label: string; onPress: () => void; kind: SocialKind }) {
   const { colors } = useTheme();
   const palette = {
-    google: { bg: GOOGLE_RED, border: GOOGLE_RED, text: '#ffffff', borderWidth: 0 },
-    'google-outline': { bg: colors.card, border: colors.border, text: colors.foreground, borderWidth: 1 },
-    facebook: { bg: FACEBOOK_BLUE, border: FACEBOOK_BLUE, text: '#ffffff', borderWidth: 0 },
-    line: { bg: LINE_GREEN, border: LINE_GREEN, text: '#ffffff', borderWidth: 0 },
-    guest: { bg: 'transparent', border: colors.primary, text: colors.primary, borderWidth: 1 },
+    google: { bg: socialBrand.google, border: socialBrand.google, fg: socialBrand.onBrand, borderWidth: 0 },
+    'google-outline': { bg: colors.card, border: colors.border, fg: colors.foreground, borderWidth: 1.5 },
+    facebook: { bg: socialBrand.facebook, border: socialBrand.facebook, fg: socialBrand.onBrand, borderWidth: 0 },
+    line: { bg: socialBrand.line, border: socialBrand.line, fg: socialBrand.onBrand, borderWidth: 0 },
+    guest: { bg: colors.card, border: colors.primary, fg: colors.primary, borderWidth: 1.5 },
   }[kind];
-  const badge = SOCIAL_BADGE[kind];
+
+  const mark =
+    kind === 'google' || kind === 'google-outline' ? (
+      <Icon name="logo-google" size={iconSize.md} color={palette.fg} />
+    ) : kind === 'facebook' ? (
+      <Icon name="logo-facebook" size={iconSize.md} color={palette.fg} />
+    ) : kind === 'line' ? (
+      // No LINE mark in the icon set; the wordmark is how LINE asks to be shown without the logo.
+      <Text style={[textStyles.overline, { color: palette.fg }]}>LINE</Text>
+    ) : null;
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => ({
-        width: '100%',
-        height: 50,
-        borderRadius: radius.button,
-        marginBottom: 10,
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: palette.bg,
-        borderColor: palette.border,
-        borderWidth: palette.borderWidth,
-        opacity: pressed ? 0.9 : 1,
-      })}
-    >
-      {badge ? (
-        <View style={{ position: 'absolute', left: 16 }}>
-          <Text
-            style={{
-              fontSize: kind === 'line' ? 11 : 18,
-              fontWeight: kind === 'line' ? '800' : '700',
-              color: kind === 'line' ? '#ffffff' : palette.text,
-              letterSpacing: kind === 'line' ? 0.4 : 0,
-            }}
-          >
-            {badge}
-          </Text>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={styles.socialSlot}>
+      {({ pressed }) => (
+        <View
+          style={[
+            styles.socialButton,
+            {
+              backgroundColor: palette.bg,
+              borderColor: palette.border,
+              borderWidth: palette.borderWidth,
+              opacity: pressed ? 0.9 : 1,
+              transform: [{ scale: pressed ? motion.buttonPressScale : 1 }],
+            },
+          ]}
+        >
+          {mark ? <View style={styles.socialMark}>{mark}</View> : null}
+          <Text style={[textStyles.bodyStrong, styles.centered, { color: palette.fg }]}>{label}</Text>
         </View>
-      ) : null}
-      <Text style={{ fontSize: 15, fontWeight: '600', color: palette.text }}>{label}</Text>
+      )}
     </Pressable>
   );
 }
 
-/** Gold full-width submit button (Sign in / Create account). */
+/** Gold full-width submit button (Sign in / Create account): the screen's one conversion CTA. */
 export function AuthSubmitButton({ label, onPress, loading }: { label: string; onPress: () => void; loading?: boolean }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      disabled={loading}
-      style={({ pressed }) => ({
-        width: '100%',
-        height: 50,
-        borderRadius: radius.button,
-        overflow: 'hidden',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: 6,
-        opacity: pressed || loading ? 0.9 : 1,
-      })}
-    >
-      <LinearGradient
-        colors={[...goldGradient.colors]}
-        start={goldGradient.start}
-        end={goldGradient.end}
-        style={StyleSheet.absoluteFill}
-      />
-      {loading ? (
-        <ActivityIndicator color={TEXT_ON_GOLD} />
-      ) : (
-        <Text style={{ fontSize: 16, fontWeight: '700', color: TEXT_ON_GOLD }}>{label}</Text>
-      )}
-    </Pressable>
+    <View style={styles.submit}>
+      <Button variant="accent" gradient size="md" minHeight={FIELD_HEIGHT} fullWidth label={label} loading={loading} onPress={onPress} />
+    </View>
   );
 }
 
@@ -185,11 +181,203 @@ export function AuthSubmitButton({ label, onPress, loading }: { label: string; o
 export function AuthSwitchLink({ prompt, actionLabel, onPress }: { prompt: string; actionLabel: string; onPress: () => void }) {
   const { colors } = useTheme();
   return (
-    <Text style={{ textAlign: 'center', fontSize: 14, color: colors.muted, marginTop: 16 }}>
-      {prompt}{' '}
-      <Text style={{ color: colors.primary, fontWeight: '700' }} onPress={onPress}>
-        {actionLabel}
-      </Text>
-    </Text>
+    <View style={styles.switchRow}>
+      <Text style={[textStyles.body, { color: colors.muted }]}>{prompt}</Text>
+      <Pressable accessibilityRole="link" accessibilityLabel={actionLabel} hitSlop={spacing.small} onPress={onPress}>
+        <Text style={[textStyles.bodyStrong, { color: colors.link }]}>{actionLabel}</Text>
+      </Pressable>
+    </View>
   );
 }
+
+type ChoiceOption<T extends string> = { value: T; label: string };
+
+/** Radio-style choice cards (e.g. account type). Labels wrap rather than truncate. */
+export function AuthChoiceGroup<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: ChoiceOption<T>[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
+  const { colors, isDark } = useTheme();
+  return (
+    <View style={styles.field} accessibilityRole="radiogroup" accessibilityLabel={label}>
+      <Text style={[textStyles.label, { color: colors.foreground }]}>{label}</Text>
+      <View style={styles.choiceRow}>
+        {options.map((option) => {
+          const selected = option.value === value;
+          return (
+            <Pressable
+              key={option.value}
+              accessibilityRole="radio"
+              accessibilityLabel={option.label}
+              accessibilityState={{ selected, checked: selected }}
+              onPress={() => {
+                if (!selected) {
+                  selectionHaptic();
+                  onChange(option.value);
+                }
+              }}
+              style={styles.choiceSlot}
+            >
+              <View
+                style={[
+                  styles.choice,
+                  {
+                    borderWidth: selected ? 2 : 1,
+                    borderColor: selected ? colors.primary : colors.border,
+                    backgroundColor: selected ? (isDark ? iconWell.dark : iconWell.light) : colors.card,
+                  },
+                ]}
+              >
+                <View style={[styles.radio, { borderColor: selected ? colors.primary : colors.border }]}>
+                  {selected ? <View style={[styles.radioDot, { backgroundColor: colors.primary }]} /> : null}
+                </View>
+                <Text style={[textStyles.label, styles.choiceLabel, { color: selected ? colors.link : colors.muted }]}>
+                  {option.label}
+                </Text>
+              </View>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+/** Small demo-credentials hint shown at the bottom of the auth card. */
+export function AuthDemoHint({ children }: { children: ReactNode }) {
+  const { colors } = useTheme();
+  return <Text style={[textStyles.caption, styles.centered, styles.demoHint, { color: colors.muted }]}>{children}</Text>;
+}
+
+/** Outlined demo-account button below the auth card. */
+export function AuthDemoButton({ label, onPress }: { label: string; onPress: () => void }) {
+  return <Button variant="secondary" size="sm" minHeight={touchTarget} label={label} onPress={onPress} />;
+}
+
+const RADIO_SIZE = 18;
+
+const styles = StyleSheet.create({
+  card: {
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: AUTH_CARD_MAX_WIDTH,
+    borderWidth: 1,
+    borderRadius: radius.xl,
+    padding: spacing.medium,
+  },
+  heading: {
+    gap: spacing.compact,
+    marginBottom: spacing.medium,
+  },
+  centered: {
+    textAlign: 'center',
+  },
+  field: {
+    gap: spacing.compact,
+    marginBottom: spacing.cardPaddingCompact,
+  },
+  inputWrap: {
+    justifyContent: 'center',
+  },
+  input: {
+    minHeight: FIELD_HEIGHT,
+    borderRadius: radius.button,
+    paddingHorizontal: spacing.cardPaddingCompact,
+    paddingVertical: spacing.small,
+  },
+  inputAccessory: {
+    position: 'absolute',
+    right: 0,
+    width: touchTarget,
+    height: touchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  divider: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.small,
+    marginVertical: spacing.cardPaddingCompact,
+  },
+  dividerLine: {
+    flex: 1,
+    height: StyleSheet.hairlineWidth,
+  },
+  socialSlot: {
+    width: '100%',
+    marginBottom: spacing.small,
+  },
+  socialButton: {
+    width: '100%',
+    minHeight: FIELD_HEIGHT,
+    borderRadius: radius.button,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    // Room for the provider mark on the left so a long (Thai) label never runs under it.
+    paddingHorizontal: spacing.hero + spacing.compact,
+    paddingVertical: spacing.compact,
+  },
+  socialMark: {
+    position: 'absolute',
+    left: spacing.standard,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  submit: {
+    marginTop: spacing.micro,
+  },
+  switchRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+    columnGap: spacing.micro,
+    marginTop: spacing.standard,
+    minHeight: touchTarget,
+  },
+  choiceRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.small,
+  },
+  choiceSlot: {
+    flexGrow: 1,
+    flexBasis: '30%',
+  },
+  choice: {
+    minHeight: FIELD_HEIGHT,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.compact,
+    borderRadius: radius.button,
+    paddingHorizontal: spacing.small,
+    paddingVertical: spacing.compact,
+  },
+  choiceLabel: {
+    flexShrink: 1,
+  },
+  radio: {
+    width: RADIO_SIZE,
+    height: RADIO_SIZE,
+    borderRadius: RADIO_SIZE / 2,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioDot: {
+    width: RADIO_SIZE / 2 - 1,
+    height: RADIO_SIZE / 2 - 1,
+    borderRadius: RADIO_SIZE / 4,
+  },
+  demoHint: {
+    marginTop: spacing.standard,
+  },
+});
