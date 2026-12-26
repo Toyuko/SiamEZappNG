@@ -746,6 +746,92 @@ const rawServiceCatalog: RawServiceItem[] = [
     rating: '4.9 / 5.0 based on 150+ reviews',
     consultationNote: 'Free initial 15-minute call with our experts.',
   },
+  {
+    // Copy mirrors the website's `teacherSupportPage` messages. Genuine documents only:
+    // never promise approval, scores, or jobs, and never add ratings or processing times here.
+    slug: 'teacher-support',
+    icon: 'school-outline',
+    title: 'Teacher Support',
+    shortDescription:
+      'Document checks, degree legalization, and permit, visa, and work permit paperwork for foreign teachers and the schools hiring them.',
+    fullDescription:
+      'SiamEZ helps foreign teachers who want to work in Thailand, and the schools hiring them. We check the documents you have, tell you what is missing, and help prepare the paperwork. We work with genuine documents only.',
+    benefits: [
+      'Document Check: We review your documents and tell you what is missing.',
+      'Degree Legalization: Translation and legalization support for your genuine degree.',
+      'Teaching Permit & License: Paperwork support, working with your school.',
+      'Visa & Work Permit: Paperwork preparation and school coordination.',
+      'TEFL Courses: Enrollment in a course that you complete yourself.',
+      'TOEIC & IELTS: Preparation and booking for the official exam, which you take yourself.',
+      'Job Placement: Connecting qualified teachers with schools.',
+    ],
+    overviewHighlights: [
+      {
+        title: 'Document Check',
+        description: 'We review your documents and tell you what is missing.',
+      },
+      {
+        title: 'Degree Legalization',
+        description: 'Translation and legalization support for your genuine degree.',
+      },
+      {
+        title: 'Teaching Permit & License',
+        description: 'Paperwork support, working with your school.',
+      },
+      {
+        title: 'Visa & Work Permit',
+        description: 'Paperwork preparation and school coordination.',
+      },
+      {
+        title: 'TEFL Courses',
+        description: 'Enrollment in a course that you complete yourself.',
+      },
+      {
+        title: 'TOEIC & IELTS',
+        description: 'Preparation and booking for the official exam, which you take yourself.',
+      },
+      {
+        title: 'Job Placement',
+        description: 'Connecting qualified teachers with schools.',
+      },
+      {
+        title: 'For schools',
+        description: 'Hiring a foreign teacher? We can help you find qualified teachers and prepare the paperwork your school needs to submit.',
+      },
+    ],
+    steps: [
+      'Message us: Tell us about your situation on LINE, by phone or email, or book online.',
+      'Document check: We review the documents you have and tell you what is missing.',
+      'Receive your plan and full quote: You see the next steps, our service fee and any outside costs before you decide.',
+      'We help with the paperwork: We help prepare your documents and coordinate with your school.',
+    ],
+    requirements: [
+      'All documents must be genuine. We cannot help with altered or false documents.',
+      'Requirements depend on your situation. We confirm your list after the document check.',
+      'Teaching permit requests are submitted by the school, so you need a school that is willing to do this.',
+      'You complete courses and take official exams yourself.',
+    ],
+    requiredDocuments: [
+      'Teacher: Passport',
+      'Teacher: Degree certificate and transcript, if you have them',
+      'Teacher: Current visa or entry stamp, if you are in Thailand',
+      'Teacher: TEFL, TOEIC or IELTS certificates, if you already have them',
+      'Teacher: Job offer or contract, if you have one',
+      'School: School name and contact person',
+      'School: Position, subject and planned start date',
+    ],
+    pricingPackages: [
+      {
+        name: 'Teacher support',
+        price: 'Quote-based',
+        ctaLabel: 'Request custom quote',
+        features: ['Your quote shows the SiamEZ service fee and any outside costs, such as government, translation, course or exam fees, separately.'],
+      },
+    ],
+    processingTime: 'Confirmed after document review',
+    disclaimer:
+      'SiamEZ offers professional assistance and consultancy services as an independent company. We are not connected to or endorsed by the Thai government.',
+  },
 ];
 
 function mergeSeedWithFull(full: ServiceItem, seed: LauncherServiceSeed): ServiceItem {

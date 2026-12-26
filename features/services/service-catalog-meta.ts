@@ -104,4 +104,13 @@ export const SERVICE_CATALOG_META: Record<string, ServiceCatalogMeta> = {
     featured: false,
     active: true,
   },
+  'teacher-support': {
+    category: 'immigration-legal',
+    titleTh: 'บริการช่วยเหลือครูต่างชาติ',
+    descriptionTh:
+      'ตรวจเอกสาร รับรองปริญญาบัตร และเตรียมเอกสารขออนุญาตสอน วีซ่า และใบอนุญาตทำงาน สำหรับครูต่างชาติและโรงเรียนที่จ้างครู',
+    badges: ['nationwide'],
+    featured: false,
+    active: true,
+  },
 };

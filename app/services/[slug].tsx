@@ -91,7 +91,8 @@ export default function ServiceDetailScreen() {
           rightSlot={<Icon name={service.icon} size={32} color={surfaces.white} accessibilityIgnoresInvertColors />}
         />
 
-        <TrustStats />
+        {/* No "100% success rate" here: permits, visas, exams and jobs are never guaranteed. */}
+        {service.slug === 'teacher-support' ? null : <TrustStats />}
 
         <Section title={t('serviceDetail.overview')}>
           <Card>

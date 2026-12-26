@@ -360,6 +360,8 @@ export function GenericBookingWizard({ selectedService }: Props) {
         destinationCountry: req.destination,
         requestType: req.requestType,
         propertyType: req.propertyType,
+        applicantType: req.applicantType,
+        helpNeeded: req.helpNeeded,
         requirements: requirementFields.map((f) => t(f.labelKey)),
       };
       const payload = {
@@ -398,7 +400,12 @@ export function GenericBookingWizard({ selectedService }: Props) {
 
   const renderTrustRow = () => (
     <View className="mt-3 flex-row flex-wrap" style={{ gap: 8 }}>
-      {[t('book.trustClients'), t('book.trustSuccess'), t('book.trustSupport')].map((label) => (
+      {[
+        t('book.trustClients'),
+        // Teacher Support must not suggest that permits, visas, exams or jobs are guaranteed.
+        ...(selectedService?.slug === 'teacher-support' ? [] : [t('book.trustSuccess')]),
+        t('book.trustSupport'),
+      ].map((label) => (
         <View
           key={label}
           className="rounded-full px-3 py-1.5"

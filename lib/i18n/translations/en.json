@@ -684,6 +684,8 @@
     "destinationCountry": "Destination / use country",
     "requestType": "What do you need help with?",
     "propertyType": "Property type",
+    "applicantType": "I am a",
+    "helpNeeded": "What do you need help with?",
     "optionalNote": "Anything else? (optional)",
     "notes": "Notes",
     "service": "Service",
@@ -861,6 +863,20 @@
         "au": "Australia / NZ",
         "jp": "Japan",
         "other": "Other"
+      },
+      "applicant": {
+        "teacher": "Teacher",
+        "school": "School"
+      },
+      "teacherHelp": {
+        "documentCheck": "Document check",
+        "degree": "Degree legalization",
+        "permit": "Teaching permit & license",
+        "visa": "Visa & work permit",
+        "tefl": "TEFL course",
+        "exams": "TOEIC or IELTS",
+        "jobs": "Job placement",
+        "notSure": "Not sure"
       },
       "request": {
         "buy": "I want to buy",

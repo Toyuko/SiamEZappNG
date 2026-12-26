@@ -33,6 +33,20 @@ const SEARCH_ALIASES: Record<string, string[]> = {
   'private-driver-service': ['chauffeur', 'driver hire', 'personal driver'],
   'transportation-services': ['airport transfer', 'taxi', 'van', 'shuttle'],
   'event-planning-venue-services': ['event', 'venue', 'party', 'corporate', 'celebration', 'red door'],
+  'teacher-support': [
+    'teacher',
+    'teaching',
+    'school',
+    'degree',
+    'legalization',
+    'teaching permit',
+    'teacher license',
+    'tefl',
+    'toeic',
+    'ielts',
+    'ครูต่างชาติ',
+    'ใบอนุญาตประกอบวิชาชีพครู',
+  ],
 };
 
 function buildKeywords(item: ServiceItem): string {

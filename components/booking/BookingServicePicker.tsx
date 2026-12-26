@@ -41,6 +41,7 @@ const SERVICE_HUES: Record<string, AccentHue> = {
   'transportation-services': 'cyan',
   'private-driver-service': 'indigo',
   'event-planning-venue-services': 'fuchsia',
+  'teacher-support': 'blue',
 };
 
 type BookingServicePickerProps = {

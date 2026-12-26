@@ -265,6 +265,24 @@ export const LAUNCHER_SERVICE_SEEDS: LauncherServiceSeed[] = [
     featured: false,
     active: true,
   },
+  {
+    slug: 'teacher-support',
+    sortOrder: 14,
+    category: 'immigration-legal',
+    icon: 'school-outline',
+    titleEn: 'Teacher Support',
+    titleTh: 'บริการช่วยเหลือครูต่างชาติ',
+    shortTitleEn: 'Teachers',
+    shortTitleTh: 'ครูต่างชาติ',
+    descriptionEn:
+      'Document checks, degree legalization, and permit, visa, and work permit paperwork for foreign teachers and the schools hiring them.',
+    descriptionTh:
+      'ตรวจเอกสาร รับรองปริญญาบัตร และเตรียมเอกสารขออนุญาตสอน วีซ่า และใบอนุญาตทำงาน สำหรับครูต่างชาติและโรงเรียนที่จ้างครู',
+    estimatedTime: 'Confirmed after document review',
+    badges: ['nationwide'],
+    featured: false,
+    active: true,
+  },
 ];
 
 export const LAUNCHER_SHORT_TITLES = Object.fromEntries(
