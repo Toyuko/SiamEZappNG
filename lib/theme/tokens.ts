@@ -223,6 +223,16 @@ export const inputFill = {
   dark: 'rgba(255,255,255,0.06)',
 } as const;
 
+/** Auth screen wash and decorative orbs. Light-only, matching the approved login UI. */
+export const authWash = {
+  top: '#E8F0FF',
+  input: '#F1F4F9',
+  socialBorder: '#E2E8F2',
+  toggleBorder: '#DCE3EF',
+  orbGold: 'rgba(255, 213, 0, 0.08)',
+  orbBlue: 'rgba(6, 71, 199, 0.05)',
+} as const;
+
 /**
  * Third-party sign-in buttons. These are each provider's own brand colours, fixed by their
  * brand guidelines, so they do not follow the app theme.

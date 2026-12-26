@@ -14,16 +14,20 @@ import {
 import Animated, { FadeInDown, FadeOutUp } from 'react-native-reanimated';
 
 import { selectionHaptic } from '../../lib/haptics';
+import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import {
+  authWash,
   brandGradient,
   elevation,
   iconSize,
   iconWell,
+  inputFill as inputFillTokens,
   radius,
   shadows,
   siam,
   spacing,
+  statusColors,
   surfaces,
   textStyles,
   touchTarget,
@@ -64,10 +68,69 @@ export function useAuthColors() {
     colors: brandColors,
     isLight: true,
     pageBackground: surfaces.background,
-    inputFill: '#F1F4F9',
+    inputFill: authWash.input,
     inputFillFocused: surfaces.card,
-    surfaceMuted: '#EEF2F8',
+    surfaceMuted: inputFillTokens.light,
   };
+}
+
+export function AuthBrandHeader() {
+  const { colors } = useAuthColors();
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: spacing.section,
+      }}
+    >
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.small }}>
+        <AuthLogo size={44} />
+        <Text style={{ ...textStyles.title, color: colors.foreground }}>SiamEZ</Text>
+      </View>
+      <AuthLanguageToggle />
+    </View>
+  );
+}
+
+export function AuthHeroCopy({ title, subtitle }: { title: string; subtitle: string }) {
+  const { colors } = useAuthColors();
+  return (
+    <View>
+      <Text accessibilityRole="header" style={{ ...textStyles.display, color: colors.foreground }}>
+        {title}
+      </Text>
+      <Text style={{ marginTop: spacing.compact, ...textStyles.heading, color: colors.link }}>{t('auth.tagline')}</Text>
+      <Text style={{ marginTop: spacing.compact, marginBottom: spacing.section, ...textStyles.body, color: colors.muted }}>
+        {subtitle}
+      </Text>
+    </View>
+  );
+}
+
+export function AuthPasswordToggle({
+  visible,
+  onToggle,
+  showLabel,
+  hideLabel,
+}: {
+  visible: boolean;
+  onToggle: () => void;
+  showLabel: string;
+  hideLabel: string;
+}) {
+  const { colors } = useAuthColors();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={visible ? hideLabel : showLabel}
+      hitSlop={10}
+      onPress={onToggle}
+    >
+      <Icon name={visible ? 'eye-off-outline' : 'eye-outline'} size={iconSize.md} color={colors.muted} />
+    </Pressable>
+  );
 }
 
 export function AuthLogo({ size = 44 }: { size?: number }) {
@@ -243,7 +306,7 @@ export function SocialButton({
             alignItems: 'center',
             justifyContent: 'center',
             backgroundColor: colors.card,
-            borderColor: isGuest ? colors.primary : '#E2E8F2',
+            borderColor: isGuest ? colors.primary : authWash.socialBorder,
             borderWidth: isGuest ? 1.5 : 1,
             paddingHorizontal: spacing.standard,
             ...shadows.cardLight,
@@ -400,9 +463,9 @@ export function AuthErrorBanner({ message }: { message: string | null }) {
         paddingHorizontal: spacing.cardPaddingCompact,
         paddingVertical: spacing.small,
         borderRadius: radius.md,
-        backgroundColor: '#FEF2F2',
+        backgroundColor: statusColors.error.bg,
         borderWidth: 1,
-        borderColor: '#FECACA',
+        borderColor: statusColors.error.fgDark,
       }}
     >
       <Icon name="information-circle-outline" size={iconSize.sm} color={colors.danger} />
@@ -430,7 +493,7 @@ export function AuthLanguageToggle() {
         borderRadius: radius.full,
         backgroundColor: surfaceMuted,
         borderWidth: StyleSheet.hairlineWidth,
-        borderColor: '#DCE3EF',
+        borderColor: authWash.toggleBorder,
       }}
     >
       {langs.map(({ code, label }) => {
@@ -466,7 +529,7 @@ export function AuthBackgroundAccent() {
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <LinearGradient
-        colors={['#E8F0FF', surfaces.background, surfaces.background]}
+        colors={[authWash.top, surfaces.background, surfaces.background]}
         locations={[0, 0.35, 1]}
         style={StyleSheet.absoluteFill}
       />
@@ -478,7 +541,7 @@ export function AuthBackgroundAccent() {
           width: 220,
           height: 220,
           borderRadius: 110,
-          backgroundColor: 'rgba(255, 213, 0, 0.08)',
+          backgroundColor: authWash.orbGold,
         }}
       />
       <View
@@ -489,7 +552,7 @@ export function AuthBackgroundAccent() {
           width: 200,
           height: 200,
           borderRadius: 100,
-          backgroundColor: 'rgba(6, 71, 199, 0.05)',
+          backgroundColor: authWash.orbBlue,
         }}
       />
     </View>

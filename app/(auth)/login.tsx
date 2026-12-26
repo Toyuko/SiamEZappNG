@@ -3,14 +3,15 @@ import * as Haptics from 'expo-haptics';
 import * as WebBrowser from 'expo-web-browser';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Keyboard, Pressable, Text, View } from 'react-native';
+import { Keyboard, Pressable, Text } from 'react-native';
 
 import { AuthScreenLayout } from '../../components/auth/AuthScreenLayout';
 import {
+  AuthBrandHeader,
   AuthErrorBanner,
   AuthField,
-  AuthLanguageToggle,
-  AuthLogo,
+  AuthHeroCopy,
+  AuthPasswordToggle,
   AuthSecondaryAction,
   AuthSubmitButton,
   AuthSwitchLink,
@@ -19,35 +20,13 @@ import {
   useAuthColors,
 } from '../../components/auth/auth-ui';
 import { FadeInView } from '../../components/ui/FadeInView';
-import { Icon } from '../../components/ui/Icon';
 import { useAuth } from '../../hooks/use-auth';
 import { useSoftLaunch } from '../../hooks/use-soft-launch';
-import { ApiError } from '../../lib/api';
+import { isValidEmail, resolveAuthErrorMessage } from '../../lib/auth/auth-form';
 import { appConfig } from '../../lib/config';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 import { spacing, textStyles } from '../../lib/theme/tokens';
-
-function isValidEmail(value: string) {
-  const trimmed = value.trim();
-  return trimmed.includes('@') && trimmed.includes('.') && !trimmed.startsWith('@');
-}
-
-function resolveAuthErrorMessage(error: unknown) {
-  if (error instanceof ApiError) {
-    if (error.status === 0 || /network|fetch|timeout|offline/i.test(error.message)) {
-      return t('auth.networkError');
-    }
-    return error.message || t('auth.loginFailedMessage');
-  }
-  if (error instanceof Error) {
-    if (/network|fetch|timeout|offline/i.test(error.message)) {
-      return t('auth.networkError');
-    }
-    return error.message || t('auth.loginFailedMessage');
-  }
-  return t('auth.loginFailedMessage');
-}
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -81,6 +60,9 @@ export default function LoginScreen() {
     }
     return true;
   };
+
+  const authError = (error: unknown) =>
+    resolveAuthErrorMessage(error, t('auth.loginFailedMessage'), t('auth.networkError'));
 
   const handleLogin = async () => {
     if (loginMutation.isPending) {
@@ -116,7 +98,7 @@ export default function LoginScreen() {
       await loginMutation.mutateAsync({ email: trimmedEmail, password });
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     } catch (error) {
-      setFormError(resolveAuthErrorMessage(error));
+      setFormError(authError(error));
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
     }
   };
@@ -133,7 +115,7 @@ export default function LoginScreen() {
     try {
       await loginWithProvider(provider);
     } catch (error) {
-      setFormError(resolveAuthErrorMessage(error));
+      setFormError(authError(error));
     } finally {
       setProviderLoading(null);
     }
@@ -156,31 +138,10 @@ export default function LoginScreen() {
   return (
     <AuthScreenLayout>
       <FadeInView distance={18} scaleFrom={0.99} style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: spacing.section,
-          }}
-        >
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <AuthLogo size={44} />
-            <Text style={{ ...textStyles.title, letterSpacing: -0.4, color: colors.foreground }}>SiamEZ</Text>
-          </View>
-          <AuthLanguageToggle />
-        </View>
+        <AuthBrandHeader />
 
         <FadeInView delay={60} distance={14}>
-          <Text accessibilityRole="header" style={{ ...textStyles.display, letterSpacing: -0.6, color: colors.foreground }}>
-            {t('auth.welcome')}
-          </Text>
-          <Text style={{ marginTop: 6, fontSize: 17, fontWeight: '600', letterSpacing: -0.2, color: colors.primary }}>
-            {t('auth.tagline')}
-          </Text>
-          <Text style={{ marginTop: 8, marginBottom: spacing.section, ...textStyles.body, color: colors.muted }}>
-            {t('auth.welcomeSubtitle')}
-          </Text>
+          <AuthHeroCopy title={t('auth.welcome')} subtitle={t('auth.welcomeSubtitle')} />
         </FadeInView>
 
         <AuthErrorBanner message={formError} />
@@ -254,14 +215,12 @@ export default function LoginScreen() {
             }}
             error={passwordError}
             rightElement={
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-                hitSlop={10}
-                onPress={() => setShowPassword((prev) => !prev)}
-              >
-                <Icon name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={20} color={colors.muted} />
-              </Pressable>
+              <AuthPasswordToggle
+                visible={showPassword}
+                onToggle={() => setShowPassword((prev) => !prev)}
+                showLabel={t('auth.showPassword')}
+                hideLabel={t('auth.hidePassword')}
+              />
             }
           />
 
