@@ -12,4 +12,9 @@ describe('getBookingFieldsForSlug', () => {
     const fields = getBookingFieldsForSlug('unknown-service-slug');
     expect(fields.map((field) => field.id)).toEqual(['documentType']);
   });
+
+  it('asks teacher or school and the help needed for teacher support', () => {
+    const fields = getBookingFieldsForSlug('teacher-support');
+    expect(fields.map((field) => field.id)).toEqual(['applicantType', 'helpNeeded']);
+  });
 });

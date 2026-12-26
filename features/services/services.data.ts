@@ -746,6 +746,112 @@ const rawServiceCatalog: RawServiceItem[] = [
     rating: '4.9 / 5.0 based on 150+ reviews',
     consultationNote: 'Free initial 15-minute call with our experts.',
   },
+  {
+    slug: 'teacher-support',
+    icon: 'school-outline',
+    title: 'Teacher Support',
+    shortDescription:
+      'Document checks, degree legalization, and permit, visa, and work permit paperwork for foreign teachers and the schools hiring them.',
+    fullDescription:
+      'SiamEZ helps foreign teachers who want to work in Thailand, and the schools hiring them. We check the documents you have, tell you what is missing, and help prepare the paperwork. We work with genuine documents only.',
+    benefits: [
+      'Document check before you spend money on courses or paperwork',
+      'Degree legalization, teaching permit, visa, and work permit support',
+      'Help for both foreign teachers and the schools hiring them',
+    ],
+    overviewHighlights: [
+      {
+        title: 'Document Check',
+        description: 'We review your documents and tell you what is missing.',
+      },
+      {
+        title: 'Degree Legalization',
+        description: 'Translation and legalization support for your genuine degree.',
+      },
+      {
+        title: 'Teaching Permit & License',
+        description: 'Paperwork support, working with your school.',
+      },
+      {
+        title: 'Visa & Work Permit',
+        description: 'Paperwork preparation and school coordination.',
+      },
+      {
+        title: 'TEFL Courses',
+        description: 'Enrollment in a course that you complete yourself.',
+      },
+      {
+        title: 'TOEIC & IELTS',
+        description: 'Preparation and booking for the official exam, which you take yourself.',
+      },
+      {
+        title: 'Job Placement',
+        description: 'Connecting qualified teachers with schools.',
+      },
+      {
+        title: 'For schools',
+        description:
+          'Hiring a foreign teacher? We can help you find qualified teachers and prepare the paperwork your school needs to submit.',
+      },
+    ],
+    steps: [
+      'Message us — tell us about your situation on LINE, by phone or email, or book online',
+      'Document check — we review the documents you have and tell you what is missing',
+      'Receive your plan and full quote — next steps, our service fee, and any outside costs before you decide',
+      'We help with the paperwork — prepare your documents and coordinate with your school',
+    ],
+    requirements: [
+      'All documents must be genuine. We cannot help with altered or false documents.',
+      'Requirements depend on your situation. We confirm your list after the document check.',
+      'Teaching permit requests are submitted by the school, so you need a school that is willing to do this.',
+      'You complete courses and take official exams yourself.',
+    ],
+    requiredDocuments: [
+      'Passport',
+      'Degree certificate and transcript, if you have them',
+      'Current visa or entry stamp, if you are in Thailand',
+      'TEFL, TOEIC or IELTS certificates, if you already have them',
+      'Job offer or contract, if you have one',
+      'For the school: school name and contact person',
+      'For the school: position, subject and planned start date',
+    ],
+    pricingPackages: [
+      {
+        name: 'Teacher Support',
+        price: 'Quote-based',
+        ctaLabel: 'Request custom quote',
+        features: [
+          'SiamEZ service fee shown separately from outside costs',
+          'Government, translation, course, or exam fees listed on the quote',
+          'Plan confirmed after the document review',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can SiamEZ provide a degree or certificate?',
+        answer:
+          'No. We only work with genuine documents. We can help you enroll in a course or prepare for an official exam.',
+      },
+      {
+        question: 'Do you guarantee approval?',
+        answer: 'No. The relevant authority makes the decision.',
+      },
+      {
+        question: 'Who applies for a temporary teaching permit?',
+        answer: 'The school submits the request. We help prepare the paperwork.',
+      },
+      {
+        question: "What if I don't have a degree?",
+        answer:
+          'Your options may be more limited. Contact us before you spend money on courses or documents.',
+      },
+    ],
+    processingTime: 'Confirmed after document review',
+    consultationNote: 'Ask about your documents, permits or hiring a teacher before you book.',
+    disclaimer:
+      'SiamEZ offers professional assistance and consultancy services as an independent company. We are not connected to or endorsed by the Thai government.',
+  },
 ];
 
 function mergeSeedWithFull(full: ServiceItem, seed: LauncherServiceSeed): ServiceItem {

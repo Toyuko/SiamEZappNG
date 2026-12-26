@@ -684,6 +684,8 @@
     "destinationCountry": "Destination / use country",
     "requestType": "What do you need help with?",
     "propertyType": "Property type",
+    "applicantType": "I am a",
+    "helpNeeded": "What do you need help with?",
     "optionalNote": "Anything else? (optional)",
     "notes": "Notes",
     "service": "Service",
@@ -875,6 +877,20 @@
         "land": "Land",
         "commercial": "Commercial",
         "villa": "Villa"
+      },
+      "applicant": {
+        "teacher": "Teacher",
+        "school": "School"
+      },
+      "help": {
+        "documentCheck": "Document check",
+        "degreeLegalization": "Degree legalization",
+        "teachingPermit": "Teaching permit & license",
+        "visaWorkPermit": "Visa & work permit",
+        "tefl": "TEFL course",
+        "toeicIelts": "TOEIC or IELTS",
+        "jobPlacement": "Job placement",
+        "notSure": "Not sure"
       }
     },
     "steps": {

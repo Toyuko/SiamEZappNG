@@ -684,6 +684,8 @@
     "destinationCountry": "ประเทศปลายทาง / ใช้งาน",
     "requestType": "ต้องการความช่วยเหลือด้านใด?",
     "propertyType": "ประเภทอสังหาริมทรัพย์",
+    "applicantType": "ฉันเป็น",
+    "helpNeeded": "ต้องการความช่วยเหลือด้านใด?",
     "optionalNote": "อื่น ๆ (ไม่บังคับ)",
     "notes": "หมายเหตุ",
     "service": "บริการ",
@@ -875,6 +877,20 @@
         "land": "ที่ดิน",
         "commercial": "เชิงพาณิชย์",
         "villa": "วิลล่า"
+      },
+      "applicant": {
+        "teacher": "ครู",
+        "school": "โรงเรียน"
+      },
+      "help": {
+        "documentCheck": "ตรวจเอกสาร",
+        "degreeLegalization": "รับรองปริญญาบัตร",
+        "teachingPermit": "ใบอนุญาตสอนและใบอนุญาตประกอบวิชาชีพครู",
+        "visaWorkPermit": "วีซ่าและใบอนุญาตทำงาน",
+        "tefl": "หลักสูตร TEFL",
+        "toeicIelts": "TOEIC หรือ IELTS",
+        "jobPlacement": "จัดหางานครู",
+        "notSure": "ยังไม่แน่ใจ"
       }
     },
     "steps": {

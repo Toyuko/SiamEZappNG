@@ -360,6 +360,8 @@ export function GenericBookingWizard({ selectedService }: Props) {
         destinationCountry: req.destination,
         requestType: req.requestType,
         propertyType: req.propertyType,
+        applicantType: req.applicantType,
+        helpNeeded: req.helpNeeded,
         requirements: requirementFields.map((f) => t(f.labelKey)),
       };
       const payload = {

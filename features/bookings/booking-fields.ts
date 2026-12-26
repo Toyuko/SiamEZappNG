@@ -13,7 +13,9 @@ export type BookingReqFieldId =
   | 'clearancePurpose'
   | 'destination'
   | 'requestType'
-  | 'propertyType';
+  | 'propertyType'
+  | 'applicantType'
+  | 'helpNeeded';
 
 export type BookingFieldDef = {
   id: BookingReqFieldId;
@@ -131,6 +133,19 @@ const PROPERTY_TYPE_KEYS = [
   'book.opt.property.villa',
 ] as const;
 
+const APPLICANT_TYPE_KEYS = ['book.opt.applicant.teacher', 'book.opt.applicant.school'] as const;
+
+const HELP_NEEDED_KEYS = [
+  'book.opt.help.documentCheck',
+  'book.opt.help.degreeLegalization',
+  'book.opt.help.teachingPermit',
+  'book.opt.help.visaWorkPermit',
+  'book.opt.help.tefl',
+  'book.opt.help.toeicIelts',
+  'book.opt.help.jobPlacement',
+  'book.opt.help.notSure',
+] as const;
+
 const FIELDS_BY_SLUG: Record<string, BookingFieldDef[]> = {
   'translation-services': [
     { id: 'documentType', labelKey: 'book.documentType', optionKeys: GENERIC_DOC_KEYS },
@@ -155,6 +170,10 @@ const FIELDS_BY_SLUG: Record<string, BookingFieldDef[]> = {
   'real-estate-services': [
     { id: 'requestType', labelKey: 'book.requestType', optionKeys: REQUEST_TYPE_KEYS },
     { id: 'propertyType', labelKey: 'book.propertyType', optionKeys: PROPERTY_TYPE_KEYS },
+  ],
+  'teacher-support': [
+    { id: 'applicantType', labelKey: 'book.applicantType', optionKeys: APPLICANT_TYPE_KEYS },
+    { id: 'helpNeeded', labelKey: 'book.helpNeeded', optionKeys: HELP_NEEDED_KEYS },
   ],
 };
 
