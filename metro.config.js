@@ -31,7 +31,13 @@ fs.watch = (filename, options, listener) => {
 const config = getDefaultConfig(__dirname);
 
 // Metro converts Windows paths to POSIX (/) before matching ignore patterns.
-const nativeNoise = /\/android\/|\/\.gradle\/|\/\.cxx\//;
+// Scope the native ignore to this app's generated android/ tree. A bare
+// `/android/` match also hides library sources such as
+// react-native-screens/.../header/android/StackHeaderSubview.android.tsx.
+const projectRoot = __dirname.replace(/\\/g, '/').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const nativeNoise = new RegExp(
+  `(?:${projectRoot}/android/)|(?:/\\.gradle/)|(?:/\\.cxx/)`
+);
 const existing = config.resolver.blockList;
 config.resolver.blockList =
   existing instanceof RegExp

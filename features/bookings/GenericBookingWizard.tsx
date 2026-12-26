@@ -129,8 +129,8 @@ export function GenericBookingWizard({ selectedService }: Props) {
     }
   }, [selectedService?.slug]);
 
-  /** Map wizard steps onto Service → Details → Confirm for the visual stepper. */
-  const visualStep: 1 | 2 | 3 = !selectedService ? 1 : step === 1 || step === 2 ? 2 : 3;
+  /** Map wizard steps onto Service → Quote → Details → Confirm for the visual stepper. */
+  const visualStep: 1 | 2 | 3 | 4 = !selectedService ? 1 : step === 1 ? 2 : step === 2 ? 3 : 4;
 
   useEffect(() => {
     let cancelled = false;
@@ -811,7 +811,7 @@ export function GenericBookingWizard({ selectedService }: Props) {
   return (
     <View className="flex-1" style={{ backgroundColor: colors.background }}>
       <BookingWizardHeader
-        step={submitted ? 3 : visualStep}
+        step={submitted ? 4 : visualStep}
         title={submitted ? t('book.confirmation') : t('book.title')}
         subtitle={headerSubtitle}
         showStepper={!submitted}

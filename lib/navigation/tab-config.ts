@@ -1,11 +1,9 @@
 /**
- * Which tabs each audience sees in the native tab bar (`app/(tabs)/_layout.tsx`).
+ * Which tabs each audience sees in the tab bar (`app/(tabs)/_layout.tsx`).
  *
- * Native tab bars hold at most five items (Android's bottom navigation enforces it), and a
- * tab that is not in the bar cannot be navigated to at all — unlike the old JS tab bar's
- * `href: null`. So every route under `app/(tabs)/` must be a real tab for at least one
- * audience, and the route guard (`route-guard.ts`) sends a user who opens a tab that is not
- * in their bar to its equivalent via `offBarTabRedirect`.
+ * The bar holds at most five items. A tab that is not in the current audience's bar is
+ * hidden with `href: null`, and the route guard (`route-guard.ts`) sends a user who opens
+ * a tab that is not in their bar to its equivalent via `offBarTabRedirect`.
  *
  * Pure module: no React, so it is unit-tested directly.
  */

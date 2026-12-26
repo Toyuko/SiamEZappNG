@@ -242,9 +242,10 @@
     "tagline": "Trusted services across Thailand"
   },
   "auth": {
-    "welcome": "Welcome back to SiamEZ",
-    "welcomeSubtitle": "Manage your account and preferences.",
-    "createAccount": "Create account",
+    "welcome": "Welcome to SiamEZ",
+    "tagline": "Your services, simplified.",
+    "welcomeSubtitle": "Sign in to manage your bookings, services and account.",
+    "createAccount": "Create Account",
     "loginFailed": "Login failed",
     "loginFailedMessage": "Please check your credentials and try again.",
     "signupFailed": "Sign up failed",
@@ -255,7 +256,14 @@
     "signUpHere": "Sign up here",
     "noAccountPrompt": "Don't have an account?",
     "haveAccountPrompt": "Already have an account?",
-    "orContinueWith": "or continue with",
+    "orContinueWith": "or continue with email",
+    "emailPlaceholder": "name@example.com",
+    "passwordPlaceholder": "Enter your password",
+    "emailRequired": "Please enter your email address.",
+    "passwordRequired": "Please enter your password.",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordUnavailable": "Unable to open password reset. Please try again later.",
+    "networkError": "No network connection. Check your internet and try again.",
     "continueWithGoogle": "Continue with Google",
     "continueWithFacebook": "Continue with Facebook",
     "continueWithLine": "Continue with LINE",
@@ -361,7 +369,31 @@
       "cases": "My cases",
       "documents": "Documents",
       "support": "Support",
-      "badge": "%{count} need attention"
+      "badge": "%{count} need attention",
+      "title": "Quick actions",
+      "track": "Track",
+      "bookTitle": "Book a Service",
+      "bookHint": "Start a new request",
+      "trackTitle": "Track Booking",
+      "trackHint": "Check case status",
+      "documentsTitle": "My Documents",
+      "documentsHint": "Upload and review",
+      "supportTitle": "Contact Support",
+      "supportHint": "Talk to SiamEZ"
+    },
+    "spotlight": {
+      "label": "Featured",
+      "explore": "Explore",
+      "book": "Book"
+    },
+    "explore": {
+      "title": "Explore",
+      "seeAll": "View all categories"
+    },
+    "active": {
+      "title": "Your bookings",
+      "empty": "No active bookings",
+      "view": "View details"
     },
     "greet": {
       "morning": "Good morning, %{name}",
@@ -611,7 +643,7 @@
   },
   "book": {
     "title": "Book a service",
-    "stepOf": "Step %{step} of 3 — %{label}",
+    "stepOf": "Step %{step} of 4 — %{label}",
     "stepProgress": "Step %{step} of %{total}",
     "serviceInfo": "Service Info",
     "clientDetails": "Client details",
@@ -895,6 +927,7 @@
     },
     "steps": {
       "service": "Service",
+      "quote": "Quote",
       "details": "Details",
       "confirm": "Confirm"
     },

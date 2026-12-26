@@ -1,25 +1,25 @@
 import { Text, View } from 'react-native';
 
 import { t } from '../../lib/i18n/i18n';
-import { iconWell, radius, spacing, surfaces, textStyles } from '../../lib/theme/tokens';
+import { accentForeground, iconWell, radius, siam, spacing, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type BookingStepperProps = {
   /** 1-based active step */
-  step: 1 | 2 | 3;
+  step: 1 | 2 | 3 | 4;
 };
 
 const STEPS = [
   { id: 1, labelKey: 'book.steps.service' },
-  { id: 2, labelKey: 'book.steps.details' },
-  { id: 3, labelKey: 'book.steps.confirm' },
+  { id: 2, labelKey: 'book.steps.quote' },
+  { id: 3, labelKey: 'book.steps.details' },
+  { id: 4, labelKey: 'book.steps.confirm' },
 ] as const;
 
-const DOT_SIZE = 26;
+const DOT_SIZE = 22;
 
 /**
- * Capsule progress indicator for the booking header. Completed and current steps are brand
- * blue; gold stays reserved for the wizard's Continue / Confirm button.
+ * Capsule progress indicator — yellow active step, matching the phone booking header.
  */
 export function BookingStepper({ step }: BookingStepperProps) {
   const { colors, isDark } = useTheme();
@@ -38,7 +38,7 @@ export function BookingStepper({ step }: BookingStepperProps) {
         gap: spacing.compact,
         backgroundColor: colors.card,
         borderRadius: radius.full,
-        paddingHorizontal: spacing.small,
+        paddingHorizontal: spacing.small - 2,
         paddingVertical: spacing.small - 2,
         borderWidth: 1,
         borderColor: colors.border,
@@ -57,7 +57,7 @@ export function BookingStepper({ step }: BookingStepperProps) {
             accessibilityElementsHidden
             style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}
           >
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.compact - 2, flexShrink: 1 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.micro, flexShrink: 1 }}>
               <View
                 style={{
                   width: DOT_SIZE,
@@ -65,10 +65,17 @@ export function BookingStepper({ step }: BookingStepperProps) {
                   borderRadius: DOT_SIZE / 2,
                   alignItems: 'center',
                   justifyContent: 'center',
-                  backgroundColor: reached ? colors.primary : idle,
+                  backgroundColor: reached ? siam.yellow.DEFAULT : idle,
                 }}
               >
-                <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '700', color: reached ? surfaces.white : colors.muted }}>
+                <Text
+                  maxFontSizeMultiplier={1.4}
+                  style={{
+                    ...textStyles.caption,
+                    fontWeight: '700',
+                    color: reached ? accentForeground : colors.muted,
+                  }}
+                >
                   {item.id}
                 </Text>
               </View>
@@ -78,7 +85,7 @@ export function BookingStepper({ step }: BookingStepperProps) {
                 style={{
                   ...textStyles.caption,
                   fontWeight: active ? '700' : '600',
-                  color: reached ? colors.foreground : colors.muted,
+                  color: active ? accentForeground : reached ? colors.foreground : colors.muted,
                   flexShrink: 1,
                 }}
               >
@@ -90,9 +97,9 @@ export function BookingStepper({ step }: BookingStepperProps) {
                 style={{
                   flex: 1,
                   height: 3,
-                  marginHorizontal: spacing.compact - 2,
+                  marginHorizontal: spacing.micro,
                   borderRadius: radius.full,
-                  backgroundColor: done ? colors.primary : idle,
+                  backgroundColor: done || active ? siam.yellow.DEFAULT : idle,
                 }}
               />
             ) : null}

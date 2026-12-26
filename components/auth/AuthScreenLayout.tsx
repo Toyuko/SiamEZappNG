@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { spacing } from '../../lib/theme/tokens';
+import { AuthBackgroundAccent, useAuthColors } from './auth-ui';
 import { LoginPhoneFrame } from './LoginPhoneFrame';
-import { useAuthColors } from './auth-ui';
 
 type AuthScreenLayoutProps = {
   children: ReactNode;
   footer?: ReactNode;
 };
 
-/** Shared scrollable auth shell — page background, centered content, web phone frame. */
+/** Shared scrollable auth shell — soft brand wash, centered content, web phone frame. */
 export function AuthScreenLayout({ children, footer }: AuthScreenLayoutProps) {
   const insets = useSafeAreaInsets();
   const { pageBackground } = useAuthColors();
@@ -23,23 +23,24 @@ export function AuthScreenLayout({ children, footer }: AuthScreenLayoutProps) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 4 : 0}
       >
-        <ScrollView
-          contentContainerStyle={{
-            flexGrow: 1,
-            justifyContent: 'center',
-            paddingHorizontal: spacing.screenPaddingX,
-            // LoginPhoneFrame already pads by the top safe-area inset.
-            paddingTop: spacing.sectionGap,
-            paddingBottom: spacing.sectionGap + insets.bottom,
-          }}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="interactive"
-          automaticallyAdjustKeyboardInsets
-          showsVerticalScrollIndicator={false}
-        >
-          {children}
-          {footer}
-        </ScrollView>
+        <View style={{ flex: 1 }}>
+          <AuthBackgroundAccent />
+          <ScrollView
+            contentContainerStyle={{
+              flexGrow: 1,
+              paddingHorizontal: spacing.screenPaddingX + 4,
+              paddingTop: spacing.standard,
+              paddingBottom: spacing.section + insets.bottom,
+            }}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="interactive"
+            automaticallyAdjustKeyboardInsets
+            showsVerticalScrollIndicator={false}
+          >
+            {children}
+            {footer}
+          </ScrollView>
+        </View>
       </KeyboardAvoidingView>
     </LoginPhoneFrame>
   );

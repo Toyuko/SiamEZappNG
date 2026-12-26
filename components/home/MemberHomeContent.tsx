@@ -1,5 +1,4 @@
 import { useRouter } from 'expo-router';
-import { ChevronRight, FilePen } from 'lucide-react-native';
 import { useEffect, useMemo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
@@ -11,19 +10,18 @@ import { useCases } from '../../hooks/use-cases';
 import { trackFunnel } from '../../lib/analytics/funnel';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { iconSize, radius, spacing, textStyles } from '../../lib/theme/tokens';
+import { radius, spacing, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 import { CaseCard } from '../cases/CaseCard';
-import { Button } from '../ui/Button';
 import { EmptyState } from '../ui/empty-state';
 import { ErrorState } from '../ui/error-state';
-import { Section } from '../ui/Section';
 import { SkeletonCard } from '../ui/Skeleton';
+import { ExploreCategoriesRow } from './ExploreCategoriesRow';
+import { FeaturedServiceSpotlight } from './FeaturedServiceSpotlight';
+import { HomeBookAction } from './HomeBookAction';
 import { HomeHeader } from './HomeHeader';
-import { HomeSearchBar } from './HomeSearchBar';
-import { PopularServicesGrid } from './PopularServicesGrid';
-import { QuickActions } from './QuickActions';
+import { QuickActionsRow } from './QuickActionsRow';
 import { TrustStrip } from './TrustStrip';
 
 function firstName(displayName: string): string {
@@ -35,16 +33,6 @@ function firstName(displayName: string): string {
     return trimmed.split('@')[0] ?? trimmed;
   }
   return trimmed.split(/\s+/)[0] ?? trimmed;
-}
-
-function greetingKey(hour: number) {
-  if (hour < 12) {
-    return 'home.greet.morning';
-  }
-  if (hour < 18) {
-    return 'home.greet.afternoon';
-  }
-  return 'home.greet.evening';
 }
 
 export function MemberHomeContent() {
@@ -66,7 +54,6 @@ export function MemberHomeContent() {
     };
   }, [casesQuery.data]);
 
-  /** Cases needing the customer come first, then most recently updated. */
   const spotlight = useMemo(() => {
     const seen = new Set<string>();
     return [...attention, ...activeCases]
@@ -89,97 +76,88 @@ export function MemberHomeContent() {
 
   return (
     <>
-      <HomeHeader attentionCount={attention.length} />
+      <HomeHeader
+        title={name ? t('home.hub.greeting', { name }) : t('home.title')}
+        subtitle={t('home.hub.subtitle')}
+      />
 
-      <View style={{ gap: spacing.stackSm }}>
-        <Text accessibilityRole="header" style={{ ...textStyles.display, color: colors.foreground }}>
-          {name ? t(greetingKey(new Date().getHours()), { name }) : t('home.greet.fallback')}
-        </Text>
-        <Text style={{ ...textStyles.body, color: colors.muted }}>
-          {attention.length > 0
-            ? t('home.greet.attention', { count: attention.length })
-            : activeCases.length > 0
-              ? t('home.greet.active', { count: activeCases.length })
-              : t('home.greet.idle')}
-        </Text>
-      </View>
+      <View style={{ paddingHorizontal: spacing.screenPaddingX, gap: spacing.standard, paddingTop: spacing.small }}>
+        <HomeBookAction
+          onPress={() => {
+            trackFunnel('booking_started', { source: 'member_home_primary' });
+            router.push('/(tabs)/book');
+          }}
+        />
 
-      <HomeSearchBar />
+        <FeaturedServiceSpotlight />
+        <QuickActionsRow />
 
-      <QuickActions attentionCount={attention.length} />
-
-      {draftItems.length > 0 ? (
-        <View style={{ gap: spacing.stackSm }}>
-          {draftItems.map((draft) => (
-            <Pressable
-              key={draft.slug}
-              accessibilityRole="button"
-              accessibilityLabel={`${t('home.hub.resumeBooking')}: ${draft.title}`}
-              onPress={() => router.push({ pathname: '/(tabs)/book', params: { serviceSlug: draft.slug } })}
-              style={({ pressed }) => ({
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: spacing.stackMd,
-                padding: spacing.cardPaddingCompact,
-                borderRadius: radius.lg,
-                borderWidth: 1,
-                borderStyle: 'dashed',
-                borderColor: colors.primary,
-                backgroundColor: colors.card,
-                opacity: pressed ? 0.85 : 1,
-              })}
-            >
-              <FilePen size={iconSize.md} color={colors.link} />
-              <View className="min-w-0 flex-1">
+        {draftItems.length > 0 ? (
+          <View style={{ gap: spacing.stackSm }}>
+            {draftItems.map((draft) => (
+              <Pressable
+                key={draft.slug}
+                accessibilityRole="button"
+                accessibilityLabel={`${t('home.hub.resumeBooking')}: ${draft.title}`}
+                onPress={() => router.push({ pathname: '/(tabs)/book', params: { serviceSlug: draft.slug } })}
+                style={({ pressed }) => ({
+                  borderRadius: radius.lg,
+                  borderWidth: 1,
+                  borderStyle: 'dashed',
+                  borderColor: colors.primary,
+                  backgroundColor: colors.card,
+                  padding: spacing.cardPaddingCompact,
+                  opacity: pressed ? 0.85 : 1,
+                })}
+              >
                 <Text style={{ ...textStyles.bodyStrong, color: colors.foreground }}>{t('home.hub.resumeBooking')}</Text>
                 <Text numberOfLines={1} style={{ ...textStyles.caption, color: colors.muted }}>
                   {draft.title}
                 </Text>
-              </View>
-              <ChevronRight size={iconSize.md} color={colors.muted} />
-            </Pressable>
-          ))}
-        </View>
-      ) : null}
-
-      <Section
-        title={attention.length > 0 ? t('home.hub.needsAttention') : t('home.hub.activeCases')}
-        subtitle={attention.length > 0 ? t('home.hub.needsAttentionSubtitle') : undefined}
-      >
-        {casesQuery.isLoading ? (
-          <SkeletonCard lines={3} />
-        ) : casesQuery.isError && !casesQuery.data ? (
-          <ErrorState inline onRetry={() => void casesQuery.refetch()} />
-        ) : spotlight.length > 0 ? (
-          <>
-            {spotlight.map((item) => (
-              <CaseCard key={item.id} item={item} language={language} />
+              </Pressable>
             ))}
-            {activeCases.length > spotlight.length || (casesQuery.data?.length ?? 0) > spotlight.length ? (
-              <Button
-                label={t('home.hub.viewAllCases')}
-                variant="ghost"
-                size="md"
+          </View>
+        ) : null}
+
+        <View style={{ gap: 10 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Text style={{ ...textStyles.heading, fontWeight: '700', color: colors.foreground }}>
+              {attention.length > 0 ? t('home.hub.needsAttention') : t('home.active.title')}
+            </Text>
+            {activeCases.length > 0 ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('home.hub.viewAllCases')}
+                hitSlop={8}
                 onPress={() => router.push('/(tabs)/cases')}
-              />
+              >
+                <Text style={{ ...textStyles.label, color: colors.link }}>{t('home.hub.viewAllCases')}</Text>
+              </Pressable>
             ) : null}
-          </>
-        ) : (
-          <EmptyState
-            label={t('home.hub.noActiveTitle')}
-            description={t('home.hub.emptyCases')}
-            actionLabel={t('home.bookService')}
-            onAction={() => {
-              trackFunnel('booking_started', { source: 'member_empty_cases' });
-              router.push('/(tabs)/book');
-            }}
-          />
-        )}
-      </Section>
+          </View>
 
-      <PopularServicesGrid title={t('home.whatDoYouNeed')} subtitle={t('home.chooseServiceHint')} />
+          {casesQuery.isLoading ? (
+            <SkeletonCard lines={3} />
+          ) : casesQuery.isError && !casesQuery.data ? (
+            <ErrorState inline onRetry={() => void casesQuery.refetch()} />
+          ) : spotlight.length > 0 ? (
+            spotlight.map((item) => <CaseCard key={item.id} item={item} language={language} />)
+          ) : (
+            <EmptyState
+              label={t('home.hub.noActiveTitle')}
+              description={t('home.active.empty')}
+              actionLabel={t('home.bookService')}
+              onAction={() => {
+                trackFunnel('booking_started', { source: 'member_empty_cases' });
+                router.push('/(tabs)/book');
+              }}
+            />
+          )}
+        </View>
 
-      <TrustStrip />
+        <ExploreCategoriesRow />
+        <TrustStrip />
+      </View>
     </>
   );
 }

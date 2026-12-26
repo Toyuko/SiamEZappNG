@@ -242,8 +242,9 @@
     "tagline": "บริการที่ไว้วางใจได้ทั่วประเทศไทย"
   },
   "auth": {
-    "welcome": "ยินดีต้อนรับกลับสู่ SiamEZ",
-    "welcomeSubtitle": "จัดการบัญชีและการตั้งค่าของคุณ",
+    "welcome": "ยินดีต้อนรับสู่ SiamEZ",
+    "tagline": "บริการของคุณ ง่ายขึ้น",
+    "welcomeSubtitle": "เข้าสู่ระบบเพื่อจัดการการจอง บริการ และบัญชีของคุณ",
     "createAccount": "สร้างบัญชี",
     "loginFailed": "เข้าสู่ระบบไม่สำเร็จ",
     "loginFailedMessage": "กรุณาตรวจสอบอีเมลและรหัสผ่านแล้วลองอีกครั้ง",
@@ -255,7 +256,14 @@
     "signUpHere": "สมัครที่นี่",
     "noAccountPrompt": "ยังไม่มีบัญชี?",
     "haveAccountPrompt": "มีบัญชีอยู่แล้ว?",
-    "orContinueWith": "หรือเข้าสู่ระบบด้วย",
+    "orContinueWith": "หรือเข้าสู่ระบบด้วยอีเมล",
+    "emailPlaceholder": "name@example.com",
+    "passwordPlaceholder": "กรอกรหัสผ่านของคุณ",
+    "emailRequired": "กรุณากรอกอีเมลของคุณ",
+    "passwordRequired": "กรุณากรอกรหัสผ่านของคุณ",
+    "forgotPassword": "ลืมรหัสผ่าน?",
+    "forgotPasswordUnavailable": "ไม่สามารถเปิดหน้าตั้งรหัสผ่านใหม่ได้ กรุณาลองใหม่ภายหลัง",
+    "networkError": "ไม่มีการเชื่อมต่อเครือข่าย กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง",
     "continueWithGoogle": "เข้าสู่ระบบด้วย Google",
     "continueWithFacebook": "เข้าสู่ระบบด้วย Facebook",
     "continueWithLine": "เข้าสู่ระบบด้วย LINE",
@@ -361,7 +369,31 @@
       "cases": "เคสของฉัน",
       "documents": "เอกสาร",
       "support": "ช่วยเหลือ",
-      "badge": "%{count} รายการรอดำเนินการ"
+      "badge": "%{count} รายการรอดำเนินการ",
+      "title": "ทางลัด",
+      "track": "ติดตาม",
+      "bookTitle": "จองบริการ",
+      "bookHint": "เริ่มคำขอใหม่",
+      "trackTitle": "ติดตามการจอง",
+      "trackHint": "ดูสถานะเคส",
+      "documentsTitle": "เอกสารของฉัน",
+      "documentsHint": "อัปโหลดและตรวจสอบ",
+      "supportTitle": "ติดต่อฝ่ายสนับสนุน",
+      "supportHint": "คุยกับ SiamEZ"
+    },
+    "spotlight": {
+      "label": "แนะนำ",
+      "explore": "ดูรายละเอียด",
+      "book": "จอง"
+    },
+    "explore": {
+      "title": "สำรวจ",
+      "seeAll": "ดูทุกหมวดหมู่"
+    },
+    "active": {
+      "title": "การจองของคุณ",
+      "empty": "ยังไม่มีการจองที่กำลังดำเนินการ",
+      "view": "ดูรายละเอียด"
     },
     "greet": {
       "morning": "สวัสดีตอนเช้า คุณ%{name}",
@@ -611,7 +643,7 @@
   },
   "book": {
     "title": "จองบริการ",
-    "stepOf": "ขั้นตอน %{step} จาก 3 — %{label}",
+    "stepOf": "ขั้นตอน %{step} จาก 4 — %{label}",
     "stepProgress": "ขั้นตอน %{step} จาก %{total}",
     "serviceInfo": "ข้อมูลบริการ",
     "clientDetails": "ข้อมูลลูกค้า",
@@ -895,6 +927,7 @@
     },
     "steps": {
       "service": "บริการ",
+      "quote": "ใบเสนอราคา",
       "details": "รายละเอียด",
       "confirm": "ยืนยัน"
     },

@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { CategoryFilterId } from '../../components/services/CategoryChips';
 import { CategoryTiles } from '../../components/services/CategoryTiles';
 import { FeaturedPromoCarousel } from '../../components/services/FeaturedPromoCarousel';
+import { PopularServicesGrid } from '../../components/services/PopularServicesGrid';
 import { ServiceSearchBar, ServiceSearchResults } from '../../components/services/ServiceSearchBar';
 import { ServicesDirectory } from '../../components/services/ServicesDirectory';
 import { ServicesPageHeader } from '../../components/services/ServicesPageHeader';
@@ -144,6 +145,13 @@ export default function ServicesScreen() {
 
           {!searching && activeCategory === 'all' ? (
             <FeaturedPromoCarousel services={featuredOrder} />
+          ) : null}
+
+          {!searching && activeCategory === 'all' ? (
+            <PopularServicesGrid
+              services={featuredOrder.slice(0, 4)}
+              onViewAll={() => router.push('/all-services')}
+            />
           ) : null}
 
           {!searching ? (
