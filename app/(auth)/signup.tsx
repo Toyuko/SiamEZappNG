@@ -208,6 +208,13 @@ export default function SignUpScreen() {
               void handleProvider('facebook');
             }}
           />
+          <SocialButton
+            kind="guest"
+            label={t('auth.continueAsGuest')}
+            onPress={() => {
+              void handleGuest();
+            }}
+          />
         </FadeInView>
 
         <OrDivider label={t('auth.orContinueWith')} />
@@ -309,13 +316,6 @@ export default function SignUpScreen() {
             prompt={t('auth.haveAccountPrompt')}
             actionLabel={t('auth.signIn')}
             onPress={() => router.replace('/(auth)/login')}
-          />
-
-          <AuthSecondaryAction
-            label={t('auth.continueAsGuest')}
-            onPress={() => {
-              void handleGuest();
-            }}
           />
 
           {softLaunch.showSmartMatch ? (
