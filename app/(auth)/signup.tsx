@@ -22,6 +22,7 @@ import { FadeInView } from '../../components/ui/FadeInView';
 import { useAuth } from '../../hooks/use-auth';
 import { useSoftLaunch } from '../../hooks/use-soft-launch';
 import { isValidEmail, resolveAuthErrorMessage } from '../../lib/auth/auth-form';
+import { appConfig } from '../../lib/config';
 import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 
@@ -184,30 +185,34 @@ export default function SignUpScreen() {
         <AuthErrorBanner message={formError} />
 
         <FadeInView delay={110} distance={12}>
-          <SocialButton
-            kind="google"
-            label={t('auth.continueWithGoogle')}
-            loading={providerLoading === 'google'}
-            onPress={() => {
-              void handleProvider('google');
-            }}
-          />
-          <SocialButton
-            kind="line"
-            label={t('auth.continueWithLine')}
-            loading={providerLoading === 'line'}
-            onPress={() => {
-              void handleProvider('line');
-            }}
-          />
-          <SocialButton
-            kind="facebook"
-            label={t('auth.continueWithFacebook')}
-            loading={providerLoading === 'facebook'}
-            onPress={() => {
-              void handleProvider('facebook');
-            }}
-          />
+          {appConfig.socialAuthEnabled ? (
+            <>
+              <SocialButton
+                kind="google"
+                label={t('auth.continueWithGoogle')}
+                loading={providerLoading === 'google'}
+                onPress={() => {
+                  void handleProvider('google');
+                }}
+              />
+              <SocialButton
+                kind="line"
+                label={t('auth.continueWithLine')}
+                loading={providerLoading === 'line'}
+                onPress={() => {
+                  void handleProvider('line');
+                }}
+              />
+              <SocialButton
+                kind="facebook"
+                label={t('auth.continueWithFacebook')}
+                loading={providerLoading === 'facebook'}
+                onPress={() => {
+                  void handleProvider('facebook');
+                }}
+              />
+            </>
+          ) : null}
           <SocialButton
             kind="guest"
             label={t('auth.continueAsGuest')}

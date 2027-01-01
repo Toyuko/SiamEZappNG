@@ -147,30 +147,34 @@ export default function LoginScreen() {
         <AuthErrorBanner message={formError} />
 
         <FadeInView delay={110} distance={12}>
-          <SocialButton
-            kind="google"
-            label={t('auth.continueWithGoogle')}
-            loading={providerLoading === 'google'}
-            onPress={() => {
-              void handleProvider('google');
-            }}
-          />
-          <SocialButton
-            kind="line"
-            label={t('auth.continueWithLine')}
-            loading={providerLoading === 'line'}
-            onPress={() => {
-              void handleProvider('line');
-            }}
-          />
-          <SocialButton
-            kind="facebook"
-            label={t('auth.continueWithFacebook')}
-            loading={providerLoading === 'facebook'}
-            onPress={() => {
-              void handleProvider('facebook');
-            }}
-          />
+          {appConfig.socialAuthEnabled ? (
+            <>
+              <SocialButton
+                kind="google"
+                label={t('auth.continueWithGoogle')}
+                loading={providerLoading === 'google'}
+                onPress={() => {
+                  void handleProvider('google');
+                }}
+              />
+              <SocialButton
+                kind="line"
+                label={t('auth.continueWithLine')}
+                loading={providerLoading === 'line'}
+                onPress={() => {
+                  void handleProvider('line');
+                }}
+              />
+              <SocialButton
+                kind="facebook"
+                label={t('auth.continueWithFacebook')}
+                loading={providerLoading === 'facebook'}
+                onPress={() => {
+                  void handleProvider('facebook');
+                }}
+              />
+            </>
+          ) : null}
           <SocialButton
             kind="guest"
             label={t('auth.continueAsGuest')}

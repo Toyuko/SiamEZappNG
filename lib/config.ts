@@ -59,4 +59,6 @@ export const appConfig = {
     'web base URL',
   ),
   appName: 'SiamEZ',
+  /** Google / Facebook / LINE buttons. Off until social sign-in is ready for everyone. */
+  socialAuthEnabled: false,
 };
