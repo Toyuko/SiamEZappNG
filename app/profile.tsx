@@ -76,7 +76,12 @@ export default function ProfileScreen() {
   const [sendingTest, setSendingTest] = useState(false);
   const toast = useToast();
   const webBase = appConfig.webBaseUrl.replace(/\/+$/, '');
-  const appVersion = Constants.expoConfig?.version ?? '';
+  const appVersion =
+    (Platform.OS === 'android'
+      ? Constants.expoConfig?.android?.version
+      : Constants.expoConfig?.ios?.version) ??
+    Constants.expoConfig?.version ??
+    '';
 
   const freelancersHref = publicFreelancerDirectoryHref({
     softLaunchEnabled: softLaunch.enabled,

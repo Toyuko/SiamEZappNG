@@ -167,7 +167,8 @@
         "android.permission.CAMERA"
       ],
       "package": "com.siamez.app",
-      "versionCode": 2
+      "version": "1.0.3",
+      "versionCode": 5
     },
     "web": {
       "favicon": "./assets/favicon.png"
