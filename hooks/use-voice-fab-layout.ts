@@ -14,6 +14,20 @@ function isVoiceFabHidden(segments: string[]): boolean {
     return true;
   }
 
+  if (top === '(tabs)' && second === 'book') {
+    return true;
+  }
+
+  // Service detail has a sticky "Book this service" bar the FAB would cover.
+  if (top === 'services' && second === '[slug]') {
+    return true;
+  }
+
+  // The composer's Send button sits exactly where the FAB would.
+  if (top === 'concierge') {
+    return true;
+  }
+
   if (top === 'client' && (second === 'chat' || second === 'tracking')) {
     return true;
   }

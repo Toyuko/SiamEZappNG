@@ -4,7 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { FileText, Paperclip, X } from 'lucide-react-native';
 
 import { isPdfAttachment, isTrackingAttachmentImage } from '../../lib/uploads/tracking-image';
-import { radius, spacing } from '../../lib/theme/tokens';
+import { iconSize, lightboxScrim, radius, spacing, surfaces, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { t } from '../../lib/i18n/i18n';
 
@@ -44,8 +44,8 @@ export function TrackingAttachmentView({ attachmentUrl, attachmentName }: Tracki
             resizeMode="cover"
           />
           <View className="mt-1 flex-row items-center gap-1">
-            <Paperclip size={12} color={colors.primary} />
-            <Text className="text-xs font-medium" style={{ color: colors.primary }}>
+            <Paperclip size={12} color={colors.link} />
+            <Text className="text-xs font-medium" style={{ color: colors.link }}>
               {t('tracking.viewAttachment')}
             </Text>
           </View>
@@ -54,7 +54,7 @@ export function TrackingAttachmentView({ attachmentUrl, attachmentName }: Tracki
         <Modal visible={lightboxOpen} transparent animationType="fade" onRequestClose={() => setLightboxOpen(false)}>
           <Pressable
             className="flex-1 items-center justify-center"
-            style={{ backgroundColor: 'rgba(0,0,0,0.85)' }}
+            style={{ backgroundColor: lightboxScrim }}
             onPress={() => setLightboxOpen(false)}
           >
             <Pressable
@@ -71,7 +71,7 @@ export function TrackingAttachmentView({ attachmentUrl, attachmentName }: Tracki
                 justifyContent: 'center',
               }}
             >
-              <X size={28} color="#ffffff" />
+              <X size={iconSize.xl} color={surfaces.white} />
             </Pressable>
             <Image
               source={{ uri: attachmentUrl }}
@@ -103,12 +103,12 @@ export function TrackingAttachmentView({ attachmentUrl, attachmentName }: Tracki
         alignSelf: 'flex-start',
       }}
     >
-      <FileText size={18} color={colors.primary} />
-      <Text className="text-xs font-medium" numberOfLines={1} style={{ color: colors.primary, maxWidth: 200 }}>
+      <FileText size={18} color={colors.link} />
+      <Text className="text-xs font-medium" numberOfLines={1} style={{ color: colors.link, maxWidth: 200 }}>
         {label}
       </Text>
       {isPdfAttachment(attachmentUrl, attachmentName) ? (
-        <Text className="text-[10px] uppercase" style={{ color: colors.muted }}>
+        <Text style={{ ...textStyles.caption, color: colors.muted }}>
           PDF
         </Text>
       ) : null}

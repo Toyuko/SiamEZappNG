@@ -1,22 +1,18 @@
-import { Ionicons } from '@expo/vector-icons';
+import NetInfo from '@react-native-community/netinfo';
+import * as Haptics from 'expo-haptics';
+import * as WebBrowser from 'expo-web-browser';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import {
-  Alert,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Keyboard, Pressable, Text } from 'react-native';
 
-import { LoginPhoneFrame } from '../../components/auth/LoginPhoneFrame';
+import { AuthScreenLayout } from '../../components/auth/AuthScreenLayout';
 import {
+  AuthBrandHeader,
+  AuthErrorBanner,
   AuthField,
-  AuthLogo,
+  AuthHeroCopy,
+  AuthPasswordToggle,
+  AuthSecondaryAction,
   AuthSubmitButton,
   AuthSwitchLink,
   OrDivider,
@@ -25,199 +21,261 @@ import {
 } from '../../components/auth/auth-ui';
 import { FadeInView } from '../../components/ui/FadeInView';
 import { useAuth } from '../../hooks/use-auth';
-import { ApiError } from '../../lib/api';
+import { useSoftLaunch } from '../../hooks/use-soft-launch';
+import { isValidEmail, resolveAuthErrorMessage } from '../../lib/auth/auth-form';
 import { appConfig } from '../../lib/config';
 import { t } from '../../lib/i18n/i18n';
-import { radius, spacing } from '../../lib/theme/tokens';
-
-const DEMO_FREELANCER_EMAIL = 'freelancer@example.com';
-const DEMO_FREELANCER_PASSWORD = 'Freelancer123!';
-
-const CARD_SHADOW = {
-  shadowColor: '#0f172a',
-  shadowOffset: { width: 0, height: 8 },
-  shadowOpacity: 0.08,
-  shadowRadius: 24,
-  elevation: 6,
-} as const;
+import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
+import { spacing, textStyles } from '../../lib/theme/tokens';
 
 export default function LoginScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
-  const { colors, pageBackground } = useAuthColors();
+  const { colors } = useAuthColors();
+  useLanguageStore((state) => state.language);
+  const softLaunch = useSoftLaunch();
   const { loginMutation, loginWithProvider, continueAsGuest } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [providerLoading, setProviderLoading] = useState<'google' | 'facebook' | 'line' | null>(null);
 
-  const fillDemoFreelancer = () => {
-    setEmail(DEMO_FREELANCER_EMAIL);
-    setPassword(DEMO_FREELANCER_PASSWORD);
+  const clearErrors = () => {
+    setEmailError(null);
+    setPasswordError(null);
+    setFormError(null);
   };
+
+  const ensureOnline = async () => {
+    try {
+      const state = await NetInfo.fetch();
+      if (state.isConnected === false) {
+        setFormError(t('auth.networkError'));
+        return false;
+      }
+    } catch {
+      // If NetInfo fails, allow the request and surface API errors instead.
+    }
+    return true;
+  };
+
+  const authError = (error: unknown) =>
+    resolveAuthErrorMessage(error, t('auth.loginFailedMessage'), t('auth.networkError'));
 
   const handleLogin = async () => {
     if (loginMutation.isPending) {
       return;
     }
     Keyboard.dismiss();
+    clearErrors();
+
+    const trimmedEmail = email.trim();
+    let hasFieldError = false;
+    if (!trimmedEmail) {
+      setEmailError(t('auth.emailRequired'));
+      hasFieldError = true;
+    } else if (!isValidEmail(trimmedEmail)) {
+      setEmailError(t('contact.emailInvalid'));
+      hasFieldError = true;
+    }
+    if (!password) {
+      setPasswordError(t('auth.passwordRequired'));
+      hasFieldError = true;
+    }
+    if (hasFieldError) {
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => undefined);
+      return;
+    }
+
+    if (!(await ensureOnline())) {
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
+      return;
+    }
+
     try {
-      await loginMutation.mutateAsync({ email, password });
+      await loginMutation.mutateAsync({ email: trimmedEmail, password });
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     } catch (error) {
-      const fallbackMessage = t('auth.loginFailedMessage');
-      const message =
-        error instanceof ApiError
-          ? error.message
-          : error instanceof Error
-            ? error.message
-            : fallbackMessage;
-      const status =
-        error instanceof ApiError
-          ? error.status
-          : typeof error === 'object' && error && 'status' in error && typeof (error as { status: unknown }).status === 'number'
-            ? (error as { status: number }).status
-            : null;
-
-      const details = [`${message || fallbackMessage}`];
-      if (status !== null) {
-        details.push(`Status: ${status}`);
-      }
-      details.push(`API: ${appConfig.apiUrl}`);
-
-      Alert.alert(t('auth.loginFailed'), details.join('\n\n'));
+      setFormError(authError(error));
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
     }
   };
 
-  return (
-    <LoginPhoneFrame>
-      <KeyboardAvoidingView
-        style={{ flex: 1, backgroundColor: pageBackground }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 4 : 0}
-      >
-        <ScrollView
-          contentContainerStyle={{
-            flexGrow: 1,
-            justifyContent: 'center',
-            paddingHorizontal: spacing.screenPaddingX,
-            paddingVertical: spacing.sectionGap,
-            paddingBottom: spacing.sectionGap + insets.bottom,
-          }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-        >
-          <FadeInView distance={22} scaleFrom={0.98}>
-            <View
-              style={{
-                alignSelf: 'center',
-                width: '100%',
-                maxWidth: 440,
-                backgroundColor: colors.card,
-                borderColor: colors.border,
-                borderWidth: 1,
-                borderRadius: radius.xl,
-                padding: spacing.cardPadding + 4,
-                ...CARD_SHADOW,
-              }}
-            >
-              <AuthLogo />
-              <Text
-                style={{ textAlign: 'center', fontSize: 24, fontWeight: '700', color: colors.foreground, marginTop: 16 }}
-              >
-                {t('auth.welcome')}
-              </Text>
-              <Text style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.muted, marginTop: 6, marginBottom: 18 }}>
-                {t('auth.welcomeSubtitle')}
-              </Text>
+  const handleProvider = async (provider: 'google' | 'facebook' | 'line') => {
+    if (providerLoading || loginMutation.isPending) {
+      return;
+    }
+    clearErrors();
+    if (!(await ensureOnline())) {
+      return;
+    }
+    setProviderLoading(provider);
+    try {
+      await loginWithProvider(provider);
+    } catch (error) {
+      setFormError(authError(error));
+    } finally {
+      setProviderLoading(null);
+    }
+  };
 
-              <SocialButton kind="google-outline" label={t('auth.continueWithGoogle')} onPress={() => loginWithProvider('google')} />
-              <SocialButton kind="line" label={t('auth.continueWithLine')} onPress={() => loginWithProvider('line')} />
-              <SocialButton kind="facebook" label={t('auth.continueWithFacebook')} onPress={() => loginWithProvider('facebook')} />
+  const handleForgotPassword = async () => {
+    const url = `${appConfig.webBaseUrl}/forgot-password`;
+    try {
+      await WebBrowser.openBrowserAsync(url);
+    } catch {
+      setFormError(t('auth.forgotPasswordUnavailable'));
+    }
+  };
+
+  const handleGuest = async () => {
+    await continueAsGuest();
+    router.replace('/(tabs)/home');
+  };
+
+  return (
+    <AuthScreenLayout>
+      <FadeInView distance={18} scaleFrom={0.99} style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
+        <AuthBrandHeader />
+
+        <FadeInView delay={60} distance={14}>
+          <AuthHeroCopy title={t('auth.welcome')} subtitle={t('auth.welcomeSubtitle')} />
+        </FadeInView>
+
+        <AuthErrorBanner message={formError} />
+
+        <FadeInView delay={110} distance={12}>
+          {appConfig.socialAuthEnabled ? (
+            <>
               <SocialButton
-                kind="guest"
-                label={t('auth.continueAsGuest')}
+                kind="google"
+                label={t('auth.continueWithGoogle')}
+                loading={providerLoading === 'google'}
                 onPress={() => {
-                  continueAsGuest();
-                  router.replace('/(tabs)/home');
+                  void handleProvider('google');
                 }}
               />
-
-              <OrDivider label={t('auth.orContinueWith')} />
-
-              <AuthField
-                label={t('auth.email')}
-                placeholder={t('auth.email')}
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoCorrect={false}
-                autoComplete="email"
-                textContentType="emailAddress"
+              <SocialButton
+                kind="line"
+                label={t('auth.continueWithLine')}
+                loading={providerLoading === 'line'}
+                onPress={() => {
+                  void handleProvider('line');
+                }}
               />
-              <AuthField
-                label={t('auth.password')}
-                placeholder={t('auth.password')}
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry={!showPassword}
-                autoCapitalize="none"
-                autoCorrect={false}
-                autoComplete="password"
-                textContentType="password"
-                rightElement={
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-                    hitSlop={10}
-                    onPress={() => setShowPassword((prev) => !prev)}
-                  >
-                    <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={22} color={colors.muted} />
-                  </Pressable>
-                }
+              <SocialButton
+                kind="facebook"
+                label={t('auth.continueWithFacebook')}
+                loading={providerLoading === 'facebook'}
+                onPress={() => {
+                  void handleProvider('facebook');
+                }}
               />
-
-              <AuthSubmitButton label={t('auth.signIn')} onPress={handleLogin} loading={loginMutation.isPending} />
-
-              <AuthSwitchLink
-                prompt={t('auth.noAccountPrompt')}
-                actionLabel={t('auth.signUpHere')}
-                onPress={() => router.push('/(auth)/signup')}
-              />
-            </View>
-          </FadeInView>
-
-          {typeof __DEV__ !== 'undefined' && __DEV__ ? (
-            <View style={{ alignItems: 'center', gap: 10, marginTop: spacing.stackLg }}>
-              <Text style={{ textAlign: 'center', fontSize: 12, lineHeight: 18, color: colors.muted, paddingHorizontal: 8 }}>
-                {t('auth.demoFreelancerDescription', {
-                  email: DEMO_FREELANCER_EMAIL,
-                  password: DEMO_FREELANCER_PASSWORD,
-                })}
-              </Text>
-              <Pressable
-                accessibilityRole="button"
-                onPress={fillDemoFreelancer}
-                style={({ pressed }) => ({
-                  alignSelf: 'center',
-                  minHeight: 44,
-                  paddingHorizontal: 18,
-                  borderRadius: radius.button,
-                  borderWidth: 1.5,
-                  borderColor: colors.primary,
-                  backgroundColor: colors.card,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  opacity: pressed ? 0.85 : 1,
-                })}
-              >
-                <Text style={{ fontSize: 14, fontWeight: '600', color: colors.primary }}>
-                  {t('auth.useDemoFreelancerAccount')}
-                </Text>
-              </Pressable>
-            </View>
+            </>
           ) : null}
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </LoginPhoneFrame>
+          <SocialButton
+            kind="guest"
+            label={t('auth.continueAsGuest')}
+            onPress={() => {
+              void handleGuest();
+            }}
+          />
+        </FadeInView>
+
+        <OrDivider label={t('auth.orContinueWith')} />
+
+        <FadeInView delay={160} distance={12}>
+          <AuthField
+            label={t('auth.email')}
+            placeholder={t('auth.emailPlaceholder')}
+            value={email}
+            onChangeText={(value) => {
+              setEmail(value);
+              if (emailError) setEmailError(null);
+              if (formError) setFormError(null);
+            }}
+            leftIcon="mail-outline"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            returnKeyType="next"
+            error={emailError}
+          />
+          <AuthField
+            label={t('auth.password')}
+            placeholder={t('auth.passwordPlaceholder')}
+            value={password}
+            onChangeText={(value) => {
+              setPassword(value);
+              if (passwordError) setPasswordError(null);
+              if (formError) setFormError(null);
+            }}
+            leftIcon="lock-closed-outline"
+            secureTextEntry={!showPassword}
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="password"
+            textContentType="password"
+            returnKeyType="go"
+            onSubmitEditing={() => {
+              void handleLogin();
+            }}
+            error={passwordError}
+            rightElement={
+              <AuthPasswordToggle
+                visible={showPassword}
+                onToggle={() => setShowPassword((prev) => !prev)}
+                showLabel={t('auth.showPassword')}
+                hideLabel={t('auth.hidePassword')}
+              />
+            }
+          />
+
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel={t('auth.forgotPassword')}
+            onPress={() => {
+              void handleForgotPassword();
+            }}
+            hitSlop={8}
+            style={{ alignSelf: 'flex-end', marginBottom: spacing.stackMd, marginTop: -2, minHeight: 44, justifyContent: 'center' }}
+          >
+            <Text style={{ ...textStyles.label, color: colors.primary }}>{t('auth.forgotPassword')}</Text>
+          </Pressable>
+
+          <AuthSubmitButton
+            label={loginMutation.isPending ? t('auth.signingIn') : t('auth.signIn')}
+            onPress={() => {
+              void handleLogin();
+            }}
+            loading={loginMutation.isPending}
+            disabled={Boolean(providerLoading)}
+          />
+
+          <AuthSwitchLink
+            prompt={t('auth.noAccountPrompt')}
+            actionLabel={t('auth.createAccount')}
+            onPress={() => router.push('/(auth)/signup')}
+          />
+
+          {softLaunch.showSmartMatch ? (
+            <AuthSecondaryAction
+              label={t('auth.tryAiMatching')}
+              icon="sparkles-outline"
+              onPress={() => {
+                void continueAsGuest().then(() => {
+                  router.replace('/(tabs)/home');
+                  router.push('/smart-match');
+                });
+              }}
+            />
+          ) : null}
+        </FadeInView>
+      </FadeInView>
+    </AuthScreenLayout>
   );
 }

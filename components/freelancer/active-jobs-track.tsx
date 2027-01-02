@@ -25,9 +25,9 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
   return (
     <Card>
       <View className="flex-row items-center gap-2 border-b pb-3" style={{ borderColor: colors.border }}>
-        <MapPin size={20} color={colors.primary} strokeWidth={2} />
+        <MapPin size={20} color={colors.link} strokeWidth={2} />
         <View style={{ flex: 1 }}>
-          <Text className="text-base font-semibold" style={{ color: colors.primary }}>
+          <Text className="text-base font-semibold" style={{ color: colors.link }}>
             {t('freelancer.activeTrackTrace')}
           </Text>
           <Text className="text-sm" style={{ color: colors.muted }}>
@@ -46,7 +46,7 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
             const progressColor =
               job.status === 'completed' || job.status === 'approved'
                 ? job.status === 'approved'
-                  ? '#10b981'
+                  ? colors.success
                   : siam.yellow.DEFAULT
                 : colors.primary;
 
@@ -74,7 +74,7 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
                         {job.postedBy.name ?? '—'}
                       </Text>
                     </View>
-                    <Text className="text-sm font-medium" style={{ color: colors.primary }}>
+                    <Text className="text-sm font-medium" style={{ color: colors.link }}>
                       {formatJobAmount(job.amount, job.currency)}
                     </Text>
                   </View>
@@ -85,7 +85,7 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
                     <Text className="text-xs" style={{ color: colors.muted }}>
                       {t(`freelancer.status.${job.status}`)}
                     </Text>
-                    <Text className="text-xs font-semibold" style={{ color: colors.primary }}>
+                    <Text className="text-xs font-semibold" style={{ color: colors.link }}>
                       {progress}%
                     </Text>
                   </View>
@@ -111,7 +111,7 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
         {canMarkDone && onMarkDone ? (
                   completingJobId === job.id ? (
                     <View className="mt-3" style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>
-                      <ActivityIndicator color={colors.primary} />
+                      <ActivityIndicator color={colors.link} />
                     </View>
                   ) : (
                     <View className="mt-3">
@@ -125,7 +125,7 @@ export function ActiveJobsTrack({ jobs, completingJobId, onMarkDone }: ActiveJob
                 ) : null}
 
                 {job.status === 'completed' ? (
-                  <Text className="mt-2 text-xs" style={{ color: '#d97706' }}>
+                  <Text className="mt-2 text-xs" style={{ color: colors.danger }}>
                     {t('freelancer.awaitingClientApproval')}
                   </Text>
                 ) : null}

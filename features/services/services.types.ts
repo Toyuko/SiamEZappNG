@@ -1,8 +1,7 @@
-import type { ComponentProps } from 'react';
-import type Ionicons from '@expo/vector-icons/Ionicons';
+import type { IconName } from '../../components/ui/Icon';
 
-/** Vector icon name — avoids emoji font gaps on iOS */
-export type ServiceCatalogIconName = ComponentProps<typeof Ionicons>['name'];
+/** App icon name (components/ui/Icon, Lucide) — avoids emoji font gaps on iOS */
+export type ServiceCatalogIconName = IconName;
 
 /**
  * Web-aligned service directory categories.
@@ -32,7 +31,7 @@ export const SERVICE_CATEGORY_ORDER: ServiceCategoryId[] = [
 
 export type ServiceCategoryConfig = {
   id: ServiceCategoryId;
-  /** Ionicons name shown on category tab */
+  /** App icon name (components/ui/Icon) shown on the category tab */
   icon: ServiceCatalogIconName;
   /** i18n key under services.categories.* */
   labelKey: string;

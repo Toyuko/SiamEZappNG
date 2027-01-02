@@ -2,10 +2,9 @@ module.exports = function (api) {
   api.cache(true);
   return {
     presets: [
-      // unstable_transformImportMeta lets Metro bundle ESM deps that use
-      // `import.meta` (e.g. zustand/middleware) for the web target. Becomes
-      // the default in Expo SDK 56; safe no-op on native.
-      ['babel-preset-expo', { unstable_transformImportMeta: true }],
+      // babel-preset-expo transforms `import.meta` by default since SDK 56 (`transformImportMeta`
+      // defaults to true), which the web bundle needs for ESM deps such as zustand/middleware.
+      'babel-preset-expo',
       'nativewind/babel',
     ],
     plugins: ['react-native-reanimated/plugin'],

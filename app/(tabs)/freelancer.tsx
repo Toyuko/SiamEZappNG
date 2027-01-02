@@ -8,11 +8,13 @@ import { JobBoardScreen } from '../../screens/Freelancer/JobBoardScreen';
 import { RevenueTracker } from '../../components/freelancer/revenue-tracker';
 import { SubscriptionCard } from '../../components/freelancer/subscription-card';
 import { Badge } from '../../components/ui/Badge';
+import { Button } from '../../components/ui/Button';
 import { ErrorState } from '../../components/ui/error-state';
 import { LoadingState } from '../../components/ui/loading-state';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { useFreelancerDashboard } from '../../hooks/use-freelancer-dashboard';
 import { useMarkJobComplete } from '../../hooks/use-mark-job-complete';
+import { useSoftLaunch } from '../../hooks/use-soft-launch';
 import type { FreelancerVerificationStatus } from '../../features/freelancer/freelancer.types';
 import { t } from '../../lib/i18n/i18n';
 import { spacing } from '../../lib/theme/tokens';
@@ -33,6 +35,7 @@ function verificationLabel(status: FreelancerVerificationStatus | undefined) {
 export default function FreelancerScreen() {
   const router = useRouter();
   const { colors } = useTheme();
+  const softLaunch = useSoftLaunch();
   const { userRole, accessToken, isGuest } = useAuthStore();
   const dashboardQuery = useFreelancerDashboard();
   const completeMutation = useMarkJobComplete();
@@ -45,7 +48,7 @@ export default function FreelancerScreen() {
     }
     // Only redirect confirmed clients — avoid racing bootstrap before role is hydrated.
     if (userRole === 'client') {
-      router.replace('/(tabs)/dashboard');
+      router.replace('/dashboard');
     }
   }, [accessToken, isGuest, router, userRole]);
 
@@ -94,13 +97,46 @@ export default function FreelancerScreen() {
             }
             variant={profile?.verificationStatus === 'verified' ? 'success' : 'info'}
           />
+          <View className="flex-row flex-wrap gap-2">
+            <Button
+              label={t('freelancer.publicProfile.settings.title')}
+              variant="secondary"
+              size="md"
+              fullWidth={false}
+              onPress={() => router.push('/freelancers/settings')}
+            />
+            <Button
+              label={t('freelancer.publicProfile.directory.title')}
+              variant="secondary"
+              size="md"
+              fullWidth={false}
+              onPress={() => router.push('/freelancers')}
+            />
+            {softLaunch.showSmartMatch ? (
+              <>
+                <Button
+                  label="Smart Job Matches"
+                  size="md"
+                  fullWidth={false}
+                  onPress={() => router.push('/smart-match/freelancer-deck')}
+                />
+                <Button
+                  label="Work preferences"
+                  variant="secondary"
+                  size="md"
+                  fullWidth={false}
+                  onPress={() => router.push('/smart-match/work-preferences')}
+                />
+              </>
+            ) : null}
+          </View>
         </View>
 
         {data?.revenue ? <RevenueTracker revenue={data.revenue} /> : null}
 
         <SubscriptionCard />
 
-        <JobBoardScreen nestedInScrollView />
+        <JobBoardScreen nestedInScrollView isSpecialMember={Boolean(profile?.isSpecialMember)} />
 
         <ActiveJobsTrack
           jobs={data?.activeJobs ?? []}

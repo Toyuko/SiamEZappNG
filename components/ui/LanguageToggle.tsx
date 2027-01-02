@@ -3,8 +3,9 @@ import { Languages } from 'lucide-react-native';
 
 import type { AppLanguage } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius } from '../../lib/theme/tokens';
+import { radius, surfaces, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
+import { selectionHaptic } from '../../lib/haptics';
 
 const LANGS: { code: AppLanguage; label: string }[] = [
   { code: 'en', label: 'EN' },
@@ -37,11 +38,16 @@ export function LanguageToggle() {
         return (
           <Pressable
             key={code}
-            onPress={() => setLanguage(code)}
+            onPress={() => {
+              selectionHaptic();
+              setLanguage(code);
+            }}
             accessibilityRole="button"
             accessibilityState={{ selected }}
+            accessibilityLabel={code === 'th' ? 'ภาษาไทย' : 'English'}
+            hitSlop={{ top: 8, bottom: 8 }}
             style={{
-              minWidth: 34,
+              minWidth: touchTarget,
               paddingHorizontal: 10,
               paddingVertical: 6,
               borderRadius: radius.sm,
@@ -52,9 +58,9 @@ export function LanguageToggle() {
           >
             <Text
               style={{
-                fontSize: 13,
+                ...textStyles.label,
                 fontWeight: '700',
-                color: selected ? '#ffffff' : colors.muted,
+                color: selected ? surfaces.white : colors.muted,
               }}
             >
               {label}

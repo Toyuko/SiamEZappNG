@@ -64,6 +64,14 @@ export const SERVICE_CATALOG_META: Record<string, ServiceCatalogMeta> = {
     featured: false,
     active: true,
   },
+  'real-estate-services': {
+    category: 'home-property',
+    titleTh: 'บริการอสังหาริมทรัพย์',
+    descriptionTh: 'ซื้อ ขาย เช่า หรือลงทุน — อสังหาริมทรัพย์ของคุณคือสิ่งสำคัญของเราทั่วไทย',
+    badges: ['nationwide', 'popular'],
+    featured: true,
+    active: true,
+  },
   'vehicle-registration': {
     category: 'driving-vehicle',
     titleTh: 'ทะเบียนรถ',
@@ -93,6 +101,15 @@ export const SERVICE_CATALOG_META: Record<string, ServiceCatalogMeta> = {
     titleTh: 'จัดงานและเช่าสถานที่',
     descriptionTh: 'บริการวางแผนงานและสถานที่ ร่วมกับ The Red Door Bkk',
     badges: ['popular'],
+    featured: false,
+    active: true,
+  },
+  'teacher-support': {
+    category: 'immigration-legal',
+    titleTh: 'บริการช่วยเหลือครูต่างชาติ',
+    descriptionTh:
+      'ตรวจเอกสาร รับรองปริญญาบัตร และเตรียมเอกสารขออนุญาตสอน วีซ่า และใบอนุญาตทำงาน สำหรับครูต่างชาติและโรงเรียนที่จ้างครู',
+    badges: ['nationwide'],
     featured: false,
     active: true,
   },

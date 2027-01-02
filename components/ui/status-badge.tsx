@@ -1,13 +1,8 @@
-import type { CaseStatus } from '../../features/cases/cases.types';
+import { caseStatusLabelKey, caseStatusTone } from '../../features/cases/case-progress';
+import { t } from '../../lib/i18n/i18n';
 import { Badge } from './Badge';
 
-const statusVariantMap: Record<CaseStatus, 'info' | 'pending' | 'error' | 'success'> = {
-  NEW: 'info',
-  IN_PROGRESS: 'pending',
-  WAITING_CLIENT: 'error',
-  COMPLETED: 'success',
-};
-
-export function StatusBadge({ status }: { status: CaseStatus }) {
-  return <Badge label={status.replaceAll('_', ' ')} variant={statusVariantMap[status]} />;
+/** Localised, tone-coded case status. Tolerates unknown / missing statuses. */
+export function StatusBadge({ status, compact }: { status: unknown; compact?: boolean }) {
+  return <Badge label={t(caseStatusLabelKey(status))} variant={caseStatusTone(status)} compact={compact} />;
 }

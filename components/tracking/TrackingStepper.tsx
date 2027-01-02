@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
-import { Animated, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Check } from 'lucide-react-native';
 
 import type { TrackingHistoryEntry, TrackingStatus } from '../../types/tracking';
 import type { TrackingStep } from '../../lib/jobs/tracking-steps';
 import { getTrackingStepIndex } from '../../lib/jobs/tracking-steps';
+import { t } from '../../lib/i18n/i18n';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius, siam, spacing } from '../../lib/theme/tokens';
+import { iconSize, radius, spacing, statusColors, surfaces, textStyles } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 import { TrackingAttachmentView } from './TrackingAttachmentView';
@@ -36,32 +36,28 @@ function formatTimestamp(iso: string, locale: string) {
   });
 }
 
-function ActiveStepDot({ color }: { color: string }) {
-  const pulse = useRef(new Animated.Value(1)).current;
+const DOT_SIZE = 32;
 
-  useEffect(() => {
-    const animation = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulse, { toValue: 1.15, duration: 900, useNativeDriver: true }),
-        Animated.timing(pulse, { toValue: 1, duration: 900, useNativeDriver: true }),
-      ]),
-    );
-    animation.start();
-    return () => animation.stop();
-  }, [pulse]);
+/** Screen-reader state names shared with CaseTimeline. */
+const STATE_KEY: Record<StepState, string> = {
+  completed: 'caseStageState.done',
+  active: 'caseStageState.current',
+  pending: 'caseStageState.upcoming',
+};
 
+/** Static ring — the previous infinite pulse loop kept the UI thread busy for as long as tracking was open. */
+function ActiveStepDot({ color, ring }: { color: string; ring: string }) {
   return (
-    <Animated.View
+    <View
       style={{
-        transform: [{ scale: pulse }],
-        width: 32,
-        height: 32,
+        width: DOT_SIZE,
+        height: DOT_SIZE,
         borderRadius: radius.full,
         backgroundColor: color,
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: 3,
-        borderColor: `${color}40`,
+        borderColor: ring,
       }}
     >
       <View
@@ -69,10 +65,10 @@ function ActiveStepDot({ color }: { color: string }) {
           width: 10,
           height: 10,
           borderRadius: radius.full,
-          backgroundColor: '#ffffff',
+          backgroundColor: surfaces.white,
         }}
       />
-    </Animated.View>
+    </View>
   );
 }
 
@@ -83,7 +79,7 @@ export function TrackingStepper({
   notes,
   emptyMessage,
 }: TrackingStepperProps & { emptyMessage?: string }) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const language = useLanguageStore((state) => state.language);
 
   if (steps.length === 0) {
@@ -96,12 +92,19 @@ export function TrackingStepper({
           padding: spacing.cardPaddingCompact,
         }}
       >
-        <Text className="text-center text-sm" style={{ color: colors.muted }}>
+        <Text style={{ ...textStyles.body, textAlign: 'center', color: colors.muted }}>
           {emptyMessage}
         </Text>
       </View>
     );
   }
+
+  // Same tones as status badges: done = success, current = info (brand blue), upcoming = neutral.
+  const success = isDark ? statusColors.success.fgDark : statusColors.success.fg;
+  /** Glyph on a solid success dot: white in light themes, the deep tone on the pale dark-theme fill. */
+  const onSuccess = isDark ? statusColors.success.bgDark : surfaces.white;
+  const currentRing = isDark ? statusColors.info.bgDark : statusColors.info.bg;
+  const noteFill = isDark ? statusColors.info.bgDark : statusColors.info.bg;
 
   const historyMap = historyByStatus(trackingHistory);
   const currentIndex = getTrackingStepIndex(steps, currentStatus);
@@ -131,27 +134,33 @@ export function TrackingStepper({
         const subLabel = language === 'th' ? step.en : step.th;
 
         return (
-          <View key={step.key} className="flex-row items-start" style={{ gap: spacing.stackMd }}>
+          <View
+            key={step.key}
+            accessible
+            accessibilityLabel={`${index + 1}/${steps.length} ${label} — ${t(STATE_KEY[state])}`}
+            className="flex-row items-start"
+            style={{ gap: spacing.stackMd }}
+          >
             <View className="items-center">
               {isActive ? (
-                <ActiveStepDot color={colors.primary} />
+                <ActiveStepDot color={colors.link} ring={currentRing} />
               ) : (
                 <View
                   style={{
-                    width: 32,
-                    height: 32,
+                    width: DOT_SIZE,
+                    height: DOT_SIZE,
                     borderRadius: radius.full,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: isCompleted ? colors.success : colors.card,
+                    backgroundColor: isCompleted ? success : colors.card,
                     borderWidth: isCompleted ? 0 : 1,
                     borderColor: colors.border,
                   }}
                 >
                   {isCompleted ? (
-                    <Check size={16} color="#ffffff" strokeWidth={2.5} />
+                    <Check size={iconSize.sm} color={onSuccess} strokeWidth={2.5} />
                   ) : (
-                    <Text className="text-xs font-semibold" style={{ color: colors.muted }}>
+                    <Text style={{ ...textStyles.caption, fontWeight: '600', color: colors.muted }}>
                       {index + 1}
                     </Text>
                   )}
@@ -164,7 +173,7 @@ export function TrackingStepper({
                     flex: 1,
                     minHeight: 32,
                     marginTop: 4,
-                    backgroundColor: index < resolvedIndex ? colors.success : colors.border,
+                    backgroundColor: index < resolvedIndex ? success : colors.border,
                   }}
                 />
               ) : null}
@@ -172,16 +181,16 @@ export function TrackingStepper({
 
             <View style={{ flex: 1, paddingBottom: spacing.stackMd }}>
               <Text
-                className="text-sm font-semibold"
-                style={{ color: isActive ? colors.primary : isCompleted ? colors.success : colors.foreground }}
+                style={{
+                  ...textStyles.bodyStrong,
+                  color: isActive ? colors.link : isCompleted ? colors.foreground : colors.muted,
+                }}
               >
                 {label}
               </Text>
-              <Text className="text-xs" style={{ color: colors.muted }}>
-                {subLabel}
-              </Text>
+              <Text style={{ ...textStyles.caption, color: colors.muted }}>{subLabel}</Text>
               {entry ? (
-                <Text className="mt-1 text-xs" style={{ color: colors.muted }}>
+                <Text style={{ ...textStyles.caption, marginTop: spacing.micro, color: colors.muted }}>
                   {formatTimestamp(entry.createdAt, language)}
                 </Text>
               ) : null}
@@ -190,11 +199,11 @@ export function TrackingStepper({
                   style={{
                     marginTop: spacing.stackSm,
                     borderRadius: radius.sm,
-                    backgroundColor: `${siam.blue.DEFAULT}12`,
+                    backgroundColor: noteFill,
                     padding: spacing.stackSm,
                   }}
                 >
-                  <Text className="text-xs leading-5" style={{ color: colors.foreground }}>
+                  <Text style={{ ...textStyles.caption, color: colors.foreground }}>
                     {entry.note}
                   </Text>
                 </View>
@@ -214,14 +223,12 @@ export function TrackingStepper({
         <View
           style={{
             borderRadius: radius.sm,
-            backgroundColor: `${siam.blue.DEFAULT}12`,
+            backgroundColor: noteFill,
             padding: spacing.cardPaddingCompact,
           }}
         >
-          <Text className="text-xs font-semibold" style={{ color: colors.foreground }}>
-            {language === 'th' ? 'หมายเหตุ' : 'Remark'}
-          </Text>
-          <Text className="mt-1 text-xs leading-5" style={{ color: colors.foreground }}>
+          <Text style={{ ...textStyles.label, color: colors.foreground }}>{t('tracking.remark')}</Text>
+          <Text style={{ ...textStyles.caption, marginTop: spacing.micro, color: colors.foreground }}>
             {notes}
           </Text>
         </View>

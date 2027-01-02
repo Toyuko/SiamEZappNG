@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, LayoutAnimation, Platform, UIManager } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
+import { useReducedMotion } from 'react-native-reanimated';
 
 import { mergeTrackingUpdatedPayload } from '../lib/tracking/pusher-payload';
+import { playNotificationSound } from '../lib/audio/play-notification-sound';
 import { t } from '../lib/i18n/i18n';
 import { fetchJobTracking } from '../services/trackingApi';
 import { subscribeToJobChannel } from '../services/pusherService';
@@ -47,6 +49,7 @@ export function useJobTrackingRealtime({
   realtime,
 }: UseJobTrackingRealtimeOptions) {
   const queryClient = useQueryClient();
+  const reduceMotion = useReducedMotion();
   const { user } = useAuthStore();
   const queryKey = jobTrackingQueryKey(jobId, role);
 
@@ -62,6 +65,7 @@ export function useJobTrackingRealtime({
   const pushToast = useCallback((message: string) => {
     const id = `tracking-toast-${++toastIdRef.current}`;
     setToasts((previous) => [...previous, { id, message }]);
+    void playNotificationSound();
     const timer = setTimeout(() => dismissToast(id), TOAST_MS);
     return () => clearTimeout(timer);
   }, [dismissToast]);
@@ -77,7 +81,9 @@ export function useJobTrackingRealtime({
 
   const applyTrackingUpdate = useCallback(
     (payload: unknown) => {
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      if (!reduceMotion) {
+        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+      }
       queryClient.setQueryData<JobTrackingPayload>(queryKey, (current) => {
         if (!current) {
           return current;
@@ -85,7 +91,7 @@ export function useJobTrackingRealtime({
         return mergeTrackingUpdatedPayload(current, payload);
       });
     },
-    [queryClient, queryKey],
+    [queryClient, queryKey, reduceMotion],
   );
 
   const handleNewMessage = useCallback(

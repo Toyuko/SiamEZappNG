@@ -24,7 +24,7 @@ import { Input } from '../../../components/ui/Input';
 import { useCreateBooking } from '../../../hooks/use-create-booking';
 import { useUploadDocument } from '../../../hooks/use-upload-document';
 import { t } from '../../../lib/i18n/i18n';
-import { siam, spacing } from '../../../lib/theme/tokens';
+import { spacing, surfaces } from '../../../lib/theme/tokens';
 import { useTheme } from '../../../lib/theme/theme';
 import { useAuthStore } from '../../../store/auth-store';
 import {
@@ -44,12 +44,39 @@ import {
 
 const DRAFT_KEY = '@booking-draft:v2:driver-license';
 const WHATSAPP_URL = 'https://wa.me/66643438768';
-const STAGES = [
-  { id: 'service', label: 'Service' },
-  { id: 'quote', label: 'Quote' },
-  { id: 'details', label: 'Details' },
-  { id: 'confirm', label: 'Confirm' },
-] as const;
+const STAGES = [{ id: 'service' }, { id: 'quote' }, { id: 'details' }, { id: 'confirm' }] as const;
+
+const STAGE_LABEL_KEYS: Record<(typeof STAGES)[number]['id'], string> = {
+  service: 'book.dl.stageService',
+  quote: 'book.dl.stageQuote',
+  details: 'book.dl.stageDetails',
+  confirm: 'book.dl.stageConfirm',
+};
+
+const CATEGORY_LABEL_KEYS: Record<LicenseServiceCategory, string> = {
+  apply_new: 'book.dl.catNew',
+  conversion: 'book.dl.catConversion',
+  renewal: 'book.dl.catRenewal',
+  idp: 'book.dl.catIdp',
+};
+
+const VEHICLE_LABEL_KEYS: Record<LicenseVehicleType, string> = {
+  car: 'book.dl.vehicleCar',
+  bike: 'book.dl.vehicleBike',
+  both: 'book.dl.vehicleBoth',
+};
+
+/** Localised quote line; pricing.ts keeps the English labels that match the website. */
+function lineItemLabel(item: { id: string; label: string }, answers: DriverLicenseAnswers): string {
+  if (item.id === 'residential') return t('book.dl.residentialHelp');
+  if (item.id === 'translation') return t('book.dl.translationAddon');
+  if (item.id === 'service' && answers.category) {
+    const category = t(CATEGORY_LABEL_KEYS[answers.category]);
+    if (answers.category === 'idp' || !answers.vehicleType) return category;
+    return `${category} (${t(VEHICLE_LABEL_KEYS[answers.vehicleType])})`;
+  }
+  return item.label;
+}
 
 type StageId = (typeof STAGES)[number]['id'];
 type UploadedDoc = { id: string; name: string };
@@ -475,8 +502,8 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
         onPress={() => patch({ addonTranslationLetter: !answers.addonTranslationLetter })}
         style={{
           borderWidth: 1,
-          borderColor: answers.addonTranslationLetter ? siam.blue.DEFAULT : colors.border,
-          backgroundColor: answers.addonTranslationLetter ? `${siam.blue.DEFAULT}12` : colors.card,
+          borderColor: answers.addonTranslationLetter ? colors.primary : colors.border,
+          backgroundColor: answers.addonTranslationLetter ? `${colors.primary}12` : colors.card,
           borderRadius: 16,
           padding: 14,
         }}
@@ -534,7 +561,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
                 gap: 12,
               }}
             >
-              <Text style={{ color: colors.text, flex: 1, fontWeight: '600' }}>{item.label}</Text>
+              <Text style={{ color: colors.text, flex: 1, fontWeight: '600' }}>{lineItemLabel(item, answers)}</Text>
               <Text style={{ color: colors.text, fontWeight: '700' }}>{formatThb(item.amountThb)}</Text>
             </View>
           ))}
@@ -542,13 +569,13 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
             style={{
               paddingHorizontal: 14,
               paddingVertical: 14,
-              backgroundColor: `${siam.blue.DEFAULT}10`,
+              backgroundColor: `${colors.primary}10`,
               flexDirection: 'row',
               justifyContent: 'space-between',
             }}
           >
             <Text style={{ color: colors.text, fontWeight: '800' }}>{t('book.dl.total')}</Text>
-            <Text style={{ color: siam.blue.DEFAULT, fontSize: 20, fontWeight: '800' }}>
+            <Text style={{ color: colors.link, fontSize: 20, fontWeight: '800' }}>
               {formatThb(quote.totalThb)}
             </Text>
           </View>
@@ -556,7 +583,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
 
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <View style={{ flex: 1, borderRadius: 14, borderWidth: 1, borderColor: colors.border, padding: 12 }}>
-            <Text style={{ color: colors.mutedText, fontSize: 11, fontWeight: '700' }}>
+            <Text style={{ color: colors.mutedText, fontSize: 12, fontWeight: '700' }}>
               {t('book.dl.total')}
             </Text>
             <Text style={{ color: colors.text, fontWeight: '800', marginTop: 4 }}>
@@ -568,12 +595,12 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
               flex: 1,
               borderRadius: 14,
               borderWidth: 1,
-              borderColor: `${siam.yellow.DEFAULT}88`,
-              backgroundColor: `${siam.yellow.DEFAULT}22`,
+              borderColor: `${colors.primary}55`,
+              backgroundColor: `${colors.primary}14`,
               padding: 12,
             }}
           >
-            <Text style={{ color: colors.text, fontSize: 11, fontWeight: '700' }}>
+            <Text style={{ color: colors.text, fontSize: 12, fontWeight: '700' }}>
               {t('book.dl.dueNow')}
             </Text>
             <Text style={{ color: colors.text, fontWeight: '800', marginTop: 4 }}>
@@ -581,7 +608,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
             </Text>
           </View>
           <View style={{ flex: 1, borderRadius: 14, borderWidth: 1, borderColor: colors.border, padding: 12 }}>
-            <Text style={{ color: colors.mutedText, fontSize: 11, fontWeight: '700' }}>
+            <Text style={{ color: colors.mutedText, fontSize: 12, fontWeight: '700' }}>
               {t('book.dl.remaining')}
             </Text>
             <Text style={{ color: colors.text, fontWeight: '800', marginTop: 4 }}>
@@ -593,7 +620,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
         <View
           style={{
             borderRadius: 14,
-            backgroundColor: `${siam.blue.DEFAULT}10`,
+            backgroundColor: `${colors.primary}10`,
             padding: 12,
           }}
         >
@@ -658,13 +685,13 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
                 style={{
                   borderRadius: 12,
                   borderWidth: 1,
-                  borderColor: selected ? siam.blue.DEFAULT : colors.border,
-                  backgroundColor: selected ? siam.blue.DEFAULT : colors.card,
+                  borderColor: selected ? colors.primary : colors.border,
+                  backgroundColor: selected ? colors.primary : colors.card,
                   paddingHorizontal: 12,
                   paddingVertical: 10,
                 }}
               >
-                <Text style={{ color: selected ? '#fff' : colors.text, fontWeight: '700', fontSize: 12 }}>
+                <Text style={{ color: selected ? surfaces.white : colors.text, fontWeight: '700', fontSize: 12 }}>
                   {opt.label}
                 </Text>
               </Pressable>
@@ -783,13 +810,13 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={{ color: colors.mutedText }}>{t('book.service')}</Text>
           <Pressable onPress={() => setStage('service')}>
-            <Text style={{ color: siam.blue.DEFAULT, fontWeight: '700' }}>{t('book.editDetails')}</Text>
+            <Text style={{ color: colors.link, fontWeight: '700' }}>{t('book.editDetails')}</Text>
           </Pressable>
         </View>
         <Text style={{ color: colors.text, fontWeight: '700' }}>{serviceTitle}</Text>
         {quote?.lineItems.map((item) => (
           <Text key={item.id} style={{ color: colors.text }}>
-            {item.label}
+            {lineItemLabel(item, answers)}
           </Text>
         ))}
       </View>
@@ -800,7 +827,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
             borderRadius: 16,
             borderWidth: 1,
             borderColor: colors.border,
-            backgroundColor: `${siam.blue.DEFAULT}08`,
+            backgroundColor: `${colors.primary}08`,
             padding: 14,
             gap: 8,
           }}
@@ -812,7 +839,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
           <View
             style={{
               borderRadius: 12,
-              backgroundColor: `${siam.yellow.DEFAULT}33`,
+              backgroundColor: `${colors.primary}14`,
               paddingHorizontal: 12,
               paddingVertical: 10,
               flexDirection: 'row',
@@ -837,7 +864,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text style={{ color: colors.mutedText }}>{t('book.dl.detailsTitle')}</Text>
           <Pressable onPress={() => setStage('details')}>
-            <Text style={{ color: siam.blue.DEFAULT, fontWeight: '700' }}>{t('book.editDetails')}</Text>
+            <Text style={{ color: colors.link, fontWeight: '700' }}>{t('book.editDetails')}</Text>
           </Pressable>
         </View>
         <Text style={{ color: colors.text }}>{answers.name}</Text>
@@ -872,7 +899,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
       </Text>
       <Text style={{ color: colors.mutedText, lineHeight: 20 }}>{t('book.dl.successBody')}</Text>
       {quote ? (
-        <View style={{ borderRadius: 12, backgroundColor: `${siam.blue.DEFAULT}10`, padding: 12, gap: 4 }}>
+        <View style={{ borderRadius: 12, backgroundColor: `${colors.primary}10`, padding: 12, gap: 4 }}>
           <Text style={{ color: colors.text, fontWeight: '700' }}>
             {t('book.dl.dueNow')}: {formatThb(dueNow)}
           </Text>
@@ -898,7 +925,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
   );
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#EEF5FF' }} edges={['top']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top']}>
       <ScrollView
         contentContainerStyle={{
           paddingHorizontal: spacing.screenPaddingX,
@@ -918,7 +945,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
             </Text>
           </View>
           <Pressable onPress={() => void Linking.openURL(WHATSAPP_URL)} hitSlop={8}>
-            <Text style={{ color: siam.blue.DEFAULT, fontWeight: '700', fontSize: 13 }}>
+            <Text style={{ color: colors.link, fontWeight: '700', fontSize: 13 }}>
               {t('book.needHelp')}
             </Text>
           </Pressable>
@@ -926,10 +953,13 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
 
         {!submitted ? (
           <>
-            <BookingProgress stages={[...STAGES]} currentIndex={Math.max(stageIndex, 0)} />
+            <BookingProgress
+              stages={STAGES.map((stage) => ({ id: stage.id, label: t(STAGE_LABEL_KEYS[stage.id]) }))}
+              currentIndex={Math.max(stageIndex, 0)}
+            />
             {draftReady ? (
               <Pressable onPress={startOver}>
-                <Text style={{ color: siam.blue.DEFAULT, fontSize: 12, fontWeight: '600' }}>
+                <Text style={{ color: colors.link, fontSize: 12, fontWeight: '600' }}>
                   {t('book.dl.startOver')}
                 </Text>
               </Pressable>
@@ -971,8 +1001,13 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
         )}
 
         {!submitted ? (
-          <Pressable onPress={() => router.push('/(tabs)/services')}>
-            <Text style={{ color: siam.blue.DEFAULT, textAlign: 'center', fontWeight: '600' }}>
+          <Pressable
+            onPress={() => router.setParams({ serviceSlug: '', service: '' })}
+            accessibilityRole="button"
+            accessibilityLabel={t('book.changeService')}
+            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+          >
+            <Text style={{ color: colors.link, textAlign: 'center', fontWeight: '600' }}>
               {t('book.changeService')}
             </Text>
           </Pressable>
@@ -990,6 +1025,7 @@ export function DriverLicenseBookingWizard({ serviceTitle }: Props) {
           secondaryLabel={stage === 'service' ? undefined : t('common.back')}
           onSecondary={stage === 'service' ? undefined : goBack}
           secondaryDisabled={bookingMutation.isPending}
+          bottomGap={spacing.small}
         />
       ) : null}
     </SafeAreaView>

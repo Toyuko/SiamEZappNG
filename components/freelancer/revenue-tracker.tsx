@@ -5,7 +5,7 @@ import { Clock, TrendingUp } from 'lucide-react-native';
 import type { FreelancerRevenue } from '../../features/freelancer/freelancer.types';
 import { t } from '../../lib/i18n/i18n';
 import { formatJobAmount } from '../../lib/jobs/format-amount';
-import { heroGradient, siam, spacing } from '../../lib/theme/tokens';
+import { heroGradient, siam, spacing, surfaces } from '../../lib/theme/tokens';
 
 type RevenueTrackerProps = {
   revenue: FreelancerRevenue;
@@ -22,7 +22,7 @@ export function RevenueTracker({ revenue }: RevenueTrackerProps) {
       style={{ borderRadius: 16, padding: spacing.cardPadding, gap: spacing.stackMd }}
     >
       <View className="flex-row items-center gap-2">
-        <TrendingUp size={20} color="#ffffff" strokeWidth={2} />
+        <TrendingUp size={20} color={surfaces.white} strokeWidth={2} />
         <Text className="text-base font-semibold text-white">{t('freelancer.revenueTracker')}</Text>
       </View>
 

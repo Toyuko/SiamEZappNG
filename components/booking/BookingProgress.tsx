@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
-import { radius, siam } from '../../lib/theme/tokens';
+import { radius, surfaces } from '../../lib/theme/tokens';
+import { t } from '../../lib/i18n/i18n';
 import { useTheme } from '../../lib/theme/theme';
 
 export type BookingStage = { id: string; label: string };
@@ -33,7 +34,7 @@ export function BookingProgress({ stages, currentIndex }: BookingProgressProps) 
           {current?.label ?? 'Booking'}
         </Text>
         <Text style={{ color: colors.mutedText, fontSize: 12, fontWeight: '600' }}>
-          Step {safeIndex + 1} of {stages.length}
+          {t('book.stepProgress', { step: safeIndex + 1, total: stages.length })}
         </Text>
       </View>
       <View
@@ -41,7 +42,7 @@ export function BookingProgress({ stages, currentIndex }: BookingProgressProps) 
           marginTop: 10,
           height: 6,
           borderRadius: 999,
-          backgroundColor: `${siam.blue.DEFAULT}18`,
+          backgroundColor: `${colors.primary}18`,
           overflow: 'hidden',
         }}
       >
@@ -50,7 +51,7 @@ export function BookingProgress({ stages, currentIndex }: BookingProgressProps) 
             width: `${Math.max(pct, stages.length ? 100 / stages.length : 0)}%`,
             height: '100%',
             borderRadius: 999,
-            backgroundColor: siam.blue.DEFAULT,
+            backgroundColor: colors.primary,
           }}
         />
       </View>
@@ -68,10 +69,10 @@ export function BookingProgress({ stages, currentIndex }: BookingProgressProps) 
                   alignItems: 'center',
                   justifyContent: 'center',
                   backgroundColor:
-                    done || active ? siam.blue.DEFAULT : `${colors.border}`,
+                    done || active ? colors.primary : `${colors.border}`,
                 }}
               >
-                <Text style={{ color: done || active ? '#fff' : colors.mutedText, fontSize: 11, fontWeight: '800' }}>
+                <Text style={{ color: done || active ? surfaces.white : colors.mutedText, fontSize: 12, fontWeight: '800' }}>
                   {done ? '✓' : index + 1}
                 </Text>
               </View>
@@ -79,7 +80,7 @@ export function BookingProgress({ stages, currentIndex }: BookingProgressProps) 
                 numberOfLines={1}
                 style={{
                   marginTop: 4,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: active ? '700' : '500',
                   color: active || done ? colors.text : colors.mutedText,
                 }}

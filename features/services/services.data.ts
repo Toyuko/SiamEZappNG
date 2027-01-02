@@ -556,6 +556,80 @@ const rawServiceCatalog: RawServiceItem[] = [
     consultationNote: 'Free initial 15-minute call with our experts.',
   },
   {
+    slug: 'real-estate-services',
+    icon: 'business-outline',
+    title: 'Real Estate Services',
+    shortDescription:
+      'Your property, our priority — buy, sell, rent, or invest with a trusted real estate partner in Thailand.',
+    fullDescription:
+      'SiamEZ Real Estate Services makes property simple, safe, and stress-free. Whether you want to buy, sell, rent, or invest, our bilingual Thai & English speaking team guides you from first viewing through negotiation and transfer. We cover Bangkok and properties nationwide, with transparent service and local know-how so you can find your next dream property with confidence.',
+    benefits: [
+      'Bilingual Thai & English coordinators from viewing to transfer',
+      'Nationwide coverage with transparent, trusted support',
+    ],
+    overviewHighlights: [
+      {
+        title: 'Property Sales',
+        description: 'Find the perfect property for you — homes, condos, and more matched to your goals and budget.',
+      },
+      {
+        title: 'Property Rentals',
+        description: 'Wide selection of homes and condos for rent, with viewing support and lease guidance.',
+      },
+      {
+        title: 'Investment Advice',
+        description: 'Smart guidance for high-return opportunities across Bangkok and Thailand.',
+      },
+      {
+        title: 'Full Support',
+        description: 'From viewing to transfer, we handle the process so you avoid stress and costly missteps.',
+      },
+      {
+        title: 'Nationwide Coverage',
+        description: 'Properties in Bangkok and all over Thailand — local reach with one trusted partner.',
+      },
+      {
+        title: 'Trusted & Reliable',
+        description: 'Professional, transparent service from a team that puts your satisfaction first.',
+      },
+    ],
+    steps: [
+      'Share your property goals — buy, sell, rent, or invest — plus budget, location preferences, and timeline',
+      'We match suitable listings or qualified buyers/tenants, then arrange viewings and market feedback',
+      'We negotiate on your behalf and coordinate contracts, deposits, and transfer preparation',
+      'From final checks to key handover or transfer day, we stay with you until the deal is done',
+    ],
+    requirements: [
+      'Tell us whether you want to buy, sell, rent, or invest — and your preferred timeline.',
+      'Share budget range, preferred areas (Bangkok or other provinces), and property type.',
+      'For sellers/landlords: property details, photos, ownership or lease documents, and target price.',
+      'Valid contact details (phone / LINE @siamez / WhatsApp) for viewings and offers.',
+      'Be ready for property viewings or document checks when needed.',
+    ],
+    requiredDocuments: [
+      'Passport / ID and contact details',
+      'Budget and preferred areas / property type',
+      'For buyers/investors: proof of funds when requested',
+      'For sellers/landlords: title deed (Chanote) or ownership documents, floor plans, and photos',
+      'Any existing listing agreements or agency paperwork',
+    ],
+    pricingPackages: [
+      {
+        name: 'Real estate services',
+        price: 'Quote-based',
+        ctaLabel: 'Request custom quote',
+        features: [
+          'Buy, sell, rent, or invest support',
+          'Shortlisting, viewings, and negotiation',
+          'Paperwork and transfer coordination',
+        ],
+      },
+    ],
+    processingTime: 'Quote within 24 hours',
+    rating: '4.9 / 5.0 based on 150+ reviews',
+    consultationNote: 'Free initial 15-minute call with our experts.',
+  },
+  {
     slug: 'private-driver-service',
     icon: 'person-circle-outline',
     title: 'Private Driver Service',
@@ -671,6 +745,112 @@ const rawServiceCatalog: RawServiceItem[] = [
     processingTime: 'We typically reply within 2-5 business days (complex events may take longer)',
     rating: '4.9 / 5.0 based on 150+ reviews',
     consultationNote: 'Free initial 15-minute call with our experts.',
+  },
+  {
+    slug: 'teacher-support',
+    icon: 'school-outline',
+    title: 'Teacher Support',
+    shortDescription:
+      'Document checks, degree legalization, and permit, visa, and work permit paperwork for foreign teachers and the schools hiring them.',
+    fullDescription:
+      'SiamEZ helps foreign teachers who want to work in Thailand, and the schools hiring them. We check the documents you have, tell you what is missing, and help prepare the paperwork. We work with genuine documents only.',
+    benefits: [
+      'Document check before you spend money on courses or paperwork',
+      'Degree legalization, teaching permit, visa, and work permit support',
+      'Help for both foreign teachers and the schools hiring them',
+    ],
+    overviewHighlights: [
+      {
+        title: 'Document Check',
+        description: 'We review your documents and tell you what is missing.',
+      },
+      {
+        title: 'Degree Legalization',
+        description: 'Translation and legalization support for your genuine degree.',
+      },
+      {
+        title: 'Teaching Permit & License',
+        description: 'Paperwork support, working with your school.',
+      },
+      {
+        title: 'Visa & Work Permit',
+        description: 'Paperwork preparation and school coordination.',
+      },
+      {
+        title: 'TEFL Courses',
+        description: 'Enrollment in a course that you complete yourself.',
+      },
+      {
+        title: 'TOEIC & IELTS',
+        description: 'Preparation and booking for the official exam, which you take yourself.',
+      },
+      {
+        title: 'Job Placement',
+        description: 'Connecting qualified teachers with schools.',
+      },
+      {
+        title: 'For schools',
+        description:
+          'Hiring a foreign teacher? We can help you find qualified teachers and prepare the paperwork your school needs to submit.',
+      },
+    ],
+    steps: [
+      'Message us — tell us about your situation on LINE, by phone or email, or book online',
+      'Document check — we review the documents you have and tell you what is missing',
+      'Receive your plan and full quote — next steps, our service fee, and any outside costs before you decide',
+      'We help with the paperwork — prepare your documents and coordinate with your school',
+    ],
+    requirements: [
+      'All documents must be genuine. We cannot help with altered or false documents.',
+      'Requirements depend on your situation. We confirm your list after the document check.',
+      'Teaching permit requests are submitted by the school, so you need a school that is willing to do this.',
+      'You complete courses and take official exams yourself.',
+    ],
+    requiredDocuments: [
+      'Passport',
+      'Degree certificate and transcript, if you have them',
+      'Current visa or entry stamp, if you are in Thailand',
+      'TEFL, TOEIC or IELTS certificates, if you already have them',
+      'Job offer or contract, if you have one',
+      'For the school: school name and contact person',
+      'For the school: position, subject and planned start date',
+    ],
+    pricingPackages: [
+      {
+        name: 'Teacher Support',
+        price: 'Quote-based',
+        ctaLabel: 'Request custom quote',
+        features: [
+          'SiamEZ service fee shown separately from outside costs',
+          'Government, translation, course, or exam fees listed on the quote',
+          'Plan confirmed after the document review',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can SiamEZ provide a degree or certificate?',
+        answer:
+          'No. We only work with genuine documents. We can help you enroll in a course or prepare for an official exam.',
+      },
+      {
+        question: 'Do you guarantee approval?',
+        answer: 'No. The relevant authority makes the decision.',
+      },
+      {
+        question: 'Who applies for a temporary teaching permit?',
+        answer: 'The school submits the request. We help prepare the paperwork.',
+      },
+      {
+        question: "What if I don't have a degree?",
+        answer:
+          'Your options may be more limited. Contact us before you spend money on courses or documents.',
+      },
+    ],
+    processingTime: 'Confirmed after document review',
+    consultationNote: 'Ask about your documents, permits or hiring a teacher before you book.',
+    disclaimer:
+      'SiamEZ offers professional assistance and consultancy services as an independent company. We are not connected to or endorsed by the Thai government.',
   },
 ];
 

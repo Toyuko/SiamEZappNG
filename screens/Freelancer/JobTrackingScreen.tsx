@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 
 import { AutoApprovalTimer } from '../../components/freelancer/auto-approval-timer';
 import { LiveIndicator } from '../../components/tracking/LiveIndicator';
@@ -21,7 +20,7 @@ import { useLiveTransitTracking } from '../../hooks/use-live-transit-tracking';
 import { t } from '../../lib/i18n/i18n';
 import { isAwaitingReviewStatus } from '../../lib/jobs/auto-approve';
 import { trackingProgressPercent } from '../../lib/jobs/tracking-steps';
-import { spacing } from '../../lib/theme/tokens';
+import { onHero, radius, spacing, textStyles, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { useAuthStore } from '../../store/auth-store';
 
@@ -57,7 +56,7 @@ export function JobTrackingScreen({ jobId }: JobTrackingScreenProps) {
       return;
     }
     if (userRole === 'client') {
-      router.replace('/(tabs)/dashboard');
+      router.replace('/dashboard');
     }
   }, [accessToken, isGuest, router, userRole]);
 
@@ -113,7 +112,7 @@ export function JobTrackingScreen({ jobId }: JobTrackingScreenProps) {
       <ScrollView
         contentContainerStyle={{ padding: 16, gap: spacing.sectionGap, paddingBottom: 32 }}
         keyboardShouldPersistTaps="handled"
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.primary} />}
+        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.link} />}
       >
         <PageHeader
           title={job.title}
@@ -134,15 +133,18 @@ export function JobTrackingScreen({ jobId }: JobTrackingScreenProps) {
               accessibilityRole="button"
               accessibilityLabel={t('tracking.openChat')}
               style={{
-                paddingHorizontal: 12,
-                paddingVertical: 8,
-                borderRadius: 999,
-                backgroundColor: 'rgba(255,255,255,0.2)',
+                minHeight: touchTarget,
+                justifyContent: 'center',
+                paddingHorizontal: spacing.small,
+                borderRadius: radius.full,
+                backgroundColor: onHero.chipFill,
                 borderWidth: 1,
-                borderColor: 'rgba(255,255,255,0.35)',
+                borderColor: onHero.ghostBorder,
               }}
             >
-              <Text style={{ color: '#ffffff', fontSize: 12, fontWeight: '700' }}>{t('tracking.openChat')}</Text>
+              <Text maxFontSizeMultiplier={1.4} style={{ ...textStyles.caption, fontWeight: '700', color: onHero.text }}>
+                {t('tracking.openChat')}
+              </Text>
             </Pressable>
           }
         />
@@ -166,7 +168,7 @@ export function JobTrackingScreen({ jobId }: JobTrackingScreenProps) {
                 <Text className="text-xs" style={{ color: colors.muted }}>
                   {t('freelancer.progress')}
                 </Text>
-                <Text className="text-xs font-semibold" style={{ color: colors.primary }}>
+                <Text className="text-xs font-semibold" style={{ color: colors.link }}>
                   {progress}%
                 </Text>
               </View>

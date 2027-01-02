@@ -6,8 +6,8 @@ import { GenericBookingWizard } from '../../features/bookings/GenericBookingWiza
 import { serviceCatalog } from '../../features/services/services.data';
 
 /**
- * Book tab entry. Driver-license uses the website-aligned 4-stage wizard;
- * other services keep the generic multi-step booking flow.
+ * Book tab entry. Driver-license uses the website-aligned 4-stage wizard; every other service
+ * (and no service yet, which shows the picker) uses the generic multi-step flow.
  */
 export default function BookScreen() {
   const { service, serviceSlug } = useLocalSearchParams<{ service?: string; serviceSlug?: string }>();
@@ -18,15 +18,17 @@ export default function BookScreen() {
       if (bySlug) return bySlug;
     }
     if (service) {
+      const needle = service.toLowerCase();
       return (
-        serviceCatalog.find((item) => item.title.toLowerCase() === service.toLowerCase()) ??
-        serviceCatalog[0]
+        serviceCatalog.find((item) => item.title.toLowerCase() === needle) ??
+        serviceCatalog.find((item) => item.titleEn.toLowerCase() === needle) ??
+        null
       );
     }
-    return serviceCatalog[0];
+    return null;
   }, [service, serviceSlug]);
 
-  if (selectedService.slug === 'driver-license') {
+  if (selectedService?.slug === 'driver-license') {
     return <DriverLicenseBookingWizard serviceTitle={selectedService.title} />;
   }
 

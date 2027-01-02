@@ -1,167 +1,342 @@
-import { useState } from 'react';
-import { Alert, Keyboard, Pressable, ScrollView, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import NetInfo from '@react-native-community/netinfo';
+import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Keyboard } from 'react-native';
 
-import { ApiError } from '../../lib/api';
+import { AuthScreenLayout } from '../../components/auth/AuthScreenLayout';
 import {
+  AuthBrandHeader,
+  AuthChoiceGroup,
+  AuthErrorBanner,
   AuthField,
-  AuthLogo,
+  AuthHeroCopy,
+  AuthPasswordToggle,
+  AuthSecondaryAction,
   AuthSubmitButton,
   AuthSwitchLink,
   OrDivider,
   SocialButton,
-  useAuthColors,
 } from '../../components/auth/auth-ui';
 import { FadeInView } from '../../components/ui/FadeInView';
-import { PageHeader } from '../../components/ui/PageHeader';
 import { useAuth } from '../../hooks/use-auth';
+import { useSoftLaunch } from '../../hooks/use-soft-launch';
+import { isValidEmail, resolveAuthErrorMessage } from '../../lib/auth/auth-form';
+import { appConfig } from '../../lib/config';
 import { t } from '../../lib/i18n/i18n';
-import { radius, spacing } from '../../lib/theme/tokens';
+import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
 
-type AccountType = 'customer' | 'freelancer';
+type AccountType = 'customer' | 'freelancer' | 'corporate';
+
+function accountTypeLabel(type: AccountType) {
+  if (type === 'customer') {
+    return t('auth.accountTypeCustomer');
+  }
+  if (type === 'freelancer') {
+    return t('auth.accountTypeFreelancer');
+  }
+  return t('auth.accountTypeCorporate');
+}
 
 export default function SignUpScreen() {
   const router = useRouter();
-  const { colors, pageBackground } = useAuthColors();
-  const { signUpMutation, loginWithProvider } = useAuth();
+  useLanguageStore((state) => state.language);
+  const softLaunch = useSoftLaunch();
+  const { signUpMutation, loginWithProvider, continueAsGuest } = useAuth();
   const [accountType, setAccountType] = useState<AccountType>('customer');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [providerLoading, setProviderLoading] = useState<'google' | 'facebook' | 'line' | null>(null);
+
+  const availableAccountTypes: AccountType[] = softLaunch.enabled
+    ? [
+        'customer' as const,
+        ...(softLaunch.showFreelancers ? (['freelancer'] as const) : []),
+        ...(softLaunch.showCompanies ? (['corporate'] as const) : []),
+      ]
+    : (['customer', 'freelancer', 'corporate'] as const);
+  const showAccountTypePicker = availableAccountTypes.length > 1;
+
+  const clearErrors = () => {
+    setNameError(null);
+    setEmailError(null);
+    setPasswordError(null);
+    setFormError(null);
+  };
+
+  const ensureOnline = async () => {
+    try {
+      const state = await NetInfo.fetch();
+      if (state.isConnected === false) {
+        setFormError(t('auth.networkError'));
+        return false;
+      }
+    } catch {
+      // If NetInfo fails, allow the request and surface API errors instead.
+    }
+    return true;
+  };
+
+  const authError = (error: unknown) =>
+    resolveAuthErrorMessage(error, t('auth.signupFailedMessage'), t('auth.networkError'));
 
   const handleSignUp = async () => {
     if (signUpMutation.isPending) {
       return;
     }
     Keyboard.dismiss();
+    clearErrors();
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    let hasFieldError = false;
+    if (!trimmedName) {
+      setNameError(t('auth.fullNameRequired'));
+      hasFieldError = true;
+    }
+    if (!trimmedEmail) {
+      setEmailError(t('auth.emailRequired'));
+      hasFieldError = true;
+    } else if (!isValidEmail(trimmedEmail)) {
+      setEmailError(t('contact.emailInvalid'));
+      hasFieldError = true;
+    }
+    if (!password) {
+      setPasswordError(t('auth.passwordRequired'));
+      hasFieldError = true;
+    } else if (password.length < 8) {
+      setPasswordError(t('auth.passwordTooShort'));
+      hasFieldError = true;
+    }
+    if (hasFieldError) {
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => undefined);
+      return;
+    }
+
+    if (!(await ensureOnline())) {
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
+      return;
+    }
+
     try {
-      await signUpMutation.mutateAsync({ name, email, phone, password, accountType });
+      let resolvedType: AccountType = accountType;
+      if (softLaunch.enabled) {
+        if (accountType === 'freelancer' && softLaunch.showFreelancers) {
+          resolvedType = 'freelancer';
+        } else if (accountType === 'corporate' && softLaunch.showCompanies) {
+          resolvedType = 'corporate';
+        } else {
+          resolvedType = 'customer';
+        }
+      }
+      await signUpMutation.mutateAsync({
+        name: trimmedName,
+        email: trimmedEmail,
+        phone,
+        password,
+        accountType: resolvedType,
+      });
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     } catch (error) {
-      const message =
-        error instanceof ApiError ? error.message : error instanceof Error ? error.message : 'Unable to create account.';
-      Alert.alert('Sign up failed', message);
+      setFormError(authError(error));
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
     }
   };
 
+  const handleProvider = async (provider: 'google' | 'facebook' | 'line') => {
+    if (providerLoading || signUpMutation.isPending) {
+      return;
+    }
+    clearErrors();
+    if (!(await ensureOnline())) {
+      return;
+    }
+    setProviderLoading(provider);
+    try {
+      await loginWithProvider(provider);
+    } catch (error) {
+      setFormError(authError(error));
+    } finally {
+      setProviderLoading(null);
+    }
+  };
+
+  const handleGuest = async () => {
+    await continueAsGuest();
+    router.replace('/(tabs)/home');
+  };
+
   return (
-    <SafeAreaView className="flex-1" style={{ backgroundColor: pageBackground }}>
-      <ScrollView contentContainerStyle={{ padding: 16, gap: spacing.sectionGap, paddingBottom: 32 }}>
-        <PageHeader title={t('auth.createAccount')} subtitle="Sign up to track cases, documents, and payments." />
+    <AuthScreenLayout>
+      <FadeInView distance={18} scaleFrom={0.99} style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
+        <AuthBrandHeader />
 
-        <FadeInView distance={22} scaleFrom={0.98}>
-          <View
-            style={{
-              backgroundColor: colors.card,
-              borderColor: colors.border,
-              borderWidth: 1,
-              borderRadius: radius.xl,
-              padding: spacing.cardPadding + 4,
-            }}
-          >
-            <View style={{ marginBottom: 16 }}>
-              <AuthLogo />
-            </View>
-            <SocialButton kind="google" label={t('auth.continueWithGoogle')} onPress={() => loginWithProvider('google')} />
-            <SocialButton kind="line" label={t('auth.continueWithLine')} onPress={() => loginWithProvider('line')} />
-
-            <OrDivider label={t('auth.orContinueWith')} />
-
-            <Text style={{ fontSize: 13, fontWeight: '600', color: colors.foreground, marginBottom: 8 }}>
-              {t('auth.accountType')}
-            </Text>
-            <View style={{ flexDirection: 'row', gap: 12, marginBottom: 14 }}>
-              {(['customer', 'freelancer'] as const).map((type) => {
-                const selected = accountType === type;
-                return (
-                  <Pressable
-                    key={type}
-                    onPress={() => setAccountType(type)}
-                    style={{
-                      flex: 1,
-                      minHeight: 50,
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                      gap: 8,
-                      borderRadius: radius.button,
-                      borderWidth: selected ? 2 : 1,
-                      borderColor: selected ? colors.primary : colors.border,
-                      backgroundColor: selected ? `${colors.primary}12` : colors.card,
-                      paddingHorizontal: 12,
-                    }}
-                  >
-                    <View
-                      style={{
-                        width: 18,
-                        height: 18,
-                        borderRadius: 9,
-                        borderWidth: 2,
-                        borderColor: selected ? colors.primary : colors.border,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      {selected ? (
-                        <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.primary }} />
-                      ) : null}
-                    </View>
-                    <Text
-                      style={{ fontSize: 14, fontWeight: '600', color: selected ? colors.primary : colors.muted }}
-                      numberOfLines={1}
-                    >
-                      {type === 'customer' ? t('auth.accountTypeCustomer') : t('auth.accountTypeFreelancer')}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-
-            <AuthField label={t('auth.fullName')} placeholder={t('auth.fullName')} value={name} onChangeText={setName} />
-            <AuthField
-              label={t('auth.email')}
-              placeholder={t('auth.email')}
-              value={email}
-              onChangeText={setEmail}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoCorrect={false}
-              autoComplete="email"
-              textContentType="emailAddress"
-            />
-            <AuthField
-              label={t('auth.phone')}
-              placeholder={t('auth.phone')}
-              value={phone}
-              onChangeText={setPhone}
-              keyboardType="phone-pad"
-            />
-            <AuthField
-              label={t('auth.password')}
-              placeholder={t('auth.password')}
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              autoCapitalize="none"
-              autoCorrect={false}
-              autoComplete="new-password"
-              textContentType="newPassword"
-            />
-
-            <AuthSubmitButton
-              label={signUpMutation.isPending ? t('auth.creatingAccount') : t('auth.createAccount')}
-              onPress={handleSignUp}
-              loading={signUpMutation.isPending}
-            />
-
-            <AuthSwitchLink
-              prompt={t('auth.haveAccountPrompt')}
-              actionLabel={t('auth.signIn')}
-              onPress={() => router.replace('/(auth)/login')}
-            />
-          </View>
+        <FadeInView delay={60} distance={14}>
+          <AuthHeroCopy title={t('auth.createAccount')} subtitle={t('auth.signupSubtitle')} />
         </FadeInView>
-      </ScrollView>
-    </SafeAreaView>
+
+        <AuthErrorBanner message={formError} />
+
+        <FadeInView delay={110} distance={12}>
+          {appConfig.socialAuthEnabled ? (
+            <>
+              <SocialButton
+                kind="google"
+                label={t('auth.continueWithGoogle')}
+                loading={providerLoading === 'google'}
+                onPress={() => {
+                  void handleProvider('google');
+                }}
+              />
+              <SocialButton
+                kind="line"
+                label={t('auth.continueWithLine')}
+                loading={providerLoading === 'line'}
+                onPress={() => {
+                  void handleProvider('line');
+                }}
+              />
+              <SocialButton
+                kind="facebook"
+                label={t('auth.continueWithFacebook')}
+                loading={providerLoading === 'facebook'}
+                onPress={() => {
+                  void handleProvider('facebook');
+                }}
+              />
+            </>
+          ) : null}
+          <SocialButton
+            kind="guest"
+            label={t('auth.continueAsGuest')}
+            onPress={() => {
+              void handleGuest();
+            }}
+          />
+        </FadeInView>
+
+        <OrDivider label={t('auth.orContinueWith')} />
+
+        <FadeInView delay={160} distance={12}>
+          {showAccountTypePicker ? (
+            <AuthChoiceGroup
+              label={t('auth.accountType')}
+              options={availableAccountTypes.map((type) => ({ value: type, label: accountTypeLabel(type) }))}
+              value={accountType}
+              onChange={setAccountType}
+            />
+          ) : null}
+
+          <AuthField
+            label={t('auth.fullName')}
+            placeholder={t('auth.fullNamePlaceholder')}
+            value={name}
+            onChangeText={(value) => {
+              setName(value);
+              if (nameError) setNameError(null);
+              if (formError) setFormError(null);
+            }}
+            leftIcon="person-outline"
+            autoCapitalize="words"
+            autoComplete="name"
+            textContentType="name"
+            returnKeyType="next"
+            error={nameError}
+          />
+          <AuthField
+            label={t('auth.email')}
+            placeholder={t('auth.emailPlaceholder')}
+            value={email}
+            onChangeText={(value) => {
+              setEmail(value);
+              if (emailError) setEmailError(null);
+              if (formError) setFormError(null);
+            }}
+            leftIcon="mail-outline"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            returnKeyType="next"
+            error={emailError}
+          />
+          <AuthField
+            label={t('auth.phone')}
+            placeholder={t('auth.phonePlaceholder')}
+            value={phone}
+            onChangeText={setPhone}
+            leftIcon="call-outline"
+            keyboardType="phone-pad"
+            autoComplete="tel"
+            textContentType="telephoneNumber"
+          />
+          <AuthField
+            label={t('auth.password')}
+            placeholder={t('auth.newPasswordPlaceholder')}
+            value={password}
+            onChangeText={(value) => {
+              setPassword(value);
+              if (passwordError) setPasswordError(null);
+              if (formError) setFormError(null);
+            }}
+            leftIcon="lock-closed-outline"
+            secureTextEntry={!showPassword}
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="new-password"
+            textContentType="newPassword"
+            returnKeyType="go"
+            onSubmitEditing={() => {
+              void handleSignUp();
+            }}
+            error={passwordError}
+            rightElement={
+              <AuthPasswordToggle
+                visible={showPassword}
+                onToggle={() => setShowPassword((prev) => !prev)}
+                showLabel={t('auth.showPassword')}
+                hideLabel={t('auth.hidePassword')}
+              />
+            }
+          />
+
+          <AuthSubmitButton
+            label={signUpMutation.isPending ? t('auth.creatingAccount') : t('auth.createAccount')}
+            onPress={() => {
+              void handleSignUp();
+            }}
+            loading={signUpMutation.isPending}
+            disabled={Boolean(providerLoading)}
+          />
+
+          <AuthSwitchLink
+            prompt={t('auth.haveAccountPrompt')}
+            actionLabel={t('auth.signIn')}
+            onPress={() => router.replace('/(auth)/login')}
+          />
+
+          {softLaunch.showSmartMatch ? (
+            <AuthSecondaryAction
+              label={t('auth.tryAiMatching')}
+              icon="sparkles-outline"
+              onPress={() => {
+                void continueAsGuest().then(() => {
+                  router.replace('/(tabs)/home');
+                  router.push('/smart-match');
+                });
+              }}
+            />
+          ) : null}
+        </FadeInView>
+      </FadeInView>
+    </AuthScreenLayout>
   );
 }

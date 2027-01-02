@@ -27,13 +27,16 @@ describe('cases API integration', () => {
   });
 
   it('unwraps envelope data and encodes case id', async () => {
-    vi.mocked(global.fetch).mockResolvedValueOnce(jsonResponse({ data: { id: 'abc', title: 'Case Title' } }));
+    vi.mocked(global.fetch).mockResolvedValueOnce(
+      jsonResponse({ success: true, data: { id: 'abc', title: 'Case Title' } }),
+    );
     const { getCaseById } = await import('../../features/cases/cases.api');
     const result = await getCaseById('A/B C');
     expect(global.fetch).toHaveBeenCalledWith(
       'https://example.com/api/cases/A%2FB%20C',
       expect.objectContaining({ method: 'GET' }),
     );
-    expect(result).toEqual({ id: 'abc', title: 'Case Title' });
+    // Normalised into the app's ClientCase model (legacy flat shape still accepted).
+    expect(result).toMatchObject({ id: 'abc', title: 'Case Title', status: 'unknown', documents: [], invoices: [] });
   });
 });

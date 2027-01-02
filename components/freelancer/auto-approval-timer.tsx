@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 import type { JobStatus } from '../../features/freelancer/freelancer.types';
 import { t } from '../../lib/i18n/i18n';
 import { getAutoApprovalRemainingMs, isAwaitingReviewStatus } from '../../lib/jobs/auto-approve';
-import { siam, spacing } from '../../lib/theme/tokens';
+import { siam, spacing, statusColors } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 
 type AutoApprovalTimerProps = {
@@ -62,7 +62,7 @@ export function AutoApprovalTimer({ status, completionSubmittedAt }: AutoApprova
   return (
     <View
       style={{
-        backgroundColor: expired ? '#fef3c7' : `${siam.yellow.DEFAULT}33`,
+        backgroundColor: expired ? statusColors.pending.bg : `${siam.yellow.DEFAULT}33`,
         borderRadius: 12,
         padding: spacing.cardPaddingCompact,
         borderWidth: 1,

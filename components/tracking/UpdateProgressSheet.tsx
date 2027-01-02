@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -27,7 +29,7 @@ import {
 } from '../../services/trackingApi';
 import { Button } from '../ui/Button';
 import { useLanguageStore } from '../../lib/i18n/useLanguageStore';
-import { radius, spacing } from '../../lib/theme/tokens';
+import { radius, scrim, spacing, statusColors, touchTarget } from '../../lib/theme/tokens';
 import { useTheme } from '../../lib/theme/theme';
 import { t } from '../../lib/i18n/i18n';
 
@@ -56,7 +58,7 @@ export function UpdateProgressSheet({
   onClose,
   onSaved,
 }: UpdateProgressSheetProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const language = useLanguageStore((state) => state.language);
   const [status, setStatus] = useState<TrackingStatus>(currentStatus ?? steps[0]?.key ?? 'DOCUMENTS_PENDING');
   const [notes, setNotes] = useState(currentNotes ?? '');
@@ -187,7 +189,10 @@ export function UpdateProgressSheet({
 
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-      <View style={styles.overlay}>
+      <KeyboardAvoidingView
+        style={styles.overlay}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t('common.back')} />
         <View
           style={[
@@ -211,7 +216,12 @@ export function UpdateProgressSheet({
             </Pressable>
           </View>
 
-          <ScrollView contentContainerStyle={{ gap: spacing.stackMd, paddingBottom: spacing.stackLg }}>
+          <ScrollView
+            contentContainerStyle={{ gap: spacing.stackMd, paddingBottom: spacing.stackLg }}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="interactive"
+            automaticallyAdjustKeyboardInsets
+          >
             <Text className="text-sm" style={{ color: colors.muted }}>
               {t('tracking.updateProgressHint')}
             </Text>
@@ -238,7 +248,7 @@ export function UpdateProgressSheet({
                         justifyContent: 'center',
                       }}
                     >
-                      <Text className="text-sm font-medium" style={{ color: selected ? colors.primary : colors.foreground }}>
+                      <Text className="text-sm font-medium" style={{ color: selected ? colors.link : colors.foreground }}>
                         {stepLabel(step)}
                       </Text>
                     </Pressable>
@@ -286,7 +296,7 @@ export function UpdateProgressSheet({
                   }}
                 >
                   <View className="flex-row items-center gap-2" style={{ flex: 1 }}>
-                    <Paperclip size={16} color={colors.primary} />
+                    <Paperclip size={16} color={colors.link} />
                     <Text className="text-sm" numberOfLines={1} style={{ color: colors.foreground, flex: 1 }}>
                       {attachment.name}
                     </Text>
@@ -294,7 +304,10 @@ export function UpdateProgressSheet({
                   <Pressable
                     onPress={() => setAttachment(null)}
                     disabled={busy}
-                    style={{ minHeight: 48, minWidth: 48, alignItems: 'center', justifyContent: 'center' }}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${t('common.remove')} ${attachment.name}`}
+                    accessibilityState={{ disabled: busy }}
+                    style={{ minHeight: touchTarget, minWidth: touchTarget, alignItems: 'center', justifyContent: 'center' }}
                   >
                     <X size={18} color={colors.muted} />
                   </Pressable>
@@ -323,8 +336,8 @@ export function UpdateProgressSheet({
                       gap: spacing.stackSm,
                     }}
                   >
-                    <ImageIcon size={18} color={colors.primary} />
-                    <Text className="text-sm font-medium" style={{ color: colors.primary }}>
+                    <ImageIcon size={18} color={colors.link} />
+                    <Text className="text-sm font-medium" style={{ color: colors.link }}>
                       {t('tracking.browseFiles')}
                     </Text>
                   </Pressable>
@@ -336,7 +349,7 @@ export function UpdateProgressSheet({
             </View>
 
             {message ? (
-              <Text className="text-sm" style={{ color: message === t('tracking.updateSaved') ? colors.success : '#d97706' }}>
+              <Text className="text-sm" style={{ color: message === t('tracking.updateSaved') ? colors.success : isDark ? statusColors.error.fgDark : statusColors.error.fg }}>
                 {message}
               </Text>
             ) : null}
@@ -346,10 +359,10 @@ export function UpdateProgressSheet({
               disabled={busy}
               onPress={() => void handleSubmit()}
             />
-            {busy ? <ActivityIndicator color={colors.primary} /> : null}
+            {busy ? <ActivityIndicator color={colors.link} /> : null}
           </ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -358,7 +371,7 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     justifyContent: 'flex-end',
-    backgroundColor: 'rgba(0,0,0,0.45)',
+    backgroundColor: scrim,
   },
   sheet: {
     maxHeight: '88%',

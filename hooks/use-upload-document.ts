@@ -7,9 +7,15 @@ export function useUploadDocument() {
 
   return useMutation({
     mutationFn: (payload: UploadDocumentPayload) => uploadDocument(payload),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['my-documents'] });
+    // Uploads are not idempotent — never auto-retry (would create duplicates).
+    retry: false,
+    onSuccess: async (_created, payload) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['my-documents'] }),
+        // Documents are embedded in case payloads — refresh those too.
+        queryClient.invalidateQueries({ queryKey: ['my-cases'] }),
+        payload.caseId ? queryClient.invalidateQueries({ queryKey: ['case', payload.caseId] }) : Promise.resolve(),
+      ]);
     },
   });
 }
-

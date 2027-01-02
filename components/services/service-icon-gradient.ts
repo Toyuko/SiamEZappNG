@@ -1,5 +1,5 @@
 import type { ServiceCategoryId } from '../../features/services/services.types';
-import { siam } from '../../lib/theme/tokens';
+import { accentForeground, siam, surfaces } from '../../lib/theme/tokens';
 
 type IconGradient = {
   colors: readonly [string, string, ...string[]];
@@ -9,8 +9,8 @@ type IconGradient = {
   shadow: string;
 };
 
-const WHITE = '#ffffff';
-const ON_GOLD = '#1f2937';
+const WHITE = surfaces.white;
+const ON_GOLD = accentForeground;
 
 /**
  * Modern per-category icon gradients — vivid blue / gold "app icon" style
